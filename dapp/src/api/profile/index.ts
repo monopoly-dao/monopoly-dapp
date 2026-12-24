@@ -89,6 +89,7 @@ const profileApi = globalApi.injectEndpoints({
         params: {
           page: payload.page,
           limit: payload.limit,
+          sort: { created_at: 'desc' },
         },
       }),
       providesTags: ['Transactions'],

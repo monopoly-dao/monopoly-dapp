@@ -57,7 +57,7 @@ export const authenticatedNavLinks = [
     route: '/vaults#how-vaults-work',
   },
   {
-    label: 'Browse Properties',
+    label: 'Browse Listings',
     route: '/listings',
   },
   // {
@@ -89,7 +89,7 @@ const Navbar = () => {
   const { data: userResponse, isLoading } = useGetUserDetailsQuery(
     userFirebaseId,
     {
-      skip: !isLoggedIn,
+      skip: !isLoggedIn || !userFirebaseId,
     }
   );
   const userDetails = userResponse?.data.userDetails;
@@ -167,7 +167,7 @@ const Navbar = () => {
       {isLoggedIn && !isLoading && !isProfileComplete && (
         <div className='bg-navy py-4 text-white w-full text-center font-mono'>
           Follow this{' '}
-          <Link href='/settings' className='underline font-mono'>
+          <Link href='/dashboard/settings' className='underline font-mono'>
             link
           </Link>{' '}
           to complete your profile and receive your test tokens

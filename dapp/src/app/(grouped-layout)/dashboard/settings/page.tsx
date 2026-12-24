@@ -1,58 +1,46 @@
 'use client';
-
 import { useSession } from 'next-auth/react';
 import { useState } from 'react';
-
 import { useGetUserDetailsQuery } from '@/api/profile';
-
 import ProfileDetails from '../_components/ProfileDetails';
 import UpdateProfileForm from '../_components/UpdateProfileForm';
+import { LoadState } from '../_components/AccountState';
 
 export default function Page() {
-  const [profileState, setProfileState] = useState<
-    'view' | 'edit' | 'updatePassword'
-  >('view');
-
-  const session = useSession();
-  const userFirebaseId = session.data?.userFirebaseId ?? '';
-  // const email = session.data?.email ?? '';
-
-  const { data } = useGetUserDetailsQuery(userFirebaseId);
-  const userDetails = data?.data;
-
-  const initialValuesFromDb = {
-    firstName: userDetails?.firstName ?? '',
-    lastName: userDetails?.lastName ?? '',
-    // email: userDetails?.userDetails.email ?? '',
-    phone: userDetails?.userDetails.phone ?? '',
-    username: userDetails?.userDetails.username ?? '',
-    twitter: userDetails?.userDetails.twitter ?? '',
-  };
-
-  function setProfileToEdit() {
-    setProfileState('edit');
-  }
-
-  function setProfileToView() {
-    setProfileState('view');
-  }
-
+  const [editing, setEditing] = useState(false);
+  const { data: session } = useSession();
+  const id = session?.userFirebaseId ?? '';
+  const { currentData, isLoading, isFetching, isError, refetch } =
+    useGetUserDetailsQuery(id, { skip: !id });
+  const details = currentData?.data;
   return (
-    <div>
-      {profileState === 'view' && (
-        <ProfileDetails setProfileToEdit={setProfileToEdit} />
-      )}
-
-      {profileState === 'edit' &&
-        (userDetails ? (
+    <div className='space-y-6'>
+      <h1 className='text-3xl sm:text-4xl font-medium'>Account</h1>
+      {!id || isLoading || (!details && isFetching) ? (
+        <LoadState label='Loading profile…' />
+      ) : isError || !details?.userDetails ? (
+        <LoadState label='Profile unavailable' retry={refetch} />
+      ) : editing ? (
+        <section className='rounded-[8px] border border-medium-grey bg-white p-5 sm:p-7'>
+          <h2 className='text-xl font-medium mb-6'>Edit profile</h2>
           <UpdateProfileForm
-            key='Edit'
-            detailsFromDb={initialValuesFromDb}
-            setProfileToView={setProfileToView}
+            detailsFromDb={{
+              firstName: details.firstName || '',
+              lastName: details.lastName || '',
+              phone: details.userDetails.phone || '',
+              username: details.userDetails.username || '',
+              twitter: details.userDetails.twitter || '',
+            }}
+            setProfileToView={() => setEditing(false)}
           />
-        ) : (
-          <UpdateProfileForm key='Create' setProfileToView={setProfileToView} />
-        ))}
+        </section>
+      ) : (
+        <ProfileDetails
+          details={details}
+          email={session?.email || undefined}
+          setProfileToEdit={() => setEditing(true)}
+        />
+      )}
     </div>
   );
 }

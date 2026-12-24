@@ -1,75 +1,62 @@
 'use client';
-
 import { useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-
+import Link from 'next/link';
 import TableContainer from '@/components/table';
-
 import { useGetUserTransactionsQuery } from '@/api/profile';
-
-import DashboardEmptyState from '../_components/DashboardEmptyState';
+import { useAccountNetwork } from '../_components/AccountShell';
+import { LiveState, LoadState } from '../_components/AccountState';
 import TransactionTableItem from '../_components/TransactionTableItem';
-
-const headers = [
-  'Transaction ID',
-  'Property Token',
-  'Date',
-  'Price',
-  'Tokens',
-  'Status',
-];
 
 export default function Page() {
   const searchParams = useSearchParams();
-  const page = Number(searchParams.get('page')) || 1;
-
-  const session = useSession();
-  const userFirebaseId = session.data?.userFirebaseId ?? '';
-
-  const { data: userTransactionsResponse, isLoading } =
-    useGetUserTransactionsQuery({
-      userFirebaseId,
-      page,
-      limit: 10,
-    });
-
-  const transactions = userTransactionsResponse?.data;
-  const hasTransactions = !!transactions?.length;
-
+  const page = Math.max(1, Number(searchParams.get('page')) || 1);
+  const { data: session } = useSession();
+  const userFirebaseId = session?.userFirebaseId ?? '';
+  const network = useAccountNetwork();
+  const { currentData, isLoading, isFetching, isError, refetch } =
+    useGetUserTransactionsQuery(
+      { userFirebaseId, page, limit: 10 },
+      { skip: !userFirebaseId || network !== 'demo' }
+    );
   return (
-    <div>
-      <div className='mt-12 mb-6'>
-        <h2 className='text-3xl font-inter'>Transaction History</h2>
-        <p className='mt-3 max-w-2xl text-[#44403C]'>
-          Your token purchases and sales will appear here. Future vault activity
-          should make loan funding, collateral, and repayment events just as
-          easy to review.
-        </p>
-      </div>
-
-      {!hasTransactions && !isLoading && (
-        <DashboardEmptyState
-          title='No token activity yet'
-          body='Once you buy or sell property tokens, each transaction will show here with the property token, date, amount, and status.'
-          primaryLabel='Browse Properties'
-          primaryHref='/listings'
-          secondaryLabel='See How Vaults Work'
-          secondaryHref='/vaults'
-        />
-      )}
-      {(hasTransactions || isLoading) && (
-        <TableContainer
-          headers={headers}
-          isLoading={isLoading}
-          totalPages={userTransactionsResponse?.meta.totalPages}
-        >
-          {transactions?.map((transaction) => (
-            <TransactionTableItem
-              key={transaction._id}
-              transaction={transaction}
-            />
-          ))}
-        </TableContainer>
+    <div className='space-y-6'>
+      <h1 className='text-3xl sm:text-4xl font-medium'>Activity</h1>
+      {network === 'live' ? (
+        <LiveState subject='Live activity' />
+      ) : (
+        <section className='rounded-[8px] border border-medium-grey bg-white p-4 sm:p-6'>
+          <h2 className='text-xl font-medium mb-5'>Transactions</h2>
+          {!userFirebaseId || isLoading || (!currentData && isFetching) ? (
+            <LoadState label='Loading activity…' />
+          ) : isError || !currentData || !Array.isArray(currentData.data) ? (
+            <LoadState label='Activity unavailable' retry={refetch} />
+          ) : currentData.data.length ? (
+            <TableContainer
+              headers={['Asset', 'Action', 'Date', 'Units']}
+              tableHeadClass='last:text-right'
+              totalPages={currentData.meta?.totalPages}
+              isLoading={false}
+            >
+              {currentData.data.map((transaction) => (
+                <TransactionTableItem
+                  key={transaction._id}
+                  transaction={transaction}
+                />
+              ))}
+            </TableContainer>
+          ) : (
+            <div className='py-6'>
+              <p className='text-sm text-dark-grey'>No transactions yet.</p>
+              <Link
+                href='/listings'
+                className='mt-4 inline-block text-sm font-medium underline underline-offset-4'
+              >
+                Browse assets
+              </Link>
+            </div>
+          )}
+        </section>
       )}
     </div>
   );

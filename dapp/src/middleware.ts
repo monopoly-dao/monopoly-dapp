@@ -46,11 +46,8 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
 export const config = {
   matcher: [
     '/wishlist',
-    '/dashboard',
-    '/dashboard/bookmarks',
-    '/dashboard/transactions',
-    '/dashboard/settings',
-    '/portfolio',
+    '/dashboard/:path*',
+    '/portfolio/:path*',
     '/articles/:path*',
   ],
 };

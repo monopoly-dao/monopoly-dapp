@@ -1,10 +1,6 @@
-import { Suspense } from 'react';
-import LoanDetailClient from './LoanDetailClient';
+import { redirect } from 'next/navigation';
 
-export default async function Page({ params }: { params: { loanId: string } }) {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <LoanDetailClient loanId={params.loanId} />
-    </Suspense>
-  );
+// The previous loan-detail route was backed entirely by fictional loan data.
+export default function Page() {
+  redirect('/dashboard#vault');
 }

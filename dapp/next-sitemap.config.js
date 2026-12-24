@@ -12,6 +12,14 @@ module.exports = {
   /** Without additional '/' on the end, e.g. https://theodorusclarence.com */
   siteUrl: 'https://settley.co',
   generateRobotsTxt: true,
+  exclude: [
+    '/dashboard',
+    '/dashboard/*',
+    '/portfolio',
+    '/portfolio/*',
+    '/wishlist',
+    '/wishlist/*',
+  ],
   robotsTxtOptions: {
     policies: [{ userAgent: '*', allow: '/' }],
   },
@@ -30,7 +38,6 @@ module.exports = {
       '/',
       '/listings',
       '/listing/silver-001',
-      '/dashboard',
       '/faqs',
       '/protocol',
       '/vaults',

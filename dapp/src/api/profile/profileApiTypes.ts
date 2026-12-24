@@ -12,6 +12,7 @@ export type UserDetailsResponse = {
     // email: string;
     // preferredCurrency: string;
     twitter?: string;
+    walletAddress?: string;
     status: 'incomplete';
   };
 };
@@ -35,6 +36,6 @@ export type TransactionResponse = {
     $numberDecimal: string;
   };
   property: Property;
-  type: 'bought' | 'sold';
+  type: 'bought' | 'sold' | 'listed' | 'boughtListed' | 'fund';
   created_at: string;
 };

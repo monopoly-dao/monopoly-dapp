@@ -58,13 +58,14 @@ export default function UpdateProfileForm({
       formData.set('twitter', values.twitter);
       formData.set('username', values.username);
 
+      if (!session.data?.userFirebaseId) return;
       try {
         await updateUser({
           data: formData,
           userFirebaseId: session.data?.userFirebaseId ?? '',
         }).unwrap();
 
-        toast.success('Data successfuly updatd');
+        toast.success('Profile updated');
         setProfileToView();
       } catch (e) {
         handleErrors(e);
@@ -90,7 +91,7 @@ export default function UpdateProfileForm({
         '& .MuiTextField-root': { width: 'inherit' },
       }}
       onSubmit={handleSubmit}
-      className='mt-10 w-3/4 lg:w-1/2 flex flex-col gap-3'
+      className='w-full max-w-lg flex flex-col gap-4'
     >
       <Input
         id={UpdateProfileIds.FirstName}
@@ -124,7 +125,7 @@ export default function UpdateProfileForm({
       <Input
         required={false}
         id={UpdateProfileIds.Twitter}
-        label='Twitter'
+        label='X username'
         {...getFormikInputProps(UpdateProfileIds.Twitter)}
       />
 
@@ -134,7 +135,7 @@ export default function UpdateProfileForm({
           variant='outline'
           onClick={setProfileToView}
         >
-          Back
+          Cancel
         </Button>
         <Button
           type='submit'
@@ -142,7 +143,7 @@ export default function UpdateProfileForm({
           disabled={!isValid || !dirty}
           className='w-fit py-2 px-8'
         >
-          Save Changes
+          Save changes
         </Button>
       </div>
     </Box>

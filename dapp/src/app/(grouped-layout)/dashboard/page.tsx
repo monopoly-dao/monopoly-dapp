@@ -1,119 +1,103 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { PiHouseLine } from 'react-icons/pi';
-import { PiCubeFill } from 'react-icons/pi';
-import { TbWheel } from 'react-icons/tb';
-
+import { ArrowUpRight, Layers3, Wallet } from 'lucide-react';
 import { useGetWalletStatsQuery } from '@/api/profile';
-
+import { useAccountNetwork } from './_components/AccountShell';
+import { LoadState } from './_components/AccountState';
 import AssetsSection from './_components/AssetsSection';
-import DashboardCard from './_components/DashboardCard';
 import VaultActivitySection from './_components/VaultActivitySection';
-
-type HoldingTab = 'tokens' | 'vault';
+import { moneyOrUnavailable, numberOrUnavailable } from '@/lib/account-display';
 
 export default function Page() {
-  const session = useSession();
-  const userFirebaseId = session.data?.userFirebaseId ?? '';
-  const [activeTab, setActiveTab] = useState<HoldingTab>('tokens');
-
-  const { data: walletStatsResponse, isLoading } =
-    useGetWalletStatsQuery(userFirebaseId);
-  const walletStats = walletStatsResponse?.data;
-
+  const { data: session } = useSession();
+  const userFirebaseId = session?.userFirebaseId ?? '';
+  const network = useAccountNetwork();
+  const { currentData, isLoading, isFetching, isError, refetch } =
+    useGetWalletStatsQuery(userFirebaseId, {
+      skip: !userFirebaseId || network !== 'demo',
+    });
+  const stats = currentData?.data;
+  const waiting = !userFirebaseId || isLoading || (!stats && isFetching);
   return (
-    <div>
-      <section className='mt-12 rounded-[8px] border border-[#D6D3D1] bg-cream p-6 sm:p-8'>
-        <p className='mb-3 text-sm uppercase tracking-[0.14em] text-[#57534E]'>
-          Your Settley account
-        </p>
-        <div className='flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between'>
-          <div>
-            <h2 className='font-inter text-3xl font-medium text-[#1C1917]'>
-              Track property tokens and vault activity.
-            </h2>
-            <p className='mt-4 max-w-3xl text-[#44403C]'>
-              This is where your property token holdings, bookmarked assets, and
-              purchase activity live. When vault activity is available, this is
-              also where loan requests, collateral, and repayment updates should
-              become visible.
+    <div className='space-y-7'>
+      <div className='flex flex-wrap items-end justify-between gap-3'>
+        <h1 className='text-3xl sm:text-4xl font-medium leading-tight'>
+          Portfolio
+        </h1>
+        <Link
+          href='/listings'
+          className='inline-flex items-center gap-1 rounded-[6px] border border-navy px-3 py-2 text-sm font-medium'
+        >
+          Browse assets <ArrowUpRight size={16} aria-hidden='true' />
+        </Link>
+      </div>
+      <>
+        <div className='grid grid-cols-2 gap-3 sm:gap-5'>
+          <section className='rounded-[8px] bg-navy text-white p-4 sm:p-6 min-w-0'>
+            <div className='flex items-start justify-between gap-2'>
+              <p className='text-xs sm:text-sm text-white/90'>
+                Available balance
+              </p>
+              <Wallet size={20} aria-hidden='true' className='shrink-0' />
+            </div>
+            <p className='mt-4 text-xl sm:text-4xl tabular-nums font-medium break-words'>
+              {network === 'live'
+                ? '—'
+                : waiting
+                ? '…'
+                : isError
+                ? '—'
+                : moneyOrUnavailable(stats?.walletBalance)}
             </p>
-          </div>
-          <div className='flex flex-col gap-3 sm:flex-row'>
-            <Link
-              href='/listings'
-              className='w-fit rounded-[6px] bg-navy px-5 py-3 font-medium text-white'
-            >
-              Browse Properties
-            </Link>
-            <Link
-              href='/vaults#playground'
-              className='w-fit rounded-[6px] border border-navy px-5 py-3 font-medium text-navy'
-            >
-              Try a Vault
-            </Link>
-          </div>
+          </section>
+          <section className='rounded-[8px] border border-medium-grey bg-white p-4 sm:p-6 min-w-0'>
+            <div className='flex items-start justify-between gap-2'>
+              <p className='text-xs sm:text-sm text-dark-grey'>
+                Asset positions
+              </p>
+              <Layers3 size={20} aria-hidden='true' className='shrink-0' />
+            </div>
+            <p className='mt-4 text-xl sm:text-4xl tabular-nums font-medium break-words'>
+              {network === 'live'
+                ? '—'
+                : waiting
+                ? '…'
+                : isError
+                ? '—'
+                : numberOrUnavailable(stats?.totalProperties)}
+            </p>
+          </section>
         </div>
-      </section>
-
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6'>
-        <DashboardCard
-          title='Token Holding Value'
-          amount={walletStats?.totalValue}
-          isLoading={isLoading}
-          isMoney
-          percentChange={100}
-          icon={TbWheel}
-        />
-        <DashboardCard
-          title='Token Positions'
-          amount={walletStats?.totalProperties}
-          isLoading={isLoading}
-          percentChange={-100}
-          icon={PiHouseLine}
-        />
-        <DashboardCard
-          title='Available Balance'
-          amount={walletStats?.walletBalance}
-          isLoading={isLoading}
-          isMoney
-          percentChange={100}
-          icon={PiCubeFill}
-        />
-      </div>
-
-      <div className='mt-20'>
-        <div className='flex border-b border-[#D6D3D1] mb-6'>
-          <button
-            type='button'
-            onClick={() => setActiveTab('tokens')}
-            className={`px-6 py-3 text-sm font-medium transition-colors ${
-              activeTab === 'tokens'
-                ? 'border-b-2 border-navy text-navy'
-                : 'text-[#57534E] hover:text-navy'
-            }`}
-          >
-            Token Holdings
-          </button>
-          <button
-            type='button'
-            onClick={() => setActiveTab('vault')}
-            className={`px-6 py-3 text-sm font-medium transition-colors ${
-              activeTab === 'vault'
-                ? 'border-b-2 border-navy text-navy'
-                : 'text-[#57534E] hover:text-navy'
-            }`}
-          >
-            Vault Activity
-          </button>
-        </div>
-
-        {activeTab === 'tokens' && <AssetsSection userFirebaseId={userFirebaseId} />}
-        {activeTab === 'vault' && <VaultActivitySection userFirebaseId={userFirebaseId} />}
-      </div>
+        {network === 'live' ? (
+          <p className='text-sm text-dark-grey'>
+            Live funding is not open yet.
+          </p>
+        ) : (
+          <>
+            {isError && (
+              <LoadState label='Balance unavailable' retry={refetch} />
+            )}
+            <section
+              id='holdings'
+              className='rounded-[8px] border border-medium-grey bg-white p-4 sm:p-6'
+            >
+              <div className='mb-5 flex flex-wrap items-center justify-between gap-2'>
+                <h2 className='text-xl font-medium'>Holdings</h2>
+                <Link
+                  href='/dashboard/transactions'
+                  className='text-sm font-medium underline underline-offset-4'
+                >
+                  Activity
+                </Link>
+              </div>
+              <AssetsSection userFirebaseId={userFirebaseId} />
+            </section>
+            <VaultActivitySection userFirebaseId={userFirebaseId} />
+          </>
+        )}
+      </>
     </div>
   );
 }
