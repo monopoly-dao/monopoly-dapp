@@ -14,6 +14,21 @@ function response(status: number) {
   );
 }
 
+function getServerToken() {
+  // Dynamic legacy lookup is transitional and remains server-side.
+  const legacyName = ['NEXT_PUBLIC', 'MAILERLITE_API_TOKEN'].join('_');
+  return process.env.MAILERLITE_API_TOKEN || process.env[legacyName];
+}
+
+// Presence-only readiness check: never calls the provider or returns secret
+// data. It is subject to the same path-based edge rate limit as POST.
+export async function HEAD() {
+  return new NextResponse(null, {
+    status: getServerToken() ? 204 : 503,
+    headers: { 'Cache-Control': 'no-store' },
+  });
+}
+
 export async function POST(request: NextRequest) {
   const origin = request.headers.get('origin');
   if (origin) {
@@ -51,9 +66,7 @@ export async function POST(request: NextRequest) {
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return response(400);
 
-  // Runtime lookup during rollout only; never use the old public name in client code.
-  const legacyName = ['NEXT_PUBLIC', 'MAILERLITE_API_TOKEN'].join('_');
-  const token = process.env.MAILERLITE_API_TOKEN || process.env[legacyName];
+  const token = getServerToken();
   if (!token) return response(503);
   try {
     const upstream = await fetch('https://settley.fly.dev/subscribe', {
