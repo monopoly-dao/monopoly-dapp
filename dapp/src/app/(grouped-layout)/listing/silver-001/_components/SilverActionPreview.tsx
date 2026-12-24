@@ -145,12 +145,6 @@ export default function SilverActionPreview() {
                   {chf(pricing.spotChf)}
                 </dd>
               </div>
-              <div className='flex justify-between gap-3'>
-                <dt className='text-dark-grey'>Premium</dt>
-                <dd className='font-medium text-navy'>
-                  {pricing.premiumPercent.toFixed(1)}%
-                </dd>
-              </div>
             </dl>
             <p className='mt-1 text-sm text-dark-grey'>
               {silverAsset.quantity} × {usdQuote(quote.price)}/troy oz
