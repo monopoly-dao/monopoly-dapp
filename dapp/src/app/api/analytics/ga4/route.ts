@@ -26,7 +26,7 @@ function knownHost(request: NextRequest) {
 }
 
 // Presence only; no provider request, never a secret or value.
-export async function HEAD(request: NextRequest) {
+export async function GET(request: NextRequest) {
   return result(knownHost(request) && secret() ? 204 : 503);
 }
 

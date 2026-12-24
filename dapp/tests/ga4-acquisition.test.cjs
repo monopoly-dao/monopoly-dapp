@@ -41,8 +41,10 @@ test('fixed existing GA4 stream, EU transport, independent pseudonym and minimal
 });
 test('readiness is presence-only and source/route vocabulary does not send input strings',async()=>{
  const api=route(env,()=>assert.fail('provider called during readiness'));
- assert.equal((await api.HEAD(new NextRequest(origin+'/api/analytics/ga4',{headers:{host:'settley.co'}}))).status,204);
- assert.equal((await api.HEAD(new NextRequest(origin+'/api/analytics/ga4',{headers:{host:'preview.netlify.app'}}))).status,503);
+ const readiness=await api.GET(new NextRequest(origin+'/api/analytics/ga4',{headers:{host:'settley.co'}}));
+ assert.equal(readiness.status,204);assert.equal(await readiness.text(),'');assert.equal(readiness.headers.get('cache-control'),'no-store');
+ assert.equal((await route({},()=>assert.fail('provider called during readiness')).GET(new NextRequest(origin+'/api/analytics/ga4',{headers:{host:'settley.co'}}))).status,503);
+ assert.equal((await api.GET(new NextRequest(origin+'/api/analytics/ga4',{headers:{host:'preview.netlify.app'}}))).status,503);
  assert.equal(shared.exports.ga4Page('/articles/random-private-looking-slug'),'articles');
  assert.equal(shared.exports.ga4Page('/dashboard/123'),null);
  assert.equal(shared.exports.ga4Source('?utm_source=email%40example.invalid','https://evil.invalid/person'),null);
