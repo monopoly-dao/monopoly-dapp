@@ -37,6 +37,10 @@ export const unauthentiatedNavLinks = [
     label: 'Protocol',
     route: '/protocol',
   },
+  {
+    label: 'Articles',
+    route: '/articles',
+  },
 ];
 
 export const authenticatedNavLinks = [
@@ -67,6 +71,10 @@ export const authenticatedNavLinks = [
   {
     label: 'Protocol',
     route: '/protocol',
+  },
+  {
+    label: 'Articles',
+    route: '/articles',
   },
 ];
 

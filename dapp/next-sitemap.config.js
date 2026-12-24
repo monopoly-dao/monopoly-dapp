@@ -2,6 +2,10 @@
  * @type {import('next-sitemap').IConfig}
  * @see https://github.com/iamvishnusankar/next-sitemap#readme
  */
+const fs = require('node:fs');
+const path = require('node:path');
+const reviewedArticles = require('./src/lib/articles/review-policy.json');
+
 module.exports = {
   // !STARTERCONF Change the siteUrl
   /** Without additional '/' on the end, e.g. https://theodorusclarence.com */
@@ -20,11 +24,32 @@ module.exports = {
       alternateRefs: config.alternateRefs ?? [],
     };
   },
-  additionalPaths: async (config) => [
-    await config.transform(config, '/listings'),
-    await config.transform(config, '/listing/silver-001'),
-    await config.transform(config, '/dashboard'),
-    await config.transform(config, '/faqs'),
-    await config.transform(config, '/protocol'),
-  ],
+  additionalPaths: async (config) => {
+    const existingPaths = [
+      '/',
+      '/listings',
+      '/listing/silver-001',
+      '/dashboard',
+      '/faqs',
+      '/protocol',
+      '/vaults',
+      '/articles',
+      '/property',
+      '/precious-metals',
+      '/raise-capital',
+      '/lending',
+    ].filter((route) =>
+      fs.existsSync(
+        path.join(__dirname, 'src/app/(grouped-layout)', route, 'page.tsx')
+      )
+    );
+    const articlePaths = reviewedArticles.map(
+      (entry) => `/articles/${entry.historicalSlug}`
+    );
+    return Promise.all(
+      [...existingPaths, ...articlePaths].map((route) =>
+        config.transform(config, route)
+      )
+    );
+  },
 };

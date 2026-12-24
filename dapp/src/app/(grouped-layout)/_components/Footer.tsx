@@ -10,6 +10,7 @@ const aboutLinks = [
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Browse Listings', href: '/listings' },
   { label: 'Protocol Paper', href: '/protocol' },
+  { label: 'Articles', href: '/articles' },
   {
     label: 'Developers',
     href: 'https://settley.gitbook.io/settley',
