@@ -17,11 +17,26 @@ import MobileMenuContainer from './MobileMenuContainer';
 import SettleyLogo from '../SettleyLogo';
 
 export const unauthentiatedNavLinks = [
-  { label: 'Assets', route: '/assets' },
-  { label: 'How It Works', route: '/vaults' },
-  { label: 'Property Demos', route: '/listings' },
-  { label: 'Protocol', route: '/protocol' },
-  { label: 'Research', route: '/articles' },
+  {
+    label: 'For Owners',
+    route: '/vaults#owners',
+  },
+  {
+    label: 'For Lenders',
+    route: '/vaults#lenders',
+  },
+  {
+    label: 'How Vaults Work',
+    route: '/vaults#how-vaults-work',
+  },
+  {
+    label: 'Browse Listings',
+    route: '/listings',
+  },
+  {
+    label: 'Protocol',
+    route: '/protocol',
+  },
 ];
 
 export const authenticatedNavLinks = [

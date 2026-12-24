@@ -1,58 +1,61 @@
-import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 const personaCards = [
   {
-    eyebrow: 'For asset owners',
-    title: 'Document your asset.',
-    body: 'Explore what records, valuation and ownership terms a future financing structure may require.',
-    cta: 'Discuss an asset',
-    href: 'mailto:hello@settley.co?subject=Asset%20ownership%20research',
+    eyebrow: 'I own an asset',
+    title: 'Raise without selling the whole asset',
+    body: 'List your asset, set your raise terms, and access capital from buyers and lenders while keeping ownership intact.',
+    cta: 'Raise from my asset',
+    href: 'mailto:hello@settley.co?subject=Raise%20from%20my%20asset',
   },
   {
-    eyebrow: 'For researchers and partners',
-    title: 'Understand the framework.',
-    body: 'Examine how asset-specific purchase and credit facilities could work when eligibility, funding and recovery conditions are satisfied.',
-    cta: 'Read the protocol',
-    href: '/protocol',
+    eyebrow: 'I want to invest',
+    title: 'Own a legally structured asset share',
+    body: 'Browse available listings and secure an ownership stake from a fraction of the full asset value.',
+    cta: 'Browse Listings',
+    href: '/listings',
   },
   {
-    eyebrow: 'For the curious',
-    title: 'Follow our progress.',
-    body: 'See the evidence behind our first acquisition and the earlier property ownership prototype.',
-    cta: 'View the register',
-    href: '/assets',
+    eyebrow: 'I deploy assets',
+    title: 'Bring asset inventory to ready capital',
+    body: 'Bring your asset inventory to qualified buyers and lenders with the right structure and ownership records already in place.',
+    cta: 'Talk to us',
+    href: 'mailto:hello@settley.co?subject=Deploy%20assets%20on%20Settley',
   },
 ];
 
 export default function PersonaSelector() {
   return (
-    <section className='px-[5%] py-14 sm:px-[7%] sm:py-20'>
-      <h2 className='mb-8 max-w-[680px] text-3xl font-medium sm:text-5xl'>
-        Explore Settley
-      </h2>
+    <section className='px-[5%] py-12 sm:px-[7%] sm:py-20'>
+      <div className='mb-8 max-w-[680px]'>
+        <h2 className='text-3xl font-medium sm:text-5xl'>
+          What brings you here?
+        </h2>
+        <p className='mt-4 text-dark-grey'>
+          Choose the path that matches what you want to do with your assets.
+        </p>
+      </div>
+
       <div className='grid grid-cols-1 gap-5 lg:grid-cols-3'>
         {personaCards.map((card) => (
           <article
             key={card.eyebrow}
-            className='flex min-h-[250px] flex-col justify-between rounded-lg border border-medium-grey bg-white p-6'
+            className='flex min-h-[260px] flex-col justify-between rounded-[8px] border border-[#D6D3D1] bg-white p-6'
           >
             <div>
-              <p className='mb-5 font-inter text-xs font-medium uppercase tracking-[0.13em] text-dark-grey'>
+              <p className='mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-dark-grey'>
                 {card.eyebrow}
               </p>
               <h3 className='text-2xl font-medium leading-tight'>
                 {card.title}
               </h3>
-              <p className='mt-4 font-inter text-sm leading-relaxed text-dark-grey'>
-                {card.body}
-              </p>
+              <p className='mt-4 text-dark-grey'>{card.body}</p>
             </div>
             <Link
               href={card.href}
-              className='mt-8 inline-flex items-center gap-3 text-sm font-medium text-navy underline underline-offset-4'
+              className='mt-8 text-sm font-medium underline'
             >
-              {card.cta} <ArrowUpRight size={15} aria-hidden='true' />
+              {card.cta}
             </Link>
           </article>
         ))}

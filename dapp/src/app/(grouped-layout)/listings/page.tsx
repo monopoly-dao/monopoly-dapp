@@ -60,12 +60,14 @@ export default function Page() {
               What you are looking at
             </p>
             <h2 className='font-medium text-2xl sm:text-3xl text-[#1C1917]'>
-              Property proof of concept.
+              Each listing starts with a property. The opportunity depends on
+              the structure.
             </h2>
             <p className='mt-5 text-[#44403C]'>
-              The property pages illustrate tokenized ownership and
-              asset-specific vault workflows. These listings are demonstrations,
-              not live investment offerings.
+              These property listings are proofs of concept, illustrating
+              tokenized ownership and vault workflows backed by pledged property
+              tokens. The property page is where you review the asset,
+              documents, tokens available, and terms.
             </p>
           </div>
           <div className='bg-cream rounded-[8px] p-5 flex flex-col justify-between gap-5'>
@@ -74,8 +76,8 @@ export default function Page() {
                 New to Settley vaults?
               </h3>
               <p className='mt-3 text-[#44403C]'>
-                Explore how the proposed protocol would connect eligible asset
-                ownership to funded facilities.
+                Learn how owners raise, buyers buy tokens, and lenders review
+                collateral before funding.
               </p>
             </div>
             <Link
@@ -88,7 +90,9 @@ export default function Page() {
         </section>
 
         <div className='flex flex-col lg:flex-row gap-3 justify-between items-start mb-16'>
-          <h2 className='font-medium text-3xl sm:text-4xl'>Property demos</h2>
+          <h2 className='font-medium text-3xl sm:text-4xl'>
+            Property Listings
+          </h2>
           <PropertiesFilter />
         </div>
 

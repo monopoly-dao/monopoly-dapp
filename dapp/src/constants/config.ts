@@ -1,6 +1,6 @@
 export const siteConfig = {
   title: 'Settley',
   description:
-    'Settley is building real asset infrastructure for documented ownership, tokenized interests and conditional liquidity. Explore the asset register and protocol research.',
+    'Own a legally structured stake in real assets, lend against them, or raise capital without buying or selling the whole asset. Fractional asset ownership made simple.',
   url: 'https://settley.co',
 };

@@ -8,9 +8,7 @@ import FooterColumnLinks from './FooterColumnLinks';
 
 const aboutLinks = [
   { label: 'How it works', href: '/#how-it-works' },
-  { label: 'Asset register', href: '/assets' },
-  { label: 'Property demos', href: '/listings' },
-  { label: 'Research', href: '/articles' },
+  { label: 'Browse Listings', href: '/listings' },
   { label: 'Protocol Paper', href: '/protocol' },
   {
     label: 'Developers',
@@ -56,9 +54,8 @@ export default function Footer() {
         <div className='col-span-2 lg:col-span-3'>
           <SubscriptionForm />
           <p className='mt-5 max-w-[620px] text-sm text-dark-grey'>
-            Settley is developing infrastructure for real asset ownership and
-            conditional liquidity. The register and prototypes document
-            development progress, not investment offerings.
+            For asset owners and investors where supported by the applicable
+            asset structure, eligibility checks, and local rules.
           </p>
         </div>
         <div className='lg:col-span-1 justify-self-start lg:justify-self-center'>
@@ -72,7 +69,7 @@ export default function Footer() {
         </div>
       </div>
       <div className='border-t pb-10 sm:pb-20 bg-white text-black border-black pt-8 flex flex-col gap-4 sm:gap-0 sm:flex-row items-start sm:items-center justify-between'>
-        <p>© {new Date().getFullYear()} Settley. All rights reserved.</p>
+        <p>© 2024 Settley. All rights reserved.</p>
         <div className='flex items-center text-sm gap-6'>
           <Link href='/' className='underline'>
             Privacy Policy

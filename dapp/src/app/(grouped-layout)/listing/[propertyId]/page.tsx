@@ -44,19 +44,19 @@ Promise<Metadata> {
   const location = `${stateOrProvince}, ${country}`;
 
   return {
-    title: `${name} | ${location} property demo`,
-    description: `Property proof of concept: ${description}`.substring(0, 160),
+    title: `${name} | ${location} | Settley`,
+    description: description.substring(0, 160),
     openGraph: {
-      title: `${name} | Property demo`,
-      description: `Illustrative property workflow: ${description}`,
+      title: name,
+      description: description,
       url: `${siteConfig.url}/listing/${params.propertyId}`,
       images: photos.length > 0 ? [photos[0].url] : [],
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${name} | Property demo`,
-      description: `Illustrative property workflow: ${description}`,
+      title: name,
+      description: description,
       images: photos.length > 0 ? [photos[0].url] : [],
     },
   };
@@ -71,10 +71,15 @@ export default async function Page({ params }: Props) {
 
   const propertySchema = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': 'RealEstateListing',
     name: property.propertyDetails.name,
-    description: `Property proof of concept: ${property.propertyDetails.description}`,
+    description: property.propertyDetails.description,
     image: property.propertyDetails.photos.map((p) => p.url),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: property.propertyDetails.stateOrProvince,
+      addressCountry: property.propertyDetails.country,
+    },
   };
 
   return (

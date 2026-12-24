@@ -1,60 +1,90 @@
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+'use client';
+
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+
+import Button from '@/components/buttons/Button';
 
 const steps = [
   {
-    number: '01',
-    title: 'Identify the asset',
-    copy: 'Record the acquisition, legal owner, custody arrangement and dated valuation. Evidence depends on the type of asset.',
+    title: 'List the asset',
+    copy: 'An owner or deployer submits the asset, documents, and ownership records for review.',
   },
   {
-    number: '02',
-    title: 'Establish the rights',
-    copy: 'Define what a token would represent, who can hold it and how offchain rights can be enforced.',
+    title: 'Create the tokens',
+    copy: 'The asset is structured into tokens that buyers can purchase and holders can track.',
   },
   {
-    number: '03',
-    title: 'Evaluate liquidity',
-    copy: 'Assess a funded purchase or credit facility against valuation quality, eligibility, available capital and enforceable terms.',
+    title: 'Choose the capital path',
+    copy: 'The owner can sell tokens, request an asset-backed loan, or support both paths.',
+  },
+  {
+    title: 'Buyers and lenders participate',
+    copy: 'Buyers buy asset tokens. Lenders fund loans against pledged asset tokens.',
+  },
+  {
+    title: 'Track what happens next',
+    copy: 'Holdings, repayments, documents, and key updates stay tied to the asset.',
   },
 ];
 
 export default function HowItWorks() {
+  const router = useRouter();
+
   return (
-    <section
+    <div
       id='vault-flow'
-      className='bg-cream px-[5%] py-14 sm:px-[7%] sm:py-20'
+      className='flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 sm:gap-14 bg-cream py-12 sm:py-20 lg:py-28 px-[5%] lg:px-[7%]'
     >
       <span id='how-it-works' className='sr-only' />
-      <div className='mb-10 grid gap-5 lg:grid-cols-[1fr_0.8fr] lg:items-end'>
-        <h2 className='max-w-xl text-3xl font-medium leading-tight sm:text-5xl'>
-          Ownership comes before liquidity.
-        </h2>
-        <p className='max-w-lg font-inter leading-relaxed text-dark-grey'>
-          Our proposed framework starts with the real asset, not the token. Each
-          stage must stand on its own evidence.
-        </p>
-      </div>
-      <div className='grid gap-8 md:grid-cols-3'>
-        {steps.map((step) => (
-          <article key={step.number} className='border-t border-navy/25 pt-5'>
-            <p className='mb-8 font-inter text-xs font-medium text-dark-grey'>
-              {step.number}
+      <div className='flex flex-col gap-6 lg:w-1/2'>
+        <h2 className='font-medium text-3xl sm:text-5xl'>How Settley works</h2>
+        <div className='w-full lg:w-4/5 flex flex-col gap-5'>
+          <div>
+            <p className='font-semibold'>1. List or browse</p>
+            <p className='text-dark-grey'>
+              Owners list an asset and set raise terms. Buyers browse
+              opportunities with clear ownership terms attached.
             </p>
-            <h3 className='text-2xl font-medium'>{step.title}</h3>
-            <p className='mt-4 max-w-md font-inter text-sm leading-relaxed text-dark-grey'>
-              {step.copy}
+          </div>
+          <div>
+            <p className='font-semibold'>2. Structure and verify</p>
+            <p className='text-dark-grey'>
+              The legal structure and ownership records for each asset must be
+              in place before it goes live.
             </p>
-          </article>
-        ))}
+          </div>
+          <div>
+            <p className='font-semibold'>3. Own, lend, or raise</p>
+            <p className='text-dark-grey'>
+              Buyers receive a documented ownership stake. Lenders fund
+              asset-backed positions. Owners access capital without selling.
+            </p>
+          </div>
+        </div>
+        <Button
+          onClick={() => router.push('/listings')}
+          className='py-4 px-6 bg-navy text-white w-fit font-medium'
+        >
+          Browse Listings
+          <Image
+            src='/icons/white arrow.png'
+            alt='arrow'
+            width={33}
+            height={1}
+          />
+        </Button>
       </div>
-      <Link
-        href='/vaults'
-        className='mt-10 inline-flex items-center gap-3 rounded-md bg-navy px-5 py-3 text-sm font-medium text-white'
-      >
-        How vaults are designed to work{' '}
-        <ArrowRight size={17} aria-hidden='true' />
-      </Link>
-    </section>
+
+      <Image
+        src='/images/own a property.png'
+        alt='own a property'
+        width={591}
+        height={548}
+        quality={80}
+        sizes='(min-width: 1280px) 591px, (min-width: 1024px) 500px, 100vw'
+        className='w-full lg:w-[500px] xl:w-[591px] h-auto object-cover'
+      />
+    </div>
   );
 }

@@ -22,7 +22,6 @@ module.exports = {
   },
   additionalPaths: async (config) => [
     await config.transform(config, '/listings'),
-    await config.transform(config, '/assets'),
     await config.transform(config, '/dashboard'),
     await config.transform(config, '/faqs'),
     await config.transform(config, '/protocol'),

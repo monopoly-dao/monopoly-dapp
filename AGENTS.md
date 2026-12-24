@@ -5,9 +5,9 @@ This repo is for Settley, maintained under the Monopoly DAO GitHub organization.
 ## Product Positioning Rules
 
 - Settley is real-asset infrastructure, not merely a real-estate marketplace.
-- The public positioning is asset-agnostic real-asset infrastructure. Property is an earlier proof of concept; the first confirmed physical asset acquisition is silver bullion (Asset #001).
+- The public positioning is asset-agnostic conditional liquidity infrastructure for tokenized real assets; property remains an earlier proof of concept.
 - Settley exists to make eligible assets easier to own, finance, collateralize, and settle onchain.
-- Public copy should stay simple and distinguish documented evidence from plans: acquisition, title, custody, dated valuation, tokenization and conditional liquidity. Do not present any unvalidated stage as complete.
+- Public copy should stay simple: own part of an asset, lend against one, raise against collateral.
 - Use `property` for the asset users care about and `tokens` for what investors buy or hold.
 - Technical pages and internal docs may use tokenization, lending vaults, compliance, collateral, onchain/offchain settlement, repayment, and enforcement language.
 - Do not reduce Settley to "just real estate" in FAQs, metadata, docs, authenticated investor flows, or future landing copy.
@@ -16,21 +16,21 @@ This repo is for Settley, maintained under the Monopoly DAO GitHub organization.
 
 ## Source Material
 
-- Current protocol working paper: https://doi.org/10.5281/zenodo.25418437 (version-independent DOI; bundled PDF is an earlier edition).
+- Protocol paper: `dapp/public/papers/settley-conditional-liquidity-infrastructure.pdf`
 - Stellar architecture plan: `docs/settley-stellar-technical-architecture.md`
 - Product marketing context: `.agents/product-marketing.md`
 
 ## Copy Guardrails
 
-- Homepage and public navigation should lead with real assets and the evidence register, not property-first positioning. Existing property workflows are demos, not current offerings.
+- Homepage hero should retain its existing structure and plain-language copy, using asset-agnostic wording.
 - FAQs and deeper copy should preserve the broader infrastructure story.
-- Technical or future-state capability wording (qualify as proposed; do not invite investment, lending or borrowing):
+- Good public wording:
   - `Own part of a property or asset.`
   - `Buy property tokens.`
   - `Buy tokens that represent property ownership.`
   - `Lend against real-asset collateral.`
   - `Raise money without selling the whole asset.`
-  - `Infrastructure for tokenized real assets.`
+  - `Infrastructure for tokenized real assets, starting with real estate.`
 - Avoid vague or narrow wording:
   - `real-estate platform` as the whole category
   - `asset-backed opportunities` without explaining ownership or lending

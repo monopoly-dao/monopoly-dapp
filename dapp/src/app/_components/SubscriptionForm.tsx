@@ -75,8 +75,8 @@ export default function SubscriptionForm() {
     <form onSubmit={handleSubmit} className='w-full flex flex-col gap-5'>
       <SettleyLogo colour='no-beta' />
       <p>
-        Get research, asset register updates and development milestones from
-        Settley.
+        Join our newsletter for new ownership opportunities, vault openings, and
+        asset updates.
       </p>
 
       <div className='relative flex items-center'>

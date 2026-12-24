@@ -43,12 +43,8 @@ export default function PropertyDetailClient({
           href='/listings'
           className='text-sm font-inter hover:text-navy transition-colors'
         >
-          Back to property demos
+          Back to search results
         </Link>
-        <p className='mt-4 rounded-md border border-navy/20 bg-cream p-4 text-sm text-navy'>
-          Property proof of concept. The details and token workflows shown here
-          are demonstrations, not an offer to invest, borrow or lend.
-        </p>
         <div className='grid mt-8 grid-cols-3 grid-rows-3 gap-4 h-[500px] sm:h-[800px]'>
           <div className='col-span-3 row-span-2 rounded-2xl overflow-hidden'>
             <ListingImage

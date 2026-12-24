@@ -98,11 +98,6 @@ export default function VaultPlayground() {
       id='playground'
       className='px-[5%] lg:px-[7%] py-16 sm:py-24 bg-cream border-b border-[#D6D3D1]'
     >
-      <p className='mb-6 rounded-md border border-navy/20 bg-white p-4 font-inter text-sm text-navy'>
-        Illustrative property simulation only. Inputs and outputs are
-        hypothetical; they are not current rates, available financing or an
-        investment offer.
-      </p>
       <div className='mb-10 max-w-4xl'>
         <p className='mb-4 text-sm uppercase tracking-[0.18em] text-[#57534E]'>
           Try a vault

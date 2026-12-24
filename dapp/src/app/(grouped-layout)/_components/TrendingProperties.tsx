@@ -43,10 +43,10 @@ export default function TrendingProperties() {
     <div className='flex flex-col gap-6 sm:gap-12 bg-white py-12 sm:py-20 lg:py-28 px-[5%] lg:px-[7%]'>
       <div className='flex justify-between items-start'>
         <div>
-          <h2 className='text-3xl sm:text-4xl'>Properties on Settley</h2>
+          <h2 className='text-3xl sm:text-4xl'>Listings on Settley</h2>
           <p className='mt-4 max-w-[620px] text-dark-grey'>
-            Browse properties with documented ownership terms, raise details,
-            and clear status before you commit.
+            Browse listings with documented ownership terms, raise details, and
+            clear status before you commit.
           </p>
         </div>
         <Link

@@ -31,9 +31,9 @@ This is the preliminary design reference for Settley. It exists so future UI wor
 
 ## Product Copy Rules
 
-- Settley is building asset-agnostic real-asset ownership infrastructure. Public pages lead with the evidence register; property remains an earlier prototype.
-- Public pages should stay human: acquisition, documented rights, custody, valuation, proposed tokenization and conditional liquidity. Distinguish verified facts from plans; do not present demonstrations as offerings.
-- Use the specific asset class when it clarifies the record, not as a proxy for every asset.
+- Settley is real-asset infrastructure; public positioning is asset-agnostic.
+- Public pages should stay human: buy property tokens, lend against property, raise against collateral.
+- Use `property` for the asset users understand.
 - Use `tokens` for what users buy and hold.
 - Use `real-asset infrastructure` in deeper copy, FAQs, metadata, docs, and technical pages.
 - Avoid reducing Settley to only a real-estate marketplace.
@@ -41,7 +41,7 @@ This is the preliminary design reference for Settley. It exists so future UI wor
 ## UI Rules
 
 - Public pages and authenticated pages should feel like the same product.
-- Auth pages retain the canonical `Settley.svg` logo and existing account workflows; avoid describing all real assets as property.
+- Auth pages should use the canonical `Settley.svg` logo and plain product copy about property tokens and account activity.
 - Dashboard pages should speak in terms of token holdings, activity, bookmarks, and future vault activity.
 - Do not introduce fake flows. If lending/vault functionality is not implemented in a user flow yet, explain it as context or link to `/vaults`.
 - Keep technical language on protocol/docs pages. Customer-facing copy should be direct and concrete.
@@ -51,5 +51,5 @@ This is the preliminary design reference for Settley. It exists so future UI wor
 - Preferred PR19 base branch: `codex/scf-stellar-architecture`.
 - Auth UI improvements are being ported from `origin/mubaraq/frontend-cleanup`.
 - The current merged working branch is `codex/pr19-auth-frontend-cleanup`.
-- Current working paper: https://doi.org/10.5281/zenodo.25418437 (bundled PDF is an earlier edition)..
+- Protocol paper: `dapp/public/papers/settley-conditional-liquidity-infrastructure.pdf`.
 - Stellar architecture plan: `docs/settley-stellar-technical-architecture.md`.

@@ -2,22 +2,22 @@
 
 ## One-Line Positioning
 
-Settley is building infrastructure for documented ownership and conditional liquidity across real-world assets.
+Settley is infrastructure for tokenized real assets.
 
 ## What Settley Is Building
 
-The proposed framework connects eligible real assets with documented rights, tokenized interests and funded purchase or credit facilities. Property was an earlier proof of concept. Asset #001 is silver bullion; purchase is confirmed, while title, custody, dated valuation, tokenization and conditional liquidity remain to be validated.
+Settley helps eligible assets become easier to own, finance, collateralize, and settle onchain. Property was the earlier proof of concept: investors can own part of a property or lend against one, while owners can raise money without selling the whole asset.
 
-The current public experience is an evidence register and research, not an investment or financing offering. The proposed infrastructure is asset-agnostic, with asset-specific evidence, valuation, underwriting and enforceable rights.
+The broader vision is conditional liquidity infrastructure for tokenized real assets. Real estate is the first use case because it makes the ownership, collateral, documentation, and lending problems concrete.
 
-## Proposed future-state audience roles (not current services)
+## Audience Roles
 
 - Asset owners: bring eligible assets onchain and raise money against them without forcing a full sale.
 - Buyers/investors: own part of an asset with clearer rights, records, and documents.
 - Lenders: provide stablecoins against real-asset collateral with agreed rates and repayment dates.
 - Deployers/admins: package property or other asset inventory into compliant structures for buyers and lenders.
 
-## Plain-language future-state patterns (qualify as proposed)
+## Approved Plain-Language Patterns
 
 - `Own part of a property.`
 - `Buy property tokens.`
@@ -25,7 +25,7 @@ The current public experience is an evidence register and research, not an inves
 - `Lend against a property and accept the asset as collateral.`
 - `Raise money without selling the whole asset.`
 - `Bring eligible assets onchain.`
-- `Infrastructure for tokenized real assets.`
+- `Infrastructure for tokenized real assets, starting with real estate.`
 - `Buy ownership, fund a loan, or raise against collateral.`
 - `Own property through tokens.`
 
@@ -57,9 +57,9 @@ The current public experience is an evidence register and research, not an inves
 - Treat `Logo DARK.svg` and `Logo WHITE.svg` as compact legacy marks, not the default Settley logo.
 - Do not write `Settley.` as styled text to imitate the logo.
 - Keep the logo separate from editorial headings. `font-playfair` can be used for headings, but not for the brand wordmark.
-- Auth, dashboard, and marketing surfaces should share the same brand system: logo component, existing color tokens, and clear asset-agnostic copy.
+- Auth, dashboard, and marketing surfaces should share the same brand system: logo component, existing color tokens, and simple property-token copy.
 
 ## Source Material
 
-- Current working paper: https://doi.org/10.5281/zenodo.25418437 (bundled PDF is an earlier edition).
+- Protocol paper: `dapp/public/papers/settley-conditional-liquidity-infrastructure.pdf`
 - Stellar architecture plan: `docs/settley-stellar-technical-architecture.md`
