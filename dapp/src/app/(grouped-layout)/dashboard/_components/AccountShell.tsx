@@ -37,25 +37,51 @@ export default function AccountShell({ children }: PropsWithChildren) {
           <div className='mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12'>
             <SettleyLogo colour='no-beta' />
             <div className='ml-auto flex items-center gap-3 sm:gap-5'>
-              <div
-                role='group'
-                aria-label='Wallet network'
-                className='flex items-center rounded-[6px] border border-medium-grey bg-[#F8F7F4] p-1 text-sm'
+              <button
+                type='button'
+                role='switch'
+                aria-label='Live network'
+                aria-checked={network === 'live'}
+                onClick={() => setNetwork(network === 'demo' ? 'live' : 'demo')}
+                className='inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
               >
-                {(['demo', 'live'] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    type='button'
-                    aria-pressed={network === mode}
-                    onClick={() => setNetwork(mode)}
-                    className={`rounded-[4px] px-3 py-2 font-medium ${
-                      network === mode ? 'bg-navy text-white' : 'text-dark-grey'
+                <span
+                  aria-hidden='true'
+                  className={
+                    network === 'demo'
+                      ? 'font-medium text-navy'
+                      : 'text-dark-grey'
+                  }
+                >
+                  Demo
+                </span>
+                <span
+                  aria-hidden='true'
+                  className={`relative inline-flex h-[16px] w-[30px] items-center rounded-full border transition-colors ${
+                    network === 'live'
+                      ? 'border-navy bg-navy'
+                      : 'border-[#9C9993] bg-[#D6D3D1]'
+                  }`}
+                >
+                  <span
+                    className={`absolute left-[1px] h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${
+                      network === 'live'
+                        ? 'translate-x-[14px]'
+                        : 'translate-x-0'
                     }`}
-                  >
-                    {mode === 'demo' ? 'Demo' : 'Live'}
-                  </button>
-                ))}
-              </div>
+                  />
+                </span>
+                <span
+                  aria-hidden='true'
+                  className={
+                    network === 'live'
+                      ? 'font-medium text-navy'
+                      : 'text-dark-grey'
+                  }
+                >
+                  Live
+                </span>
+              </button>
               <button
                 type='button'
                 onClick={() => signOut({ callbackUrl: '/login' })}
