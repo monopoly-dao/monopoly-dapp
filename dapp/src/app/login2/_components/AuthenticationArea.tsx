@@ -4,6 +4,7 @@ import { useFormik } from 'formik';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
+import posthog from 'posthog-js';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
@@ -47,6 +48,9 @@ export default function AuthenticationArea() {
             setShowPassword(false);
 
             return;
+          }
+          if (!res?.error) {
+            posthog.capture('user_logged_in', { method: 'credentials' });
           }
           // resetForm();
           const callbackUrl = searchParams.get('callbackUrl');
@@ -215,7 +219,10 @@ export default function AuthenticationArea() {
             <button
               type='button'
               className='w-full flex items-center justify-center gap-[24px] py-4 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all duration-300 group'
-              onClick={() => signIn('google')}
+              onClick={() => {
+                posthog.capture('google_sign_in_started');
+                signIn('google');
+              }}
             >
               <svg
                 className='w-5 h-5'

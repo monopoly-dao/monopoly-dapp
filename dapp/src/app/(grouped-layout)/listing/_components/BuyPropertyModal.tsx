@@ -1,6 +1,7 @@
 'use client';
 
 import { useFormik } from 'formik';
+import posthog from 'posthog-js';
 import toast from 'react-hot-toast';
 import { object, string } from 'yup';
 
@@ -50,6 +51,13 @@ export default function BuyPropertyModal({
             units: tokenCount,
           }).unwrap();
 
+          posthog.capture('property_tokens_purchased', {
+            property_id: propertyId,
+            property_symbol: propertySymbol,
+            units: tokenCount,
+            price_per_token: pricePerToken,
+            total_value: tokenCount * pricePerToken,
+          });
           toast.success(
             `You bought ${formatAmount(tokenCount)} property tokens`
           );

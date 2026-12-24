@@ -1,6 +1,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
+import posthog from 'posthog-js';
 
 import useDisclosure from '@/hooks/useDisclosure';
 
@@ -43,7 +44,13 @@ export default function BuyTab({
         <Button
           variant='ghost'
           onClick={() => {
-            authenticatedFuncWrapper(openBuy, session.status);
+            authenticatedFuncWrapper(() => {
+              posthog.capture('property_purchase_started', {
+                property_id: propertyId,
+                property_symbol: propertySymbol,
+              });
+              openBuy();
+            }, session.status);
           }}
           className='max-w-[258px] py-4 w-full bg-navy text-white border-navy'
         >

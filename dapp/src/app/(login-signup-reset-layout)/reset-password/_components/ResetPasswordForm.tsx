@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useFormik } from 'formik';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import posthog from 'posthog-js';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { GoArrowRight } from 'react-icons/go';
 import { object, string } from 'yup';
@@ -52,6 +53,7 @@ export default function ResetPasswordForm({ setIsFormSubmitted }: Props) {
           )}`
         );
 
+        posthog.capture('password_reset_requested');
         resetForm();
 
         // toast.success(

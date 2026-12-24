@@ -2,6 +2,9 @@ import 'server-only';
 
 import { NextRequest, NextResponse } from 'next/server';
 
+import { emitPostHogLog } from '@/lib/posthog-logs';
+import { getPostHogClient } from '@/lib/posthog-server';
+
 export const dynamic = 'force-dynamic';
 
 function response(status: number) {
@@ -67,7 +70,12 @@ export async function POST(request: NextRequest) {
     return response(400);
 
   const token = getServerToken();
-  if (!token) return response(503);
+  if (!token) {
+    emitPostHogLog('error', 'newsletter subscription not configured', {
+      route: '/api/newsletter',
+    });
+    return response(503);
+  }
   try {
     const upstream = await fetch('https://settley.fly.dev/subscribe', {
       method: 'POST',
@@ -80,8 +88,33 @@ export async function POST(request: NextRequest) {
       redirect: 'error',
       signal: AbortSignal.timeout(8000),
     });
+    if (upstream.ok) {
+      // Anonymous route: without the browser's ids the event is personless.
+      const posthog = getPostHogClient();
+      posthog?.capture({
+        distinctId:
+          request.headers.get('x-posthog-distinct-id') || undefined,
+        event: 'newsletter_subscribed',
+        properties: {
+          $session_id:
+            request.headers.get('x-posthog-session-id') || undefined,
+        },
+      });
+      await posthog?.flush().catch(() => undefined);
+    }
+    emitPostHogLog(
+      upstream.ok ? 'info' : 'warn',
+      upstream.ok
+        ? 'newsletter subscription accepted'
+        : 'newsletter subscription rejected by provider',
+      { route: '/api/newsletter', upstream_status: upstream.status }
+    );
     return response(upstream.ok ? 200 : 502);
-  } catch {
+  } catch (error) {
+    emitPostHogLog('error', 'newsletter provider request failed', {
+      route: '/api/newsletter',
+      error_type: error instanceof Error ? error.name : 'unknown',
+    });
     return response(502);
   }
 }

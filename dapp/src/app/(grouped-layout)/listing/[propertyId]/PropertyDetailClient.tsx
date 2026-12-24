@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import posthog from 'posthog-js';
 import { FaUmbrellaBeach } from 'react-icons/fa6';
 import { MdPool } from 'react-icons/md';
 
@@ -148,6 +149,11 @@ export default function PropertyDetailClient({
                 className='underline w-fit text-settley-text hover:text-navy transition-colors font-medium border-b border-settley-text'
                 href={`/deed/${displayProperty?._id}`}
                 target='_blank'
+                onClick={() =>
+                  posthog.capture('title_deed_viewed', {
+                    property_id: displayProperty?._id,
+                  })
+                }
               >
                 View Title Deed
               </Link>
