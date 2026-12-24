@@ -28,6 +28,7 @@ const cors = {'access-control-allow-origin':origin,'access-control-allow-headers
           return route.fulfill({status:200,headers:cors,json:{status:1}});
         }
         if(url.origin===origin) {
+          if(url.pathname==='/api/analytics/ga4' && req.method()==='POST'){gaEvents.push(req.postDataJSON());return route.fulfill({status:204});}
           if (url.pathname==='/api/silver-spot') return route.fulfill({status:200,json:{priceChf:42,chfPerUsd:.8,updatedAt:new Date().toISOString()}});
           if (url.pathname==='/api/auth/session') return route.fulfill({status:200,json:fixtureAuthenticated ? {...fixtureUser,expires:new Date(Date.now()+600000).toISOString()} : {}});
           // Do not let a POST reach any local or external service.
