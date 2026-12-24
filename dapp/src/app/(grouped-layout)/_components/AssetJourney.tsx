@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ReactNode } from 'react';
 
-import { siteConfig } from '@/constants/config';
+import { withPublicMetadata } from '@/lib/public-metadata';
 
 type JourneyLink = { label: string; href: string };
 type JourneyCard = { title: string; copy: string };
@@ -14,26 +14,7 @@ export function journeyMetadata(
   description: string,
   image = '/images/og.png'
 ): Metadata {
-  const url = `${siteConfig.url}${path}`;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: `Settley | ${title}`,
-      description,
-      url,
-      siteName: siteConfig.title,
-      type: 'website',
-      images: [`${siteConfig.url}${image}`],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `Settley | ${title}`,
-      description,
-      images: [`${siteConfig.url}${image}`],
-    },
-  };
+  return withPublicMetadata({ title, description }, path, image);
 }
 
 export const ownerContact =

@@ -2,11 +2,16 @@ import { FileText, GitBranch } from 'lucide-react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
   title: 'The Settley Whitepaper',
   description:
     'Conditional liquidity infrastructure for illiquid real-world assets.',
 };
+export function generateMetadata(): Metadata {
+  return withPublicMetadata(metadata, '/protocol', '/images/og.png');
+}
 
 const whitepaperHref = 'https://doi.org/10.5281/zenodo.25418437';
 const architectureHref =

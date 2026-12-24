@@ -219,37 +219,6 @@ export default async function RootLayout({
     // },
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.url,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Articles',
-        item: `${siteConfig.url}/articles`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'Listings',
-        item: `${siteConfig.url}/listings`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: 'Campaign',
-        item: `${siteConfig.url}/campaign`,
-      },
-    ],
-  };
-
   return (
     <html
       lang='en'
@@ -270,17 +239,12 @@ export default async function RootLayout({
             gtag('config', 'G-6KTMP46N1M');
           `}
         </Script>
-        <Script
-          defer
+        <script
           id='structured-data'
           type='application/ld+json'
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-        <Script
-          defer
-          id='breadcrumb-data'
-          type='application/ld+json'
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+          }}
         />
       </head>
       <body>

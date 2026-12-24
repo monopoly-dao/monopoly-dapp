@@ -5,11 +5,20 @@ import { silverAsset } from '@/constants/assetRecords';
 
 import AssetEditorial from '../../listings/_components/AssetEditorial';
 
-export const metadata: Metadata = {
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
   title: 'Silver bullion | Asset 001',
   description:
     'Settley Asset 001: 5 troy oz of physical silver, acquired December 2026.',
 };
+export function generateMetadata(): Metadata {
+  return withPublicMetadata(
+    metadata,
+    '/listing/silver-001',
+    '/images/asset-editorial.webp'
+  );
+}
 
 const facts = [
   { label: 'Asset ID', value: silverAsset.id },

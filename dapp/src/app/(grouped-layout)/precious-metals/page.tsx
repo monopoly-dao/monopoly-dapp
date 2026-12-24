@@ -9,12 +9,14 @@ import {
 } from '../_components/AssetJourney';
 import AssetEditorial from '../listings/_components/AssetEditorial';
 
-export const metadata = journeyMetadata(
-  '/precious-metals',
-  'Precious metals ownership',
-  'Explore Settley’s first acquired asset, 5 troy oz of physical silver, and how precious metals can fit into asset ownership.',
-  '/images/asset-editorial.webp'
-);
+export function generateMetadata() {
+  return journeyMetadata(
+    '/precious-metals',
+    'Precious metals ownership',
+    'Explore Settley’s first acquired asset, 5 troy oz of physical silver, and how precious metals can fit into asset ownership.',
+    '/images/asset-editorial.webp'
+  );
+}
 
 export default function PreciousMetalsPage() {
   return (

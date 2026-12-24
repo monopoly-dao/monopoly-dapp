@@ -7,7 +7,9 @@ import HowItWorks from './_components/HowItWorks';
 import PersonaSelector from './_components/PersonaSelector';
 import TrendingProperties from './_components/TrendingProperties';
 
-export const metadata: Metadata = {
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
   title: 'Buy a share in real assets. Raise without selling.',
   description:
     'Own a stake in real assets, lend against them, or raise capital without buying or selling the whole asset.',
@@ -27,6 +29,9 @@ export const metadata: Metadata = {
     'Settley co',
   ],
 };
+export function generateMetadata(): Metadata {
+  return withPublicMetadata(metadata, '/', '/images/og.png');
+}
 
 const pathways = [
   {

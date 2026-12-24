@@ -7,11 +7,13 @@ import {
   lenderContact,
 } from '../_components/AssetJourney';
 
-export const metadata = journeyMetadata(
-  '/lending',
-  'Asset-backed lending',
-  'Understand asset-backed lending, collateral, repayment terms and the conditional liquidity framework being developed by Settley.'
-);
+export function generateMetadata() {
+  return journeyMetadata(
+    '/lending',
+    'Asset-backed lending',
+    'Understand asset-backed lending, collateral, repayment terms and the conditional liquidity framework being developed by Settley.'
+  );
+}
 
 export default function LendingPage() {
   return (

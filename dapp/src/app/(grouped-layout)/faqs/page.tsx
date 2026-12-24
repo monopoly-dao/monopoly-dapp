@@ -5,9 +5,14 @@ import { faqs } from '@/constants/appConstants';
 
 import FAQItem from '../_components/FAQItem';
 
-export const metadata: Metadata = {
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
   title: 'Frequently Asked Questions',
 };
+export function generateMetadata(): Metadata {
+  return withPublicMetadata(metadata, '/faqs', '/images/og.png');
+}
 
 export default function Page() {
   return (

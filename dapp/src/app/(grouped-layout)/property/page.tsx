@@ -7,12 +7,14 @@ import {
   JourneySection,
 } from '../_components/AssetJourney';
 
-export const metadata = journeyMetadata(
-  '/property',
-  'Fractional property ownership',
-  'Understand fractional property ownership, the rights associated with a share, and explore Settley’s interactive property demos.',
-  '/images/landing-banner.png'
-);
+export function generateMetadata() {
+  return journeyMetadata(
+    '/property',
+    'Fractional property ownership',
+    'Understand fractional property ownership, the rights associated with a share, and explore Settley’s interactive property demos.',
+    '/images/landing-banner.png'
+  );
+}
 
 export default function PropertyPage() {
   return (

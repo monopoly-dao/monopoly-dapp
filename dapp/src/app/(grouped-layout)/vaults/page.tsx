@@ -3,11 +3,16 @@ import Link from 'next/link';
 
 import VaultPlayground from './_components/VaultPlayground';
 
-export const metadata: Metadata = {
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
   title: 'How Settley Vaults Work',
   description:
     'See how Settley helps owners raise from assets, buyers buy asset tokens, and lenders fund asset-backed loans.',
 };
+export function generateMetadata(): Metadata {
+  return withPublicMetadata(metadata, '/vaults', '/images/og.png');
+}
 
 const overviewCards = [
   {

@@ -19,11 +19,11 @@ import SettleyLogo from '../SettleyLogo';
 export const unauthentiatedNavLinks = [
   {
     label: 'For Owners',
-    route: '/vaults#owners',
+    route: '/raise-capital',
   },
   {
     label: 'For Lenders',
-    route: '/vaults#lenders',
+    route: '/lending',
   },
   {
     label: 'How Vaults Work',

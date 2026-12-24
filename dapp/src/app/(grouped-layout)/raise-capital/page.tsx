@@ -7,11 +7,13 @@ import {
   ownerContact,
 } from '../_components/AssetJourney';
 
-export const metadata = journeyMetadata(
-  '/raise-capital',
-  'Raise capital against real assets',
-  'Explore two ways to raise capital against eligible assets: selling a share or borrowing against collateral, without a full sale.'
-);
+export function generateMetadata() {
+  return journeyMetadata(
+    '/raise-capital',
+    'Raise capital against real assets',
+    'Explore two ways to raise capital against eligible assets: selling a share or borrowing against collateral, without a full sale.'
+  );
+}
 
 export default function RaiseCapitalPage() {
   return (
