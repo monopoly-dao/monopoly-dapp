@@ -8,29 +8,29 @@ export const metadata: Metadata = {
     'Conditional liquidity infrastructure for illiquid real-world assets.',
 };
 
-const whitepaperHref =
-  '/papers/settley-conditional-liquidity-infrastructure.pdf';
+const whitepaperHref = 'https://doi.org/10.5281/zenodo.25418437';
 const architectureHref =
-  'https://github.com/monopoly-dao/monopoly-dapp/blob/main/docs/settley-stellar-technical-architecture.md';
+  'https://github.com/monopoly-dao/monopoly-dapp/blob/dev-v2/docs/settley-stellar-technical-architecture.md';
 
 const mechanisms = [
   {
     title: 'Dynamic pricing',
-    copy: 'Illiquidity is explicitly priced through NAV staleness penalties and acquisition discounts.',
+    copy: 'The proposed facilities use dated NAV records, bounded acquisition discounts and valuation haircuts.',
   },
   {
     title: 'Ownership-backed credit',
-    copy: 'Token holders can borrow against their position with conservative, protocol-enforced LTV haircuts.',
+    copy: 'The proposed credit facility uses asset-specific collateral, advance limits and eligibility rules.',
   },
   {
     title: 'Bounded failure states',
-    copy: 'Circuit breakers and legally defined wind-down procedures limit liquidity death spirals.',
+    copy: 'Defined recovery and wind-down rules constrain the proposed facility when repayment or funding fails.',
   },
 ];
 
 const statusItems = [
-  'Phase 1 live: tokenized property purchases and onchain deed recording on Base.',
-  'Phase 2 in progress: settlement and recovery layer, starting with a Kenya diaspora real estate proof-of-concept.',
+  'Property proof of concept: early listing, token and deed-recording workflows illustrate the ownership model.',
+  'Asset #001: silver acquisition confirmed; custody, title and valuation evidence remain pending.',
+  'Tokenization and conditional liquidity: the framework is published, but end-to-end operational, economic and legal validation remains outstanding.',
 ];
 
 export default function ProtocolPage() {
@@ -48,8 +48,8 @@ export default function ProtocolPage() {
             Conditional liquidity infrastructure for illiquid real-world assets.
           </p>
           <p className='mt-10 text-lg sm:text-xl max-w-4xl text-[#44403C]'>
-            Tokenization solved issuance. Settley solves the liquidity
-            bottleneck.
+            Issuance alone does not create liquidity. Settley proposes a
+            framework to connect documented ownership with funded facilities.
           </p>
           <p className='mt-5 text-lg sm:text-xl max-w-4xl text-[#44403C]'>
             We propose a noncustodial, compliance-gated protocol for
@@ -63,7 +63,7 @@ export default function ProtocolPage() {
               className='bg-navy text-white rounded-[6px] py-4 px-6 w-fit font-medium flex items-center gap-3'
             >
               <FileText size={18} />
-              Read the Whitepaper
+              Read the current working paper
             </Link>
             <Link
               href={architectureHref}
@@ -105,9 +105,10 @@ export default function ProtocolPage() {
             Asset-specific credit, not pretend liquidity.
           </h2>
           <p className='mt-6 text-lg text-[#44403C]'>
-            Instead of pretending illiquid assets can trade like public
-            equities, Settley introduces the Asset-Specific Vault: a
-            programmable credit facility attached to individual illiquid assets.
+            The working paper describes asset-specific purchase and credit
+            vaults: programmable facilities attached to an asset or asset pool.
+            Available liquidity depends on settled capital, facility limits,
+            valuation, eligibility and enforceable rights.
           </p>
         </div>
 
@@ -132,7 +133,7 @@ export default function ProtocolPage() {
             Current status
           </p>
           <h2 className='text-3xl sm:text-5xl font-medium text-[#1C1917]'>
-            Built from the property wedge toward real-asset infrastructure.
+            Research, acquisition and validation.
           </h2>
           <div className='mt-8 grid grid-cols-1 gap-4'>
             {statusItems.map((item, index) => (

@@ -19,11 +19,8 @@ export default function Page() {
       <div>
         <h2 className='mb-4'>Operational</h2>
         <div className='grid grid-cols-1 gap-y-8'>
-          {faqs.slice(0, 5).map((item, id) => (
-            <FAQItem key={id} {...item} />
-          ))}
-          {faqs.slice(6).map((item, id) => (
-            <FAQItem key={id} {...item} />
+          {faqs.map((item) => (
+            <FAQItem key={item.question} {...item} />
           ))}
         </div>
       </div>

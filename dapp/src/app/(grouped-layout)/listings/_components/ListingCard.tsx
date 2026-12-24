@@ -75,10 +75,10 @@ export default function ListingCard({ property, wishlist }: Props) {
           <div className='mt-4 flex items-end justify-between'>
             <div className='flex items-end'>
               <p className='font-bold text-2xl'>$1</p>
-              <p>/token</p>
+              <p>/demo token</p>
             </div>
             <p className='text-navy/40'>
-              {formatAmount(unitsLeft)} tokens left
+              {formatAmount(unitsLeft)} demo tokens
             </p>
           </div>
         </div>

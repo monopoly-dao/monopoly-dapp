@@ -44,19 +44,19 @@ Promise<Metadata> {
   const location = `${stateOrProvince}, ${country}`;
 
   return {
-    title: `${name} | ${location} | Settley`,
-    description: description.substring(0, 160),
+    title: `${name} | ${location} property demo`,
+    description: `Property proof of concept: ${description}`.substring(0, 160),
     openGraph: {
-      title: name,
-      description: description,
+      title: `${name} | Property demo`,
+      description: `Illustrative property workflow: ${description}`,
       url: `${siteConfig.url}/listing/${params.propertyId}`,
       images: photos.length > 0 ? [photos[0].url] : [],
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: name,
-      description: description,
+      title: `${name} | Property demo`,
+      description: `Illustrative property workflow: ${description}`,
       images: photos.length > 0 ? [photos[0].url] : [],
     },
   };
@@ -71,21 +71,10 @@ export default async function Page({ params }: Props) {
 
   const propertySchema = {
     '@context': 'https://schema.org',
-    '@type': 'RealEstateListing',
+    '@type': 'WebPage',
     name: property.propertyDetails.name,
-    description: property.propertyDetails.description,
+    description: `Property proof of concept: ${property.propertyDetails.description}`,
     image: property.propertyDetails.photos.map((p) => p.url),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: property.propertyDetails.stateOrProvince,
-      addressCountry: property.propertyDetails.country,
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '1',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-    },
   };
 
   return (

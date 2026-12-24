@@ -13,38 +13,38 @@ export const DELETE_METHOD = 'DELETE';
 
 export const faqs = [
   {
-    question: 'Is Settley legally safe?',
-    answer:
-      'Every property is legally structured before it goes live. Ownership terms, documents, and participant records are prepared so buyers, owners, and lenders understand what they are entering before they commit.',
-  },
-  {
     question: 'What is Settley?',
     answer:
-      'Settley helps people own a share of property, fund property-backed opportunities, or raise capital from property without forcing a whole-asset sale.',
+      'Settley is building infrastructure for documented ownership and conditional liquidity across real-world assets. The framework is not limited to property.',
   },
   {
-    question: 'How does Settley work?',
+    question: 'Which assets are in the register?',
     answer:
-      'Owners list a property and set terms. Settley structures the ownership records. Buyers can secure a documented ownership stake, and lenders can fund property-backed positions where available.',
+      'Our first physical asset acquisition is silver bullion. The earlier property listings are proofs of concept, not live investment offerings. Other asset classes are research scope, not represented holdings.',
   },
   {
-    question: 'How is ownership documented?',
+    question: 'What has been confirmed for Asset #001?',
     answer:
-      'Ownership is tied to the legal structure and records prepared for each property. The property page explains what the ownership stake represents before a buyer participates.',
+      'The silver purchase is confirmed. Legal title, custody confirmation, dated valuation, tokenization and the conditional liquidity model have not yet been validated.',
   },
   {
-    question: 'Can owners raise capital without selling the whole asset?',
+    question: 'How would ownership be documented?',
     answer:
-      'Yes. Owners can set raise terms and make part of the property available to buyers or lenders while keeping the rest of the asset intact.',
+      'Each asset needs its own legal structure, custody arrangement, valuation and documented rights. Tokenized interests would represent those defined rights, not automatically establish them.',
   },
   {
-    question: 'What is the minimum investment?',
+    question: 'What is conditional liquidity?',
     answer:
-      'Minimums can vary by property, structure, and jurisdiction. Each property page should show the participation terms before you make a decision.',
+      'The proposed protocol connects eligible tokenized assets to funded purchase and credit facilities. Available liquidity would depend on settled capital, valuation quality, facility limits, eligibility and enforceable recovery rights; it is not guaranteed.',
   },
   {
-    question: 'How does Settley ensure compliance with legal regulations?',
+    question: 'Can I invest or borrow now?',
     answer:
-      'Settley uses eligibility checks, identity verification where required, jurisdiction-aware access rules, and documented ownership records. Private compliance documents stay protected and are not shown publicly.',
+      'The asset register records development progress. The property and vault experiences are demonstrations, not offers to buy tokens, lend, borrow or earn a return.',
+  },
+  {
+    question: 'How does Settley approach compliance?',
+    answer:
+      'Asset-specific legal arrangements, participant eligibility, transfer controls and enforceable rights are design requirements. Any future service would require the applicable permissions and arrangements for its asset and jurisdiction.',
   },
 ];

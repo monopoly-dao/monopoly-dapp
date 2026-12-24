@@ -6,49 +6,49 @@ import VaultPlayground from './_components/VaultPlayground';
 export const metadata: Metadata = {
   title: 'How Settley Vaults Work',
   description:
-    'See how Settley helps owners raise from property, buyers buy property tokens, and lenders fund property-backed loans.',
+    'Explore the proposed asset-specific ownership and conditional liquidity framework, including an illustrative property vault.',
 };
 
 const overviewCards = [
   {
-    title: 'Owners raise from property',
-    copy: 'An owner can bring eligible property to Settley, create property tokens, and request capital without selling the whole asset.',
+    title: 'Owners document the asset',
+    copy: 'An owner would provide asset-specific evidence, legal records and valuation before an eligible token or financing structure could be considered.',
   },
   {
-    title: 'Buyers buy tokens',
-    copy: 'A buyer reviews the property and buys tokens tied to that opportunity, instead of trying to buy the entire property alone.',
+    title: 'Ownership interests are defined',
+    copy: 'A token would represent defined rights in a specific asset or pool, subject to eligibility and legal arrangements.',
   },
   {
-    title: 'Lenders fund loans',
-    copy: 'A lender can fund a property-backed loan after reviewing the collateral, rate, repayment date, and documents.',
+    title: 'Facilities are funded',
+    copy: 'A credit facility would require settled capital, acceptable collateral, terms, documented rights and a defined recovery process.',
   },
 ];
 
 const vaultSteps = [
   {
-    title: 'Property comes in',
-    copy: 'The owner or deployer submits the property, documents, ownership records, and basic terms.',
+    title: 'An eligible asset is identified',
+    copy: 'The owner or deployer provides acquisition, ownership, custody, valuation and legal records appropriate to the asset.',
   },
   {
-    title: 'Tokens are created',
-    copy: 'The property is represented by tokens so ownership and collateral can be tracked clearly.',
+    title: 'Tokenized interests are defined',
+    copy: 'The rights represented by any future tokens and their eligibility controls would be defined first.',
   },
   {
     title: 'A vault sits beside it',
-    copy: 'The vault is where a loan request can live. It holds the terms lenders need to review before funding.',
+    copy: 'The proposed vault records terms, funding constraints and eligibility checks for a purchase or credit facility.',
   },
   {
     title: 'Capital chooses a path',
-    copy: 'Buyers can buy property tokens. Lenders can fund a loan backed by pledged property tokens.',
+    copy: 'Subject to funding and enforceable terms, the design supports a purchase facility or secured credit path.',
   },
   {
     title: 'Repayment or recovery is tracked',
-    copy: 'If the borrower repays, the loan closes. If not, the pledged tokens follow the agreed collateral process.',
+    copy: 'The proposed facility defines repayment and recovery rules before any transaction.',
   },
 ];
 
 const lenderChecks = [
-  'What property backs the loan',
+  'What asset backs the proposed facility',
   'How many tokens are pledged as collateral',
   'The requested loan amount',
   'The rate and repayment date',
@@ -64,25 +64,25 @@ export default function VaultsPage() {
             How Settley works
           </p>
           <h1 className='font-medium text-[46px] sm:text-[72px] lg:text-[92px] leading-[1.02] text-[#1C1917]'>
-            One property. Tokens, buyers, lenders, and a vault.
+            Conditional liquidity starts with the asset.
           </h1>
           <p className='mt-8 text-lg sm:text-2xl max-w-4xl text-[#44403C]'>
-            Settley starts with a real property. The property can be turned into
-            tokens, buyers can buy those tokens, and lenders can fund loans
-            backed by the tokens as collateral.
+            Our proposed framework connects documented asset ownership to funded
+            purchase and credit facilities. Each eligible asset requires its own
+            evidence, valuation, underwriting and legal arrangements.
           </p>
           <div className='mt-10 flex flex-col sm:flex-row gap-4'>
             <Link
               href='#playground'
               className='bg-navy text-white rounded-[6px] py-4 px-6 w-fit font-medium'
             >
-              Try the Vault
+              Explore the property simulation
             </Link>
             <Link
-              href='/listings'
+              href='/assets'
               className='border border-navy text-navy rounded-[6px] py-4 px-6 w-fit font-medium'
             >
-              Browse Properties
+              View the asset register
             </Link>
           </div>
         </div>
@@ -116,13 +116,14 @@ export default function VaultsPage() {
               The vault
             </p>
             <h2 className='text-3xl sm:text-5xl font-medium text-[#1C1917]'>
-              A vault is the loan layer for a specific property.
+              A vault is a financing facility attached to a specific asset or
+              pool.
             </h2>
             <p className='mt-6 text-lg text-[#44403C]'>
-              It does not replace the property. It sits beside the property
-              token structure and defines the loan terms: how much is being
-              raised, what collateral is pledged, what rate is offered, and when
-              repayment is due.
+              It would sit beside the ownership structure. Its terms, available
+              capital, collateral, valuation and recovery rights determine what
+              liquidity it could offer. This is proposed architecture, not a
+              live financing service.
             </p>
           </div>
 
@@ -155,19 +156,18 @@ export default function VaultsPage() {
               For owners
             </p>
             <h2 className='text-3xl sm:text-5xl font-medium text-[#1C1917]'>
-              Raise without selling the whole property.
+              Explore financing without a full asset sale.
             </h2>
           </div>
           <div className='text-lg text-[#44403C] leading-relaxed'>
             <p>
-              An owner can tokenize an eligible property and choose how to
-              access capital. They may sell tokens to buyers, request a loan
-              backed by pledged tokens, or use both paths depending on the
-              opportunity.
+              The framework would let eligible owners explore tokenized
+              interests and financing routes, subject to asset-specific legal
+              rights, valuation, funding and applicable permissions.
             </p>
             <p className='mt-5'>
-              The important point is control: the owner can set configurable
-              terms instead of being forced into a full sale on day one.
+              It is designed to evaluate financing under defined conditions
+              rather than assume that token issuance creates liquidity.
             </p>
           </div>
         </div>
@@ -180,11 +180,11 @@ export default function VaultsPage() {
               For lenders
             </p>
             <h2 className='text-3xl sm:text-5xl font-medium text-[#1C1917]'>
-              Fund a loan when the collateral and terms make sense.
+              Evaluate collateral, funding and enforceable rights.
             </h2>
             <p className='mt-6 text-lg text-[#44403C]'>
-              Lenders are not just clicking into a random listing. They need to
-              understand what backs the loan and what happens after funding.
+              Any future lender would need to assess the asset and legal rights,
+              the dated valuation, capital limits and recovery process.
             </p>
           </div>
           <div className='grid grid-cols-1 gap-3'>
@@ -206,19 +206,18 @@ export default function VaultsPage() {
             How this connects to opportunities
           </p>
           <h2 className='text-3xl sm:text-5xl font-medium text-[#1C1917]'>
-            Listings are where you review the available property opportunities.
+            The property prototype illustrates one possible use case.
           </h2>
           <p className='mt-6 text-lg text-[#44403C]'>
-            Some opportunities may be for buying property tokens. Others may
-            support lending against property collateral. The listing is the
-            place to review the property, documents, tokens available, and the
-            path being offered.
+            The existing property listings and simulator illustrate the proposed
+            workflow. They are proofs of concept, not current investment or
+            lending offerings. Follow the register for acquisition progress.
           </p>
           <Link
             href='/listings'
             className='mt-10 inline-flex bg-navy text-white rounded-[6px] py-4 px-6 w-fit font-medium'
           >
-            Browse Available Properties
+            View property demos
           </Link>
         </div>
       </section>
