@@ -186,12 +186,43 @@ const routes: JourneyLink[] = [
   { href: '/lending', label: 'For lenders' },
 ];
 
+const guides: Record<string, JourneyLink> = {
+  '/property': {
+    href: '/articles/how-to-invest-in-property-without-buying-a-house',
+    label: 'How to invest in property without buying a house',
+  },
+  '/precious-metals': {
+    href: '/articles/how-to-invest-in-silver',
+    label: 'How does investing in silver work?',
+  },
+  '/raise-capital': {
+    href: '/articles/raise-money-from-property-without-selling',
+    label: 'How to raise money from property without selling it',
+  },
+  '/lending': {
+    href: '/articles/asset-backed-lending-explained',
+    label: 'How asset-backed lending works',
+  },
+};
+
 export function ExploreJourneys({ current }: { current: string }) {
+  const guide = guides[current];
   return (
     <nav
       aria-label='Explore Settley'
       className='px-[5%] sm:px-[7%] py-10 sm:py-14'
     >
+      {guide && (
+        <p className='mb-7 text-sm text-dark-grey'>
+          Read:{' '}
+          <Link
+            href={guide.href}
+            className='text-navy underline underline-offset-4'
+          >
+            {guide.label}
+          </Link>
+        </p>
+      )}
       <h2 className='mb-5 text-2xl font-medium text-navy'>Explore Settley</h2>
       <ul className='flex flex-wrap gap-x-8 gap-y-4'>
         {routes

@@ -81,6 +81,15 @@ export default function ProtocolPage() {
         </div>
       </section>
 
+      <div className='px-[5%] lg:px-[7%] pb-10 text-sm text-dark-grey'>
+        Related reading:{' '}
+        <Link
+          href='/articles/why-tokenisation-does-not-create-liquidity'
+          className='text-navy underline underline-offset-4'
+        >
+          Why tokenisation does not create liquidity
+        </Link>
+      </div>
       <section className='px-[5%] lg:px-[7%] py-16 sm:py-24 bg-cream'>
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20'>
           <div>
@@ -130,6 +139,15 @@ export default function ProtocolPage() {
         </div>
       </section>
 
+      <div className='px-[5%] lg:px-[7%] pb-10 text-sm text-dark-grey'>
+        Related reading:{' '}
+        <Link
+          href='/articles/why-tokenisation-does-not-create-liquidity'
+          className='text-navy underline underline-offset-4'
+        >
+          Why tokenisation does not create liquidity
+        </Link>
+      </div>
       <section className='px-[5%] lg:px-[7%] py-16 sm:py-24 bg-cream'>
         <div className='max-w-4xl'>
           <p className='text-sm uppercase tracking-[0.18em] text-[#57534E] mb-4'>

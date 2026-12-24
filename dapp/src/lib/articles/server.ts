@@ -5,10 +5,12 @@ import { cache } from 'react';
 import { publicOrigin } from '@/lib/public-metadata';
 
 import { getArticleAvailability, reviewedArticles } from './availability';
+import editorialArticles from './editorial-articles.json';
 
 export type ReviewedArticle = {
   slug: string;
-  cmsSlug: string;
+  cmsSlug?: string;
+  image?: string;
   title: string;
   description: string;
   content: string;
@@ -33,6 +35,8 @@ function dateOrFallback(value: unknown, fallback: string): string {
 // a generated article or a different title silently.
 export const getReviewedArticle = cache(
   async (slug: string): Promise<ArticleResult> => {
+    const editorial = editorialArticles.find((entry) => entry.slug === slug);
+    if (editorial) return { kind: 'published', article: editorial };
     const availability = await getArticleAvailability(slug);
     if (availability.kind !== 'published') return availability;
     const { rule, source } = availability;
@@ -84,11 +88,12 @@ export async function getReviewedArticles(): Promise<ReviewedArticle[]> {
   );
   if (
     !articles.length &&
+    !editorialArticles.length &&
     results.some((result) => result.status === 'rejected')
   ) {
     throw new Error('Article service unavailable');
   }
-  return articles.sort(
+  return [...editorialArticles, ...articles].sort(
     (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)
   );
 }

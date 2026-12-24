@@ -5,6 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const reviewedArticles = require('./src/lib/articles/review-policy.json');
+const editorialArticles = require('./src/lib/articles/editorial-articles.json');
 
 module.exports = {
   // !STARTERCONF Change the siteUrl
@@ -47,9 +48,11 @@ module.exports = {
       (entry) => `/articles/${entry.historicalSlug}`
     );
     return Promise.all(
-      [...existingPaths, ...articlePaths].map((route) =>
-        config.transform(config, route)
-      )
+      [
+        ...existingPaths,
+        ...articlePaths,
+        ...editorialArticles.map((entry) => `/articles/${entry.slug}`),
+      ].map((route) => config.transform(config, route))
     );
   },
 };

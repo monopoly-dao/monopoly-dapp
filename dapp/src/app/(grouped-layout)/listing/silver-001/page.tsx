@@ -121,6 +121,12 @@ export default function SilverAssetPage() {
             >
               How it works
             </Link>
+            <Link
+              href='/articles/introducing-settley-asset-001'
+              className='mt-4 block text-sm text-navy underline underline-offset-4'
+            >
+              The story of Asset 001
+            </Link>
           </section>
         </div>
         <SilverActionPreview />

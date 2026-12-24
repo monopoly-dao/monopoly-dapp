@@ -2,6 +2,7 @@ import authMiddleware, { NextRequestWithAuth } from 'next-auth/middleware';
 import { NextFetchEvent, NextRequest, NextResponse } from 'next/server';
 
 import { getArticleAvailability } from '@/lib/articles/availability';
+import editorialArticles from '@/lib/articles/editorial-articles.json';
 
 function articleUnavailable(status: 404 | 503) {
   const title =
@@ -29,6 +30,8 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   if (path.startsWith('/articles/')) {
     try {
       const slug = path.slice('/articles/'.length).replace(/\/$/, '');
+      if (editorialArticles.some((entry) => entry.slug === slug))
+        return NextResponse.next();
       const result = await getArticleAvailability(slug);
       return result.kind === 'published'
         ? NextResponse.next()

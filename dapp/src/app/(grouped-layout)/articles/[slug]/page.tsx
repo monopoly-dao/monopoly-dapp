@@ -30,15 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       publishedTime: article.createdAt,
       modifiedTime: article.updatedAt,
-      images: [
-        { url: '/images/landing-banner.png', alt: 'Illustrative property' },
-      ],
+      images: [article.image || '/images/landing-banner.png'],
     },
     twitter: {
       card: 'summary_large_image',
       title: article.title,
       description: article.description,
-      images: ['/images/landing-banner.png'],
+      images: [article.image || '/images/landing-banner.png'],
     },
   };
 }
@@ -67,7 +65,7 @@ export default async function Page({ params }: Props) {
     },
     datePublished: article.createdAt,
     dateModified: article.updatedAt,
-    image: `${articleOrigin()}/images/landing-banner.png`,
+    image: `${articleOrigin()}${article.image || '/images/landing-banner.png'}`,
   };
 
   return (
@@ -107,7 +105,7 @@ export default async function Page({ params }: Props) {
             </ReactMarkdown>
           </div>
         </article>
-        <ArticleDetailClient cmsSlug={article.cmsSlug} />
+        {article.cmsSlug && <ArticleDetailClient cmsSlug={article.cmsSlug} />}
       </div>
     </section>
   );
