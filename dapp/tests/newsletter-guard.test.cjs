@@ -22,7 +22,7 @@ function request(body, headers = {}) {
 test('readiness is bodyless, uncached, and never calls the provider', async () => {
   const unexpected = () => assert.fail('provider called during readiness');
   for (const [env, status] of [[{}, 503], [{MAILERLITE_API_TOKEN:'fake'},204], [{NEXT_PUBLIC_MAILERLITE_API_TOKEN:'fake'},204]]) {
-    const response = await route(env, unexpected).HEAD();
+    const response = await route(env, unexpected).GET();
     assert.equal(response.status, status);
     assert.equal(await response.text(), '');
     assert.equal(response.headers.get('cache-control'), 'no-store');

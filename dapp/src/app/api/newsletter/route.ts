@@ -22,7 +22,7 @@ function getServerToken() {
 
 // Presence-only readiness check: never calls the provider or returns secret
 // data. It is subject to the same path-based edge rate limit as POST.
-export async function HEAD() {
+export async function GET() {
   return new NextResponse(null, {
     status: getServerToken() ? 204 : 503,
     headers: { 'Cache-Control': 'no-store' },
