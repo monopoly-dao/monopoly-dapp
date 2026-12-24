@@ -5,7 +5,7 @@ import Script from 'next/script';
 import { BASE_URL } from '@/api';
 import { PropertiesEndpoints } from '@/api/properties/propertiesApiConstants';
 import { Property } from '@/api/properties/propertiesApiTypes';
-import { siteConfig } from '@/constants/config';
+import { withPublicMetadata } from '@/lib/public-metadata';
 
 import PropertyDetailClient from './PropertyDetailClient';
 
@@ -37,6 +37,7 @@ Promise<Metadata> {
   if (!property) {
     return {
       title: 'Property Not Found | Settley',
+      robots: { index: false, follow: true },
     };
   }
 
@@ -44,23 +45,25 @@ Promise<Metadata> {
     property.propertyDetails;
   const location = `${stateOrProvince}, ${country}`;
 
-  return {
-    title: `${name} | ${location} | Settley`,
-    description: description.substring(0, 160),
-    openGraph: {
-      title: name,
-      description: description,
-      url: `${siteConfig.url}/listing/${propertyId}`,
-      images: photos.length > 0 ? [photos[0].url] : [],
-      type: 'website',
+  return withPublicMetadata(
+    {
+      title: `${name} | ${location} | Settley`,
+      description: description.substring(0, 160),
+      openGraph: {
+        title: name,
+        description: description,
+        images: photos.length > 0 ? [photos[0].url] : [],
+        type: 'website',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: name,
+        description: description,
+        images: photos.length > 0 ? [photos[0].url] : [],
+      },
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: name,
-      description: description,
-      images: photos.length > 0 ? [photos[0].url] : [],
-    },
-  };
+    `/listing/${encodeURIComponent(propertyId)}`
+  );
 }
 
 export default async function Page({ params }: Props) {

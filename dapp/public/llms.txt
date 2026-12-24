@@ -1,0 +1,19 @@
+# Settley
+
+> Real-asset infrastructure for fractional ownership, collateral-backed lending and raising capital without selling an entire asset.
+
+Settley’s first acquired physical asset is five troy ounces of silver bullion, paid for in December 2026. The property listings and silver action examples are demonstrations of the product experience, not live investment offers. Use the protocol and current asset record for details.
+
+## Official pages
+
+- [Settley](https://settley.co/): Overview and navigation.
+- [Asset listings](https://settley.co/listings): Asset catalogue and demonstrations.
+- [Silver bullion, SETT-001](https://settley.co/listing/silver-001): Acquired asset record and illustrative actions.
+- [Protocol](https://settley.co/protocol): Conditional liquidity infrastructure and working paper.
+- [Vaults](https://settley.co/vaults): How ownership and collateral work.
+- [Property](https://settley.co/property): Property ownership demonstrations.
+- [Precious metals](https://settley.co/precious-metals): Precious metals ownership.
+- [Raise capital](https://settley.co/raise-capital): Owner journey.
+- [Lending](https://settley.co/lending): Lender journey.
+- [Articles](https://settley.co/articles): Research and educational articles.
+- [FAQs](https://settley.co/faqs): Frequently asked questions.

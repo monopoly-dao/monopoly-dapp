@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PropsWithChildren } from 'react';
@@ -5,6 +6,8 @@ import { PropsWithChildren } from 'react';
 import SettleyLogo from '@/components/SettleyLogo';
 
 import ArchitecturalShowcase from '../login2/_components/ArchitecturalShowcase';
+
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default function LoginSignupResetLayout({
   children,

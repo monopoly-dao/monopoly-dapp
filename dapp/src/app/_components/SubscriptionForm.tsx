@@ -9,14 +9,13 @@ import { object, string } from 'yup';
 import Button from '@/components/buttons/Button';
 import SettleyLogo from '@/components/SettleyLogo';
 
-import { BASE_URL } from '@/api';
-
 export default function SubscriptionForm() {
   const [isLoading, setIsLoading] = useState(false);
 
   const {
     handleSubmit,
     getFieldProps,
+    getFieldMeta,
     isValid,
     // dirty,
     resetForm,
@@ -34,16 +33,7 @@ export default function SubscriptionForm() {
       setIsLoading(true);
 
       try {
-        await axios.post(
-          `${BASE_URL}/subscribe`,
-          { email: values.email },
-          {
-            headers: {
-              Authorization: `Bearer ${process.env.NEXT_PUBLIC_MAILERLITE_API_TOKEN}`,
-              'Content-Type': 'application/json',
-            },
-          }
-        );
+        await axios.post('/api/newsletter', { email: values.email.trim() });
 
         toast.success('Newsletter subscription activated');
         resetForm();
@@ -72,11 +62,20 @@ export default function SubscriptionForm() {
 
       <div className='relative flex items-center'>
         <input
-          id='email'
+          id='newsletter-email'
+          type='email'
+          aria-label='Newsletter email address'
+          aria-invalid={Boolean(getFieldMeta('email').touched && errors.email)}
+          aria-describedby={
+            getFieldMeta('email').touched && errors.email
+              ? 'newsletter-email-error'
+              : undefined
+          }
+          required
           placeholder='Join our newsletter'
           className='w-full h-[48px] pl-6 pr-32 rounded-full border border-navy focus:outline-none /focus:border-2 transition-colors text-sm font-inter'
           {...getFieldProps('email')}
-          autoComplete='off'
+          autoComplete='email'
         />
 
         <Button
@@ -87,9 +86,15 @@ export default function SubscriptionForm() {
           Subscribe
         </Button>
       </div>
-      {/* {errors.email && (
-        <p className='text-red-400 text-xs mt-2 ml-4'>{errors.email}</p>
-      )} */}
+      {getFieldMeta('email').touched && errors.email && (
+        <p
+          id='newsletter-email-error'
+          role='alert'
+          className='text-red-700 text-xs'
+        >
+          {errors.email}
+        </p>
+      )}
     </form>
   );
 }
