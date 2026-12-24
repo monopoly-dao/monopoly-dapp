@@ -14,6 +14,10 @@ module.exports = {
   generateRobotsTxt: true,
   autoLastmod: false,
   exclude: [
+    '/login',
+    '/login2',
+    '/signup',
+    '/reset-password',
     '/dashboard',
     '/dashboard/*',
     '/portfolio',

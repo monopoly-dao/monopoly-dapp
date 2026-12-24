@@ -40,11 +40,24 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
       return articleUnavailable(503);
     }
   }
-  return authMiddleware(request as NextRequestWithAuth, event);
+  if (['/login', '/login2', '/signup', '/reset-password'].includes(path)) {
+    const response = NextResponse.next();
+    response.headers.set('X-Robots-Tag', 'noindex, follow');
+    return response;
+  }
+  const response =
+    (await authMiddleware(request as NextRequestWithAuth, event)) ||
+    NextResponse.next();
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return response;
 }
 
 export const config = {
   matcher: [
+    '/login',
+    '/login2',
+    '/signup',
+    '/reset-password',
     '/wishlist',
     '/dashboard/:path*',
     '/portfolio/:path*',
