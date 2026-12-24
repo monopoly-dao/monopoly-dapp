@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { silverAsset } from '@/constants/assetRecords';
 import useSilverSpot from '@/hooks/useSilverSpot';
 import {
+  chf,
+  silverListingPrice,
   formatQuoteTime,
   isSilverQuoteStale,
   SILVER_SPOT_SOURCE,
@@ -93,7 +95,11 @@ export default function SilverActionPreview() {
   const update = (field: keyof typeof defaults, value: number) =>
     setValues((previous) => ({ ...previous, [field]: value }));
   const { quote, loading, checkedAt } = useSilverSpot();
-  const assetValue = quote ? quote.price * silverAsset.troyOunces : 0;
+  const pricing = quote
+    ? silverListingPrice(quote, silverAsset.troyOunces)
+    : null;
+  const listingTokenPrice = pricing ? pricing.listingChf / sample.tokens : 0;
+  const assetValue = pricing?.spotUsd ?? 0;
   const tokenPrice = assetValue / sample.tokens;
   const lendingCollateral = assetValue * 0.5;
   const lendingAmount = Math.floor((lendingCollateral * sample.maxLtv) / 100);
@@ -113,7 +119,7 @@ export default function SilverActionPreview() {
     >
       <div className='rounded-[8px] border border-[#D6D3D1] bg-cream/30 p-4'>
         <div className='flex flex-wrap items-center justify-between gap-2'>
-          <p className='text-sm text-dark-grey'>Estimated spot value</p>
+          <p className='text-sm text-dark-grey'>Listing price</p>
           {quote && isSilverQuoteStale(quote, checkedAt) && (
             <span className='rounded-[4px] bg-cream px-2 py-1 text-xs font-medium text-navy'>
               Last quote
@@ -121,10 +127,31 @@ export default function SilverActionPreview() {
           )}
         </div>
         <p className='mt-2 text-3xl font-medium text-navy' aria-live='polite'>
-          {quote ? usd(assetValue) : loading ? 'Loading…' : 'Unavailable'}
+          {pricing
+            ? chf(pricing.listingChf)
+            : loading
+            ? 'Loading…'
+            : 'Unavailable'}
         </p>
-        {quote && (
+        {quote && pricing && (
           <>
+            <p className='mt-1 text-sm text-dark-grey'>
+              ≈ {usd(pricing.listingUsd)}
+            </p>
+            <dl className='mt-3 space-y-2 border-t border-medium-grey/60 pt-3 text-sm'>
+              <div className='flex justify-between gap-3'>
+                <dt className='text-dark-grey'>Spot value</dt>
+                <dd className='font-medium text-navy'>
+                  {chf(pricing.spotChf)}
+                </dd>
+              </div>
+              <div className='flex justify-between gap-3'>
+                <dt className='text-dark-grey'>Premium</dt>
+                <dd className='font-medium text-navy'>
+                  {pricing.premiumPercent.toFixed(1)}%
+                </dd>
+              </div>
+            </dl>
             <p className='mt-1 text-sm text-dark-grey'>
               {silverAsset.quantity} × {usdQuote(quote.price)}/troy oz
             </p>
@@ -155,9 +182,6 @@ export default function SilverActionPreview() {
               Preview
             </span>
           </div>
-          <p className='mt-2 text-sm text-dark-grey'>
-            Based on silver spot value.
-          </p>
         </div>
         {!quote ? (
           <p className='p-5 text-sm text-dark-grey'>
@@ -193,7 +217,7 @@ export default function SilverActionPreview() {
                 <>
                   <div>
                     <p className='text-2xl font-medium text-navy'>
-                      {usdQuote(tokenPrice)}/preview token
+                      {chf(listingTokenPrice, 4)}/preview token
                     </p>
                     <p className='mt-1 text-sm text-dark-grey'>
                       100 hypothetical tokens representing the full asset.
@@ -210,8 +234,8 @@ export default function SilverActionPreview() {
                     title='Purchase preview'
                     rows={[
                       {
-                        label: 'Preview token value',
-                        value: usdQuote(tokenPrice),
+                        label: 'Preview token price',
+                        value: chf(listingTokenPrice, 4),
                       },
                       {
                         label: 'Example ownership share',
@@ -219,7 +243,7 @@ export default function SilverActionPreview() {
                       },
                       {
                         label: 'Illustrative total',
-                        value: usd(values.buy * tokenPrice),
+                        value: chf(values.buy * listingTokenPrice),
                       },
                     ]}
                   />

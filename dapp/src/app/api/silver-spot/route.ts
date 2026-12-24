@@ -16,7 +16,7 @@ const getSilverSpot = unstable_cache(
     if (!response.ok) throw new Error('Silver quote unavailable');
     return parseSilverQuote(await response.json());
   },
-  ['silver-spot-usd-v1'],
+  ['silver-spot-chf-v2'],
   { revalidate: 300 }
 );
 

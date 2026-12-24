@@ -26,9 +26,11 @@ export default function useSilverSpot() {
         if (!response.ok) throw new Error('Unavailable');
         const data = await response.json();
         const value = parseSilverQuote({
-          ...data,
+          price: data.priceChf,
+          exchangeRate: data.chfPerUsd,
+          updatedAt: data.updatedAt,
           symbol: 'XAG',
-          currency: 'USD',
+          currency: 'CHF',
         });
         if (active) setQuote(value);
       } catch {

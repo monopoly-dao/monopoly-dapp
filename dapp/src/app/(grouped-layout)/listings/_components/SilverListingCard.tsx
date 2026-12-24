@@ -6,6 +6,8 @@ import { silverAsset } from '@/constants/assetRecords';
 
 import useSilverSpot from '@/hooks/useSilverSpot';
 import {
+  chf,
+  silverListingPrice,
   formatQuoteTime,
   isSilverQuoteStale,
   usd,
@@ -16,6 +18,9 @@ import AssetEditorial from './AssetEditorial';
 
 export default function SilverListingCard() {
   const { quote, loading, checkedAt } = useSilverSpot();
+  const pricing = quote
+    ? silverListingPrice(quote, silverAsset.troyOunces)
+    : null;
   return (
     <Link
       href={silverAsset.href}
@@ -40,18 +45,23 @@ export default function SilverListingCard() {
         </div>
         <div className='mt-3 text-sm text-navy'>
           <p className='font-medium'>
-            {quote
-              ? usd(quote.price * silverAsset.troyOunces)
+            {pricing
+              ? chf(pricing.listingChf)
               : loading
-              ? 'Loading value…'
-              : 'Value unavailable'}
+              ? 'Loading price…'
+              : 'Price unavailable'}
             {quote && (
               <span className='font-normal text-dark-grey'>
                 {' '}
-                · Est. spot value
+                · Listing price
               </span>
             )}
           </p>
+          {pricing && (
+            <p className='mt-1 text-xs text-dark-grey'>
+              ≈ {usd(pricing.listingUsd)} · Spot {chf(pricing.spotChf)}
+            </p>
+          )}
           {quote && (
             <p className='mt-1 text-xs text-dark-grey'>
               {usdQuote(quote.price)}/troy oz · Gold API ·{' '}
