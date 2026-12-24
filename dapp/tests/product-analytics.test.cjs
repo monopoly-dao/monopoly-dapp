@@ -5,27 +5,40 @@ const test = require('node:test');
 const ts = require('typescript');
 const source = fs.readFileSync(path.join(__dirname, '../src/lib/product-analytics.ts'), 'utf8');
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
-const m = { exports: {} };
-new Function('exports', 'module', code)(m.exports, m);
-const a = m.exports;
+const gaCode = ts.transpileModule(fs.readFileSync(path.join(__dirname,'../src/lib/ga4-acquisition.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+const ga={exports:{}};new Function('exports','module',gaCode)(ga.exports,ga);
+function loadModule() {
+  const m = {exports:{}};
+  new Function('exports','module','require',code)(m.exports,m,name=>name==='./ga4-acquisition'?ga.exports:require(name));
+  return m.exports;
+}
+let a = loadModule();
 const id = '9fa287bc-778c-42d5-953d-5b7284955a01';
-function withBrowser(fn, hostname = 'settley.co', enabled = 'true') {
+const gaId = '827287bc-778c-42d5-953d-5b7284955a02';
+function withBrowser(fn, hostname = 'settley.co', enabled = 'true', gaEnabled='false') {
+  a = loadModule(); // fresh document
   const originalWindow = global.window;
   const originalFetch = global.fetch;
-  const before = { enabled: process.env.NEXT_PUBLIC_SETTLEY_ANALYTICS_ENABLED, key: process.env.NEXT_PUBLIC_SETTLEY_POSTHOG_TOKEN };
-  const values = new Map(), calls = [];
+  const originalDocument = global.document;
+  const before = { enabled: process.env.NEXT_PUBLIC_SETTLEY_ANALYTICS_ENABLED, key: process.env.NEXT_PUBLIC_SETTLEY_POSTHOG_TOKEN, ga: process.env.NEXT_PUBLIC_SETTLEY_GA4_ENABLED };
+  const values = new Map(), session = new Map(), calls = [];
+  let n=0;
+  global.document={referrer:'https://www.google.com/?query=private'};
   global.window = {
     location: { hostname, search: '?utm_source=x&email=private%40example.invalid' },
-    localStorage: { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, v) },
-    crypto: { randomUUID: () => id }, dispatchEvent: () => {},
+    localStorage: { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, v), removeItem: k => values.delete(k) },
+    sessionStorage: {getItem:k=>session.get(k)??null,setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)},
+    crypto: { randomUUID: () => ++n % 2 ? id : gaId }, dispatchEvent: () => {},
   };
   global.fetch = (url, options) => { calls.push({ url, options, body: JSON.parse(options.body) }); return Promise.resolve({ ok: true }); };
   process.env.NEXT_PUBLIC_SETTLEY_ANALYTICS_ENABLED = enabled;
   process.env.NEXT_PUBLIC_SETTLEY_POSTHOG_TOKEN = 'phc_fixture';
+  process.env.NEXT_PUBLIC_SETTLEY_GA4_ENABLED = gaEnabled;
   try { fn(calls, values); } finally {
     global.window = originalWindow;
     global.fetch = originalFetch;
-    for (const [key, value] of [['NEXT_PUBLIC_SETTLEY_ANALYTICS_ENABLED', before.enabled], ['NEXT_PUBLIC_SETTLEY_POSTHOG_TOKEN', before.key]]) {
+    global.document = originalDocument;
+    for (const [key, value] of [['NEXT_PUBLIC_SETTLEY_ANALYTICS_ENABLED', before.enabled], ['NEXT_PUBLIC_SETTLEY_POSTHOG_TOKEN', before.key],['NEXT_PUBLIC_SETTLEY_GA4_ENABLED',before.ga]]) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
   }
@@ -37,8 +50,9 @@ test('no consent, rejection, expiry and previews never send or create an analyti
   a.chooseConsent('declined');
   assert.ok(!values.get(a.CONSENT_KEY).includes(id));
   assert.equal(a.captureProductEvent({ name: 'signup_started', method: 'email' }), false);
-  values.set(a.CONSENT_KEY, JSON.stringify({ choice:'accepted', id, expiresAt: Date.now()-1 }));
+  values.set(a.CONSENT_KEY, JSON.stringify({ choice:'accepted', id, gaId, expiresAt: Date.now()-1 }));
   assert.equal(a.captureProductEvent({ name: 'listings_viewed' }), false);
+  assert.equal(values.has(a.CONSENT_KEY), false, 'expired record purged');
   assert.equal(calls.length, 0);
 }));
 test('deployment flag and hostname both required', () => {
@@ -80,4 +94,62 @@ test('no SDK or unconditional GA4 loader', () => {
   const layout = fs.readFileSync(path.join(__dirname, '../src/app/layout.tsx'), 'utf8');
   assert.doesNotMatch(layout, /googletagmanager|gtag\(/);
   assert.match(layout, /<ProductAnalytics>/);
+});
+
+test('withdrawal fails closed when storage write or removal throws, until a new successful opt-in', () => withBrowser((calls, values) => {
+  a.chooseConsent('accepted');
+  assert.equal(a.captureProductEvent({name:'listings_viewed'}), true);
+  const stale = values.get(a.CONSENT_KEY);
+  let removalAttempted = 0;
+  const set = global.window.localStorage.setItem;
+  const remove = global.window.localStorage.removeItem;
+  global.window.localStorage.setItem = () => { throw Error('storage-full'); };
+  global.window.localStorage.removeItem = () => { removalAttempted++; throw Error('storage-readonly'); };
+  assert.equal(a.chooseConsent('declined').choice,'declined');
+  assert.ok(removalAttempted>0);
+  assert.equal(values.get(a.CONSENT_KEY),stale);
+  assert.equal(a.readConsent().choice,'declined');
+  assert.equal(a.captureProductEvent({name:'listings_viewed'}),false);
+  assert.equal(a.chooseConsent('accepted').choice,'declined');
+  assert.equal(a.captureProductEvent({name:'listings_viewed'}),false);
+  global.window.localStorage.setItem=set;
+  global.window.localStorage.removeItem=remove;
+  assert.equal(a.chooseConsent('accepted').choice,'accepted');
+  assert.equal(a.captureProductEvent({name:'listings_viewed'}),true);
+  assert.equal(calls.length,2);
+}));
+test('withdrawal removes stale accepted ID even if only the storage write fails', () => withBrowser((calls, values) => {
+  a.chooseConsent('accepted');
+  global.window.localStorage.setItem = () => { throw Error('storage-full'); };
+  a.chooseConsent('declined');
+  assert.equal(values.has(a.CONSENT_KEY),false);
+  assert.equal(a.captureProductEvent({name:'listings_viewed'}),false);
+  assert.equal(calls.length,0);
+}));
+
+test('GA4 uses separate browser id, public pages only, no PostHog duplicate or raw URL, consent first',()=>withBrowser((calls,values)=>{
+  assert.equal(a.captureGA4Page('/'),false);
+  assert.equal(values.size,0);
+  a.chooseConsent('accepted');
+  assert.equal(a.captureGA4Page('/dashboard/loans/private'),false);
+  assert.equal(a.captureGA4Page('/signup'),false);
+  assert.equal(a.captureProductEvent({name:'listings_viewed'}),false,'PostHog disabled independently');
+  assert.equal(a.captureGA4Page('/articles/never-send-this-slug'),true);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].url,'/api/analytics/ga4');
+  assert.equal(calls[0].body.clientId,gaId);
+  assert.notEqual(calls[0].body.clientId,id);
+  assert.equal(calls[0].body.page,'articles');
+  assert.equal(calls[0].body.source,'x');
+  assert.equal(calls[0].body.consent,true);
+  assert.equal(calls[0].options.credentials,'omit');
+  assert.equal(calls[0].options.referrerPolicy,'no-referrer');
+  assert.ok(!JSON.stringify(calls).includes('never-send-this-slug'));
+  a.chooseConsent('declined');
+  assert.equal(a.captureGA4Page('/'),false);
+  assert.equal(calls.length,1);
+},'settley.co','false','true'));
+test('GA4 previews and disabled flag never send',()=>{
+  withBrowser(calls=>{a.chooseConsent('accepted');a.captureGA4Page('/');assert.equal(calls.length,0)},'deploy-preview.netlify.app','false','true');
+  withBrowser(calls=>{a.chooseConsent('accepted');a.captureGA4Page('/');assert.equal(calls.length,0)},'settley.co','true','false');
 });

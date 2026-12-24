@@ -7,6 +7,7 @@ import { createContext, PropsWithChildren, useContext, useEffect, useRef, useSta
 import {
   analyticsAvailable,
   captureProductEvent,
+  captureGA4Page,
   chooseConsent,
   CONSENT_CHANGED,
   CONSENT_KEY,
@@ -69,6 +70,7 @@ export default function ProductAnalytics({ children }: PropsWithChildren) {
     if (!accepted) { seenPath.current = ''; seenSession.current = false; return; }
     if (seenPath.current !== pathname) {
       seenPath.current = pathname;
+      captureGA4Page(pathname);
       const event = discoveryEvent(pathname);
       if (event) captureProductEvent(event);
     }
@@ -97,7 +99,7 @@ export default function ProductAnalytics({ children }: PropsWithChildren) {
       {show && (
         <section role='region' aria-label='Optional product analytics' className='fixed bottom-4 left-4 right-4 z-[1000] max-w-xl rounded-xl border border-medium-grey bg-white p-4 text-navy shadow-xl sm:left-auto sm:p-5'>
           <h2 className='text-base font-semibold'>Help improve Settley?</h2>
-          <p className='mt-2 text-sm'>Optional analytics help us understand which screens and features are useful. If you allow them, we send limited product events to PostHog in the EU, using a random browser identifier for up to 90 days. We do not send account details or financial inputs. You can change your choice in Cookie Settings.</p>
+          <p className='mt-2 text-sm'>Optional analytics help us improve Settley. PostHog EU receives limited product events and processes the network IP to deliver requests. Google Analytics receives only public page categories and broad acquisition channels. Each uses a separate random browser identifier stored for up to 90 days, never account details or financial inputs. Rejecting stops future collection; past events remain subject to provider retention. Change your choice in Cookie Settings.</p>
           <div className='mt-4 flex flex-wrap gap-3'>
             <button type='button' onClick={() => pick('declined')} className='min-h-[44px] flex-1 rounded-md border border-navy px-3 text-sm font-medium'>Reject optional</button>
             <button type='button' onClick={() => pick('accepted')} className='min-h-[44px] flex-1 rounded-md border border-navy px-3 text-sm font-medium'>Allow analytics</button>

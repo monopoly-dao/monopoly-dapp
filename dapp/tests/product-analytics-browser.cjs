@@ -5,7 +5,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const { encode } = require('next-auth/jwt');
 const local = process.env.TEST_ORIGIN || 'http://127.0.0.1:4328';
 const origin = 'https://settley.co';
-const settingsKey = 'settley_analytics_consent_v1';
+const settingsKey = 'settley_analytics_consent_v2';
 const cors = {'access-control-allow-origin':origin,'access-control-allow-headers':'content-type,authorization','access-control-allow-methods':'POST,GET,OPTIONS'};
 (async () => {
   const browser = await chromium.launch({
@@ -14,7 +14,7 @@ const cors = {'access-control-allow-origin':origin,'access-control-allow-headers
   });
   try {
     for (const width of [390, 1280]) {
-      const events=[], writes=[];
+      const events=[], gaEvents=[], writes=[];
       let fixtureAuthenticated = false;
       const fixtureUser = { token:'fixture-secret-token', email:'private-fixture@example.invalid', userFirebaseId:'private-fixture-user' };
       const context = await browser.newContext({ viewport:{width,height:844} });
@@ -51,16 +51,19 @@ const cors = {'access-control-allow-origin':origin,'access-control-allow-headers
       await page.goto(origin+'/?utm_source=x&email=never-capture@example.invalid');
       await page.getByRole('region',{name:'Optional product analytics'}).waitFor();
       assert.equal(events.length,0);
+      assert.equal(gaEvents.length,0);
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),settingsKey),null);
       await page.getByRole('button',{name:'Reject optional'}).click();
       assert.equal(events.length,0);
+      assert.equal(gaEvents.length,0);
       assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).choice,settingsKey),'declined');
       await page.getByRole('button',{name:'Cookie Settings'}).first().click();
       await page.getByRole('button',{name:'Allow analytics'}).click();
-      await page.waitForFunction(()=>JSON.parse(localStorage.getItem('settley_analytics_consent_v1')).choice==='accepted');
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem('settley_analytics_consent_v2')).choice==='accepted');
       await page.waitForTimeout(250);
       assert.equal(events.filter(e=>e.event==='discovery_viewed').length,1);
       assert.equal(events[0].properties.acquisition_channel,'x');
+      assert.equal(gaEvents.length,1);assert.equal(gaEvents[0].page,'home');assert.equal(gaEvents[0].source,'x');assert.notEqual(gaEvents[0].clientId,events[0].distinct_id);
       await page.goto(origin+'/listings?assetClass=precious-metals');
       await page.waitForTimeout(350);
       assert.ok(events.some(e=>e.event==='listings_viewed'));
@@ -75,6 +78,7 @@ const cors = {'access-control-allow-origin':origin,'access-control-allow-headers
       assert.ok(!JSON.stringify(events).includes('never-capture'));
       assert.ok(events.every(e=>e.properties.$process_person_profile===false&&e.properties.$geoip_disable===true));
       assert.ok(!events.some(e=>Object.keys(e.properties).some(k=>['email','wallet','amount','balance','url','referrer','$current_url'].includes(k))));
+      const publicViews=gaEvents.length;
       await page.goto(origin+'/signup');
       await page.locator('h2:visible').filter({hasText:'Create Your Account'}).waitFor();
       await page.locator('input[id="email"]:visible').fill('synthetic@example.invalid');
@@ -102,11 +106,14 @@ const cors = {'access-control-allow-origin':origin,'access-control-allow-headers
       assert.ok(events.some(e=>e.event==='dashboard_viewed'&&e.properties.network==='live'));
       assert.ok(!JSON.stringify(events).includes('fixture-secret-token'));
       assert.ok(!JSON.stringify(events).includes('private-fixture'));
+      assert.equal(gaEvents.length,publicViews,'no signup or account GA4 event');
+      assert.ok(!JSON.stringify(gaEvents).includes('private-fixture'));
       const count=events.length;
       await page.getByRole('button',{name:'Cookie Settings'}).first().click();
       await page.getByRole('button',{name:'Reject optional'}).click();
       await page.goto(origin+'/signup'); await page.waitForTimeout(250);
       assert.equal(events.length,count);
+      assert.equal(gaEvents.length,publicViews);
       assert.ok(!(await page.evaluate(key=>localStorage.getItem(key),settingsKey)).includes('id'));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(writes,[]);

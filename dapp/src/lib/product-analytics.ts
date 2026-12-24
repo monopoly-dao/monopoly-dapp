@@ -1,5 +1,7 @@
 // Manual, consent-gated events. No SDK, identify, autocapture or session replay.
-export const CONSENT_KEY = 'settley_analytics_consent_v1';
+import { ga4Page, ga4Source } from './ga4-acquisition';
+export const CONSENT_KEY = 'settley_analytics_consent_v2';
+const GA_SESSION_KEY = 'settley_ga4_session_v1';
 export const CONSENT_CHANGED = 'settley-analytics-consent';
 export const CONSENT_LIFETIME_MS = 90 * 24 * 60 * 60 * 1000;
 export const EU_CAPTURE_URL = 'https://eu.i.posthog.com/i/v0/e/';
@@ -29,7 +31,7 @@ const pages = ['home', 'articles', 'property', 'precious_metals', 'protocol'];
 const categories = ['property', 'precious_metals'];
 const methods = ['email', 'google'];
 
-export type Consent = { choice: 'accepted'; expiresAt: number; id: string } |
+export type Consent = { choice: 'accepted'; expiresAt: number; id: string; gaId: string } |
   { choice: 'declined'; expiresAt: number };
 
 export function parseConsent(raw: string | null, now = Date.now()): Consent | null {
@@ -38,38 +40,127 @@ export function parseConsent(raw: string | null, now = Date.now()): Consent | nu
     if (!value || !Number.isFinite(value.expiresAt) ||
         value.expiresAt <= now || value.expiresAt > now + CONSENT_LIFETIME_MS) return null;
     if (value.choice === 'declined') return { choice: 'declined', expiresAt: value.expiresAt };
-    if (value.choice === 'accepted' && uuidPattern.test(value.id)) {
-      return { choice: 'accepted', expiresAt: value.expiresAt, id: value.id };
+    if (value.choice === 'accepted' && uuidPattern.test(value.id) && uuidPattern.test(value.gaId) && value.id !== value.gaId) {
+      return { choice: 'accepted', expiresAt: value.expiresAt, id: value.id, gaId: value.gaId };
     }
   } catch { /* Invalid storage is not consent. */ }
   return null;
 }
 
+// A withdrawal must fail closed even when localStorage is read-only/full.
+// Explicit successful opt-in is the only operation that clears this latch.
+let revokeLatchUntil = 0;
+
+function removeGASession(): void {
+  try { window.sessionStorage.removeItem(GA_SESSION_KEY); } catch { /* storage unavailable */ }
+}
+
+function removeStoredConsent(): void {
+  try { window.localStorage.removeItem(CONSENT_KEY); } catch { /* storage unavailable */ }
+  removeGASession();
+}
+
+function announceConsent(): void {
+  try { window.dispatchEvent(new Event(CONSENT_CHANGED)); } catch { /* non-blocking */ }
+}
+
 export function readConsent(): Consent | null {
   if (typeof window === 'undefined') return null;
-  try { return parseConsent(window.localStorage.getItem(CONSENT_KEY)); }
-  catch { return null; }
+  try {
+    const raw = window.localStorage.getItem(CONSENT_KEY);
+    const parsed = parseConsent(raw);
+    if (raw !== null && !parsed) removeStoredConsent(); // purge expired/invalid IDs
+    if (revokeLatchUntil) {
+      // Do not resurrect a stale accepted record during this browser document.
+      if (parsed?.choice === 'accepted') removeStoredConsent();
+      return revokeLatchUntil > Date.now() ? { choice: 'declined', expiresAt: revokeLatchUntil } : null;
+    }
+    return parsed;
+  } catch {
+    return revokeLatchUntil > Date.now() ? { choice: 'declined', expiresAt: revokeLatchUntil } : null;
+  }
 }
 
 export function chooseConsent(choice: Consent['choice']): Consent | null {
   if (typeof window === 'undefined') return null;
-  try {
-    const expiresAt = Date.now() + CONSENT_LIFETIME_MS;
-    const current = readConsent();
-    const next: Consent = choice === 'accepted'
-      ? { choice, expiresAt, id: current?.choice === 'accepted' ? current.id : window.crypto.randomUUID() }
-      : { choice, expiresAt };
-    window.localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(CONSENT_CHANGED));
+  const expiresAt = Date.now() + CONSENT_LIFETIME_MS;
+  if (choice === 'declined') {
+    revokeLatchUntil = expiresAt;
+    removeGASession();
+    const next: Consent = { choice, expiresAt };
+    try { window.localStorage.setItem(CONSENT_KEY, JSON.stringify(next)); }
+    catch { removeStoredConsent(); } // best effort if a stale accepted record remains
+    announceConsent();
     return next;
-  } catch { return null; }
+  }
+  try {
+    const current = readConsent();
+    const next: Consent = {
+      choice: 'accepted', expiresAt,
+      id: current?.choice === 'accepted' ? current.id : window.crypto.randomUUID(),
+      gaId: current?.choice === 'accepted' ? current.gaId : window.crypto.randomUUID(),
+    };
+    window.localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
+    revokeLatchUntil = 0;
+    announceConsent();
+    return next;
+  } catch {
+    // No optional tracking unless explicit opt-in persisted successfully.
+    revokeLatchUntil = expiresAt;
+    removeStoredConsent();
+    announceConsent();
+    return { choice: 'declined', expiresAt };
+  }
 }
 
-export function analyticsAvailable(host = typeof window === 'undefined' ? '' : window.location.hostname) {
+export function posthogAvailable(host = typeof window === 'undefined' ? '' : window.location.hostname) {
   // Build-time opt-in; production sites only. Previews cannot pollute the live project.
   return process.env.NEXT_PUBLIC_SETTLEY_ANALYTICS_ENABLED === 'true' &&
     /^phc_[A-Za-z0-9_-]+$/.test(process.env.NEXT_PUBLIC_SETTLEY_POSTHOG_TOKEN ?? '') &&
     (host === 'settley.co' || host === 'www.settley.co');
+}
+
+export function ga4Available(host = typeof window === 'undefined' ? '' : window.location.hostname) {
+  return process.env.NEXT_PUBLIC_SETTLEY_GA4_ENABLED === 'true' &&
+    (host === 'settley.co' || host === 'www.settley.co');
+}
+
+export function analyticsAvailable(host = typeof window === 'undefined' ? '' : window.location.hostname) {
+  return posthogAvailable(host) || ga4Available(host);
+}
+
+function gaSessionId(): number {
+  const now = Date.now();
+  const fresh = Math.floor(now / 1000);
+  try {
+    const raw = window.sessionStorage.getItem(GA_SESSION_KEY);
+    const existing = raw ? JSON.parse(raw) : null;
+    const id = existing && Number.isSafeInteger(existing.id) && existing.id > 0 &&
+      Number.isFinite(existing.lastSeen) && existing.lastSeen <= now &&
+      now - existing.lastSeen < 30 * 60 * 1000 ? existing.id : fresh;
+    window.sessionStorage.setItem(GA_SESSION_KEY, JSON.stringify({ id, lastSeen: now }));
+    return id;
+  } catch { return fresh; }
+}
+
+export function captureGA4Page(pathname: string): boolean {
+  if (!ga4Available()) return false;
+  const consent = readConsent();
+  const page = ga4Page(pathname);
+  if (consent?.choice !== 'accepted' || !page) return false;
+  try {
+    const source = ga4Source(window.location.search, document.referrer);
+    void fetch('/api/analytics/ga4', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page, source, clientId: consent.gaId, sessionId: gaSessionId(), consent: true }),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      keepalive: true,
+    }).catch(() => undefined);
+    return true;
+  } catch { return false; }
 }
 
 // Reconstruct the exact allowlist at runtime. Never spread event fields into a payload.
@@ -113,7 +204,7 @@ export function acquisitionChannel(search: string): string | null {
 }
 
 export function captureProductEvent(event: ProductEvent): boolean {
-  if (!analyticsAvailable()) return false;
+  if (!posthogAvailable()) return false;
   const consent = readConsent();
   if (consent?.choice !== 'accepted') return false;
   const properties = eventProperties(event);
