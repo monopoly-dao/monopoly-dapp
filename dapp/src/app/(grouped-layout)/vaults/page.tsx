@@ -168,6 +168,12 @@ export default function VaultsPage() {
               The important point is control: the owner can set configurable
               terms instead of being forced into a full sale on day one.
             </p>
+            <Link
+              href='/raise-capital'
+              className='mt-5 inline-block text-navy font-medium underline underline-offset-4'
+            >
+              Explore raising capital
+            </Link>
           </div>
         </div>
       </section>
@@ -185,6 +191,12 @@ export default function VaultsPage() {
               Lenders are not just clicking into a random listing. They need to
               understand what backs the loan and what happens after funding.
             </p>
+            <Link
+              href='/lending'
+              className='mt-5 inline-block text-navy font-medium underline underline-offset-4'
+            >
+              Explore asset-backed lending
+            </Link>
           </div>
           <div className='grid grid-cols-1 gap-3'>
             {lenderChecks.map((check) => (
