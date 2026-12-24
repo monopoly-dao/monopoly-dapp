@@ -16,23 +16,6 @@ import {
 } from './vaultsApiTypes';
 import { INetworkSuccessResponse } from '../../@types/appTypes';
 
-const vaultsApiConstants = {
-  Get_Vault: '/vaults/:propertyId',
-  Request_Loan: '/vaults/:vaultId/loans/request',
-  Lend: '/loans/:loanId/lend',
-  Repay: '/loans/:loanId/repay',
-  Get_Amount_Due: '/loans/:loanId/amount-due',
-  Cancel_Borrow_Intent: '/loans/:loanId/borrow-intent',
-  Cancel_Lend_Intent: '/loans/:loanId/lend-intent',
-  Get_User_Loans: '/loans/user/:address',
-  Get_Loan_Intents: '/assets/:assetToken/loan-intents',
-  Get_Nav: '/assets/:assetToken/nav',
-  Get_Distributions: '/assets/:assetToken/distributions',
-  Get_WindDown: '/assets/:assetToken/winddown',
-  Create_Submission: '/submissions',
-  Get_User_Submissions: '/submissions/user/:userId',
-};
-
 // Mock data
 const mockVault: Vault = {
   id: 'vault_mock',
@@ -54,43 +37,6 @@ const mockVault: Vault = {
       propertyName: '14 Riverside Court',
     },
   ],
-};
-
-const mockLoans: Loan[] = [
-  {
-    id: 'loan_01',
-    vaultId: 'vault_1',
-    borrowerId: 'user_1',
-    pledgedTokenAmount: '35000',
-    requestedAmount: 50000,
-    fundedAmount: 50000,
-    interestRate: 12,
-    termMonths: 6,
-    status: 'ACTIVE',
-    repaymentDueDate: '2025-12-15',
-    propertyName: '14 Riverside Court',
-  },
-];
-
-const mockLendPositions: LendPosition[] = [
-  {
-    id: 'pos_01',
-    loanId: 'loan_01',
-    lenderId: 'user_1',
-    amountFunded: 12000,
-    claimed: false,
-    interestRate: 12,
-    termMonths: 6,
-    status: 'ACTIVE',
-    repaymentDueDate: '2025-12-15',
-    propertyName: '14 Riverside Court',
-  },
-];
-
-const mockAmountDue: AmountDueResponse = {
-  loanId: 'loan_01',
-  amountDue: '53000',
-  source: 'calculated',
 };
 
 // Mock NAV
@@ -156,212 +102,101 @@ const mockLoanIntents: LoanIntentsResponse = {
 };
 
 // Mock submissions
-const mockSubmissions: AssetSubmission[] = [
-  {
-    id: 'sub_01',
-    type: 'DEBT_VAULT',
-    streetAddress: '14 Riverside Court',
-    city: 'Austin',
-    stateOrProvince: 'TX',
-    country: 'USA',
-    postcode: '78701',
-    status: 'PENDING',
-    createdAt: '2025-06-01T00:00:00Z',
+// All of these flows are illustrative until their contract/API is connected.
+// Never send a request to an external endpoint and replace its result with a fixture.
+function preview<T>(data: T): { data: INetworkSuccessResponse<T> } {
+  return { data: { data, status: 200, message: 'Preview' } };
+}
+const notConnected = () => ({
+  error: {
+    status: 'CUSTOM_ERROR',
+    data: 'Account vault service not connected',
   },
-];
-
+});
 const vaultsApi = globalApi.injectEndpoints({
   overrideExisting: true,
   endpoints: (build) => ({
     getVault: build.query<INetworkSuccessResponse<Vault>, string>({
-      query: (propertyId) => ({
-        url: vaultsApiConstants.Get_Vault.replace(':propertyId', propertyId),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<Vault> => ({
-        data: mockVault,
-        message: 'Success',
-        status: 200,
-      }),
+      queryFn: (propertyId) => preview({ ...mockVault, propertyId }),
       providesTags: ['Vault'],
     }),
-
-    requestLoan: build.mutation<INetworkSuccessResponse<Loan>, { vaultId: string; payload: RequestLoanPayload }>({
-      query: ({ vaultId, payload }) => ({
-        url: vaultsApiConstants.Request_Loan.replace(':vaultId', vaultId),
-        method: 'POST',
-        data: payload,
-      }),
-      transformResponse: (): INetworkSuccessResponse<Loan> => ({
-        data: mockVault.loans[0],
-        message: 'Loan request created',
-        status: 200,
-      }),
-      invalidatesTags: ['Vault'],
+    requestLoan: build.mutation<
+      INetworkSuccessResponse<Loan>,
+      { vaultId: string; payload: RequestLoanPayload }
+    >({
+      queryFn: ({ payload }) =>
+        preview({
+          ...mockVault.loans[0],
+          pledgedTokenAmount: String(payload.pledgedTokenAmount),
+          requestedAmount: payload.requestedAmount,
+          fundedAmount: 0,
+          interestRate: payload.interestRate,
+          termMonths: payload.termMonths,
+        }),
     }),
-
-    lend: build.mutation<INetworkSuccessResponse<Loan>, { loanId: string; payload: LendPayload }>({
-      query: ({ loanId, payload }) => ({
-        url: vaultsApiConstants.Lend.replace(':loanId', loanId),
-        method: 'POST',
-        data: payload,
-      }),
-      transformResponse: (): INetworkSuccessResponse<Loan> => ({
-        data: mockVault.loans[0],
-        message: 'Loan funded',
-        status: 200,
-      }),
-      invalidatesTags: ['Vault'],
+    lend: build.mutation<
+      INetworkSuccessResponse<Loan>,
+      { loanId: string; payload: LendPayload }
+    >({
+      queryFn: ({ payload }) =>
+        preview({ ...mockVault.loans[0], fundedAmount: payload.amountFunded }),
     }),
-
-    repay: build.mutation<INetworkSuccessResponse<void>, { loanId: string; payload: RepayPayload }>({
-      query: ({ loanId, payload }) => ({
-        url: vaultsApiConstants.Repay.replace(':loanId', loanId),
-        method: 'POST',
-        data: payload,
-      }),
-      transformResponse: (): INetworkSuccessResponse<void> => ({
-        data: undefined,
-        message: 'Repayment successful',
-        status: 200,
-      }),
-      invalidatesTags: ['Vault'],
-    }),
-
-    getAmountDue: build.query<INetworkSuccessResponse<AmountDueResponse>, string>({
-      query: (loanId) => ({
-        url: vaultsApiConstants.Get_Amount_Due.replace(':loanId', loanId),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<AmountDueResponse> => ({
-        data: mockAmountDue,
-        message: 'Success',
-        status: 200,
-      }),
-    }),
-
+    repay: build.mutation<
+      INetworkSuccessResponse<void>,
+      { loanId: string; payload: RepayPayload }
+    >({ queryFn: notConnected }),
     cancelBorrowIntent: build.mutation<INetworkSuccessResponse<void>, string>({
-      query: (loanId) => ({
-        url: vaultsApiConstants.Cancel_Borrow_Intent.replace(':loanId', loanId),
-        method: 'DELETE',
-      }),
-      transformResponse: (): INetworkSuccessResponse<void> => ({
-        data: undefined,
-        message: 'Borrow intent cancelled',
-        status: 200,
-      }),
-      invalidatesTags: ['Vault'],
+      queryFn: notConnected,
     }),
-
-    getUserLoans: build.query<INetworkSuccessResponse<Loan[]>, string>({
-      query: (address) => ({
-        url: vaultsApiConstants.Get_User_Loans.replace(':address', address),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<Loan[]> => ({
-        data: mockLoans,
-        message: 'Success',
-        status: 200,
-      }),
-    }),
-
-    getUserLendPositions: build.query<INetworkSuccessResponse<LendPosition[]>, string>({
-      query: (address) => ({
-        url: vaultsApiConstants.Get_User_Loans.replace(':address', address),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<LendPosition[]> => ({
-        data: mockLendPositions,
-        message: 'Success',
-        status: 200,
-      }),
-    }),
-
-    getLoanIntents: build.query<INetworkSuccessResponse<LoanIntentsResponse>, string>({
-      query: (assetToken) => ({
-        url: vaultsApiConstants.Get_Loan_Intents.replace(':assetToken', assetToken),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<LoanIntentsResponse> => ({
-        data: mockLoanIntents,
-        message: 'Success',
-        status: 200,
-      }),
-    }),
-
-    getNav: build.query<INetworkSuccessResponse<NavResponse>, string>({
-      query: (assetToken) => ({
-        url: vaultsApiConstants.Get_Nav.replace(':assetToken', assetToken),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<NavResponse> => ({
-        data: mockNav,
-        message: 'Success',
-        status: 200,
-      }),
-    }),
-
-    getDistributions: build.query<INetworkSuccessResponse<Distribution[]>, string>({
-      query: (assetToken) => ({
-        url: vaultsApiConstants.Get_Distributions.replace(':assetToken', assetToken),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<Distribution[]> => ({
-        data: mockDistributions,
-        message: 'Success',
-        status: 200,
-      }),
-    }),
-
-    getWindDown: build.query<INetworkSuccessResponse<WindDownState | null>, string>({
-      query: (assetToken) => ({
-        url: vaultsApiConstants.Get_WindDown.replace(':assetToken', assetToken),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<WindDownState | null> => ({
-        data: mockWindDown,
-        message: 'Success',
-        status: 200,
-      }),
-    }),
-
     cancelLendIntent: build.mutation<INetworkSuccessResponse<void>, string>({
-      query: (loanId) => ({
-        url: vaultsApiConstants.Cancel_Lend_Intent.replace(':loanId', loanId),
-        method: 'DELETE',
-      }),
-      transformResponse: (): INetworkSuccessResponse<void> => ({
-        data: undefined,
-        message: 'Lend intent cancelled',
-        status: 200,
-      }),
-      invalidatesTags: ['Vault'],
+      queryFn: notConnected,
     }),
-
-    createSubmission: build.mutation<INetworkSuccessResponse<AssetSubmission>, CreateSubmissionPayload>({
-      query: (payload) => ({
-        url: vaultsApiConstants.Create_Submission,
-        method: 'POST',
-        data: payload,
-      }),
-      transformResponse: (): INetworkSuccessResponse<AssetSubmission> => ({
-        data: mockSubmissions[0],
-        message: 'Submission created',
-        status: 200,
-      }),
-      invalidatesTags: ['Vault'],
+    getAmountDue: build.query<
+      INetworkSuccessResponse<AmountDueResponse>,
+      string
+    >({ queryFn: notConnected }),
+    getUserLoans: build.query<INetworkSuccessResponse<Loan[]>, string>({
+      queryFn: notConnected,
     }),
-
-    getUserSubmissions: build.query<INetworkSuccessResponse<AssetSubmission[]>, string>({
-      query: (userId) => ({
-        url: vaultsApiConstants.Get_User_Submissions.replace(':userId', userId),
-        method: 'GET',
-      }),
-      transformResponse: (): INetworkSuccessResponse<AssetSubmission[]> => ({
-        data: mockSubmissions,
-        message: 'Success',
-        status: 200,
-      }),
+    getUserLendPositions: build.query<
+      INetworkSuccessResponse<LendPosition[]>,
+      string
+    >({ queryFn: notConnected }),
+    getUserSubmissions: build.query<
+      INetworkSuccessResponse<AssetSubmission[]>,
+      string
+    >({ queryFn: notConnected }),
+    getLoanIntents: build.query<
+      INetworkSuccessResponse<LoanIntentsResponse>,
+      string
+    >({ queryFn: () => preview(mockLoanIntents) }),
+    getNav: build.query<INetworkSuccessResponse<NavResponse>, string>({
+      queryFn: () => preview(mockNav),
+    }),
+    getDistributions: build.query<
+      INetworkSuccessResponse<Distribution[]>,
+      string
+    >({ queryFn: () => preview(mockDistributions) }),
+    getWindDown: build.query<
+      INetworkSuccessResponse<WindDownState | null>,
+      string
+    >({ queryFn: () => preview(mockWindDown) }),
+    createSubmission: build.mutation<
+      INetworkSuccessResponse<AssetSubmission>,
+      CreateSubmissionPayload
+    >({
+      queryFn: (payload) =>
+        preview({
+          id: 'submission-preview',
+          type: payload.type,
+          streetAddress: '',
+          city: '',
+          stateOrProvince: '',
+          country: '',
+          postcode: '',
+          status: 'PENDING',
+          createdAt: '',
+        }),
     }),
   }),
 });

@@ -29,7 +29,7 @@ const metadata: Metadata = {
     'Settley co',
   ],
 };
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   return withPublicMetadata(metadata, '/', '/images/og.png');
 }
 

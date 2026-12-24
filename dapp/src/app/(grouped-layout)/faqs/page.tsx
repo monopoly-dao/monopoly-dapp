@@ -10,7 +10,7 @@ import { withPublicMetadata } from '@/lib/public-metadata';
 const metadata: Metadata = {
   title: 'Frequently Asked Questions',
 };
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   return withPublicMetadata(metadata, '/faqs', '/images/og.png');
 }
 

@@ -20,6 +20,7 @@ import { updateProfileSchema } from '../_utils/updateProfileValidations';
 
 type Props = {
   setProfileToView: () => void;
+  create?: boolean;
   detailsFromDb?: {
     firstName: string;
     lastName: string;
@@ -33,6 +34,7 @@ type Props = {
 export default function UpdateProfileForm({
   setProfileToView,
   detailsFromDb,
+  create = false,
 }: Props) {
   const session = useSession();
   const email = session.data?.email ?? '';
@@ -62,10 +64,11 @@ export default function UpdateProfileForm({
       try {
         await updateUser({
           data: formData,
+          create,
           userFirebaseId: session.data?.userFirebaseId ?? '',
         }).unwrap();
 
-        toast.success('Profile updated');
+        toast.success(create ? 'Profile created' : 'Profile updated');
         setProfileToView();
       } catch (e) {
         handleErrors(e);
@@ -130,20 +133,22 @@ export default function UpdateProfileForm({
       />
 
       <div className='flex items-center gap-4'>
-        <Button
-          className='w-fit py-2 px-8'
-          variant='outline'
-          onClick={setProfileToView}
-        >
-          Cancel
-        </Button>
+        {!create && (
+          <Button
+            className='w-fit py-2 px-8'
+            variant='outline'
+            onClick={setProfileToView}
+          >
+            Cancel
+          </Button>
+        )}
         <Button
           type='submit'
           isLoading={isLoading}
           disabled={!isValid || !dirty}
           className='w-fit py-2 px-8'
         >
-          Save changes
+          {create ? 'Create profile' : 'Save changes'}
         </Button>
       </div>
     </Box>

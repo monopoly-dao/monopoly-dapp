@@ -3,7 +3,8 @@ const nextConfig = {
   eslint: {
     dirs: ['src'],
   },
-  optimizeFonts: true,
+  // Preserve non-streamed metadata behaviour for link previews and crawlers.
+  htmlLimitedBots: /.*/,
   reactStrictMode: true,
   images: {
     unoptimized: true,
@@ -40,7 +41,6 @@ const nextConfig = {
     //   'firebasestorage.googleapis.com',
     // ],
   },
-  swcMinify: true,
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {

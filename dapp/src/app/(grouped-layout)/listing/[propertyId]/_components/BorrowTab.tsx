@@ -64,10 +64,12 @@ type Props = {
 };
 
 export default function BorrowTab({ propertyId }: Props) {
-  const { data: vaultResponse, isLoading: isLoadingVault } = useGetVaultQuery(propertyId);
+  const { data: vaultResponse, isLoading: isLoadingVault } =
+    useGetVaultQuery(propertyId);
   const vault = vaultResponse?.data;
 
-  const [requestLoan, { isLoading: isLoadingLoan }] = useRequestLoanMutation();
+  const [requestLoan, { isLoading: isLoadingLoan, isSuccess }] =
+    useRequestLoanMutation();
 
   const tokenPrice = 1;
   const maxTokensToPledge = mockOwnership.tokenBalance;
@@ -98,9 +100,7 @@ export default function BorrowTab({ propertyId }: Props) {
       tokensToPledge: number()
         .required('Required')
         .min(1, 'Must pledge at least 1 token'),
-      loanAmount: number()
-        .required('Required')
-        .positive('Must be positive'),
+      loanAmount: number().required('Required').positive('Must be positive'),
       interestRate: number()
         .required('Required')
         .min(4, 'Minimum 4%')
@@ -115,20 +115,21 @@ export default function BorrowTab({ propertyId }: Props) {
   const { values, handleSubmit, isValid, dirty } = formik;
 
   const collateralValue = values.tokensToPledge * tokenPrice;
-  const ltv = values.loanAmount > 0 && collateralValue > 0 ? (values.loanAmount / collateralValue) * 100 : 0;
+  const ltv =
+    values.loanAmount > 0 && collateralValue > 0
+      ? (values.loanAmount / collateralValue) * 100
+      : 0;
   const isLtvExceeded = ltv > maxLtv;
 
-  const interest = values.loanAmount * (values.interestRate / 100) * (values.termMonths / 12);
+  const interest =
+    values.loanAmount * (values.interestRate / 100) * (values.termMonths / 12);
   const totalRepayable = values.loanAmount + interest;
 
   // If no vault exists, show informational state
   if (!isLoadingVault && !vault) {
     return (
       <div className='rounded-[8px] border border-[#D6D3D1] bg-cream/30 p-6'>
-        <p className='text-sm text-[#57534E]'>
-          No lending vault on this property yet. Vaults are opened by Settley admin
-          when a property is eligible for property-backed lending.
-        </p>
+        <p className='text-sm text-[#57534E]'>Vault preview unavailable.</p>
       </div>
     );
   }
@@ -137,7 +138,8 @@ export default function BorrowTab({ propertyId }: Props) {
     <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
       <div>
         <p className='text-sm text-[#57534E] mb-2'>
-          Your token balance: <strong>{formatAmount(mockOwnership.tokenBalance)} tokens</strong>
+          Example token balance:{' '}
+          <strong>{formatAmount(mockOwnership.tokenBalance)} tokens</strong>
         </p>
         <p className='text-sm text-[#57534E] mb-4'>Max LTV: {maxLtv}%</p>
       </div>
@@ -158,7 +160,9 @@ export default function BorrowTab({ propertyId }: Props) {
         id='loanAmount'
         placeholder='0'
         value={values.loanAmount || ''}
-        onChange={(e) => formik.setFieldValue('loanAmount', Number(e.target.value))}
+        onChange={(e) =>
+          formik.setFieldValue('loanAmount', Number(e.target.value))
+        }
         disabled={isLoading}
       />
 
@@ -168,16 +172,22 @@ export default function BorrowTab({ propertyId }: Props) {
         id='interestRate'
         placeholder='8'
         value={values.interestRate || ''}
-        onChange={(e) => formik.setFieldValue('interestRate', Number(e.target.value))}
+        onChange={(e) =>
+          formik.setFieldValue('interestRate', Number(e.target.value))
+        }
         disabled={isLoading}
       />
 
       <label className='block'>
-        <span className='mb-3 block font-medium text-[#1C1917]'>Term (months)</span>
+        <span className='mb-3 block font-medium text-[#1C1917]'>
+          Term (months)
+        </span>
         <select
           id='termMonths'
           value={values.termMonths}
-          onChange={(e) => formik.setFieldValue('termMonths', Number(e.target.value))}
+          onChange={(e) =>
+            formik.setFieldValue('termMonths', Number(e.target.value))
+          }
           disabled={isLoading}
           className='w-full rounded-[6px] border border-[#D6D3D1] bg-white px-4 py-3 text-sm font-medium text-[#1C1917]'
         >
@@ -197,27 +207,34 @@ export default function BorrowTab({ propertyId }: Props) {
         </div>
       )}
 
-      {(values.tokensToPledge > 0 || values.loanAmount > 0) && !isLtvExceeded && (
-        <div className='rounded-[8px] border border-[#D6D3D1] bg-cream/50 p-4'>
-          <p className='text-sm font-medium text-[#1C1917] mb-3'>Loan preview</p>
-          <div className='flex flex-col gap-2 text-sm'>
-            <div className='flex justify-between'>
-              <span className='text-[#57534E]'>Collateral value</span>
-              <span className='font-medium'>${formatAmount(collateralValue)}</span>
-            </div>
-            <div className='flex justify-between'>
-              <span className='text-[#57534E]'>LTV</span>
-              <span className='font-medium'>
-                <LoadingText isLoading={false} value={`${ltv.toFixed(1)}%`} />
-              </span>
-            </div>
-            <div className='flex justify-between border-t border-[#D6D3D1] pt-2'>
-              <span className='font-medium'>Total repayable</span>
-              <span className='font-semibold text-navy'>${formatAmount(totalRepayable)}</span>
+      {(values.tokensToPledge > 0 || values.loanAmount > 0) &&
+        !isLtvExceeded && (
+          <div className='rounded-[8px] border border-[#D6D3D1] bg-cream/50 p-4'>
+            <p className='text-sm font-medium text-[#1C1917] mb-3'>
+              Loan preview
+            </p>
+            <div className='flex flex-col gap-2 text-sm'>
+              <div className='flex justify-between'>
+                <span className='text-[#57534E]'>Collateral value</span>
+                <span className='font-medium'>
+                  ${formatAmount(collateralValue)}
+                </span>
+              </div>
+              <div className='flex justify-between'>
+                <span className='text-[#57534E]'>LTV</span>
+                <span className='font-medium'>
+                  <LoadingText isLoading={false} value={`${ltv.toFixed(1)}%`} />
+                </span>
+              </div>
+              <div className='flex justify-between border-t border-[#D6D3D1] pt-2'>
+                <span className='font-medium'>Total repayable</span>
+                <span className='font-semibold text-navy'>
+                  ${formatAmount(totalRepayable)}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
       <Button
         type='submit'
@@ -225,12 +242,14 @@ export default function BorrowTab({ propertyId }: Props) {
         disabled={!isValid || !dirty || isLtvExceeded}
         className='py-3 w-full bg-navy text-white'
       >
-        Request Loan
+        Preview loan
       </Button>
 
-      <p className='text-xs text-[#57534E] mt-2'>
-        Your request is reviewed before matching with a lender.
-      </p>
+      {isSuccess && (
+        <p role='status' className='text-sm text-navy'>
+          Loan preview ready.
+        </p>
+      )}
     </form>
   );
 }

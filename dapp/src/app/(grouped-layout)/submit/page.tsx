@@ -12,16 +12,37 @@ import { SubmissionType } from '@/api/vaults/vaultsApiTypes';
 
 type Step = 1 | 2 | 3;
 
-const submissionTypes: { value: SubmissionType; label: string; description: string }[] = [
-  { value: 'EQUITY_SALE', label: 'Sell equity tokens', description: 'Raise capital by selling ownership tokens' },
-  { value: 'FULL_SALE', label: 'Sell outright', description: 'List the property for full sale to token buyers' },
-  { value: 'DEVELOPMENT', label: 'Development project', description: 'Tokenize a new build or major renovation' },
-  { value: 'DEBT_VAULT', label: 'Borrow against it', description: 'Request a property-backed loan (debt vault)' },
+const submissionTypes: {
+  value: SubmissionType;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: 'EQUITY_SALE',
+    label: 'Sell equity tokens',
+    description: 'Raise capital by selling ownership tokens',
+  },
+  {
+    value: 'FULL_SALE',
+    label: 'Sell outright',
+    description: 'List the property for full sale to token buyers',
+  },
+  {
+    value: 'DEVELOPMENT',
+    label: 'Development project',
+    description: 'Tokenize a new build or major renovation',
+  },
+  {
+    value: 'DEBT_VAULT',
+    label: 'Borrow against it',
+    description: 'Request a property-backed loan (debt vault)',
+  },
 ];
 
 export default function SubmitPropertyPage() {
   const [step, setStep] = useState<Step>(1);
-  const [createSubmission, { isLoading, isSuccess, data: submissionData }] = useCreateSubmissionMutation();
+  const [createSubmission, { isLoading, isSuccess }] =
+    useCreateSubmissionMutation();
 
   const formik = useFormik({
     initialValues: {
@@ -81,17 +102,30 @@ export default function SubmitPropertyPage() {
       }
 
       // Type-specific fields
-      if (values.submissionType === 'EQUITY_SALE' || values.submissionType === 'DEVELOPMENT') {
-        if (values.targetFundingAmount) payload.targetFundingAmount = Number(values.targetFundingAmount);
-        if (values.equityPercent) payload.targetEquityPercent = Number(values.equityPercent);
-        if (values.minInvestment) payload.minInvestment = Number(values.minInvestment);
-        if (values.maxInvestment) payload.maxInvestment = Number(values.maxInvestment);
+      if (
+        values.submissionType === 'EQUITY_SALE' ||
+        values.submissionType === 'DEVELOPMENT'
+      ) {
+        if (values.targetFundingAmount)
+          payload.targetFundingAmount = Number(values.targetFundingAmount);
+        if (values.equityPercent)
+          payload.targetEquityPercent = Number(values.equityPercent);
+        if (values.minInvestment)
+          payload.minInvestment = Number(values.minInvestment);
+        if (values.maxInvestment)
+          payload.maxInvestment = Number(values.maxInvestment);
       } else if (values.submissionType === 'FULL_SALE') {
-        if (values.askingPrice) payload.askingPrice = Number(values.askingPrice);
-        if (values.currentValue) payload.currentValue = Number(values.currentValue);
+        if (values.askingPrice)
+          payload.askingPrice = Number(values.askingPrice);
+        if (values.currentValue)
+          payload.currentValue = Number(values.currentValue);
       } else if (values.submissionType === 'DEBT_VAULT') {
-        if (values.borrowAmount) payload.interestRate = Number(values.interestRate) || undefined;
-        if (values.termMonths) payload.termMonths = Number(values.termMonths) || undefined;
+        if (values.borrowAmount)
+          payload.targetFundingAmount = Number(values.borrowAmount);
+        if (values.interestRate)
+          payload.interestRate = Number(values.interestRate);
+        if (values.termMonths)
+          payload.termMonths = Number(values.termMonths) || undefined;
       }
 
       await createSubmission(payload).unwrap();
@@ -100,16 +134,18 @@ export default function SubmitPropertyPage() {
 
   const { values, handleSubmit, handleChange, isValid } = formik;
 
-  if (isSuccess && submissionData?.data) {
+  if (isSuccess) {
     return (
       <div className='px-[5%] lg:px-[7%] py-12 font-inter'>
         <div className='rounded-[8px] border border-[#D6D3D1] bg-white p-8 max-w-2xl mx-auto'>
-          <h1 className='text-3xl font-medium mb-4'>Submission received</h1>
+          <h1 className='text-3xl font-medium mb-4'>
+            Submission preview complete
+          </h1>
           <p className='text-[#44403C] mb-6'>
-            Your property submission has been created with status: <strong>PENDING</strong>
+            Explore the owner path to discuss a real asset.
           </p>
-          <Link href={`/dashboard/submissions/${submissionData.data.id}`} className='text-navy underline'>
-            View submission details →
+          <Link href='/raise-capital' className='text-navy underline'>
+            Explore raising capital →
           </Link>
         </div>
       </div>
@@ -129,7 +165,8 @@ export default function SubmitPropertyPage() {
   });
 
   const step3Schema = object({
-    ...(values.submissionType === 'EQUITY_SALE' || values.submissionType === 'DEVELOPMENT'
+    ...(values.submissionType === 'EQUITY_SALE' ||
+    values.submissionType === 'DEVELOPMENT'
       ? {
           targetFundingAmount: number().required('Required'),
           equityPercent: number().min(1).max(100),
@@ -150,7 +187,9 @@ export default function SubmitPropertyPage() {
   const validateStep = () => {
     switch (step) {
       case 1:
-        return step1Schema.isValidSync({ submissionType: values.submissionType });
+        return step1Schema.isValidSync({
+          submissionType: values.submissionType,
+        });
       case 2:
         return step2Schema.isValidSync({
           streetAddress: values.streetAddress,
@@ -170,9 +209,16 @@ export default function SubmitPropertyPage() {
     <div className='px-[5%] lg:px-[7%] py-12 font-inter'>
       <div className='max-w-2xl mx-auto'>
         <div className='mb-8'>
-          <h1 className='text-3xl font-medium text-[#1C1917]'>Submit a Property</h1>
+          <h1 className='text-3xl font-medium text-[#1C1917]'>
+            Property submission preview
+          </h1>
           <p className='text-sm text-[#57534E] mt-2'>
-            Step {step} of 3 • {step === 1 ? 'What would you like to do?' : step === 2 ? 'Property details' : 'Financial terms'}
+            Step {step} of 3 •{' '}
+            {step === 1
+              ? 'What would you like to do?'
+              : step === 2
+              ? 'Property details'
+              : 'Financial terms'}
           </p>
         </div>
 
@@ -270,7 +316,8 @@ export default function SubmitPropertyPage() {
           {/* Step 3: Financial Terms */}
           {step === 3 && (
             <div className='flex flex-col gap-4'>
-              {(values.submissionType === 'EQUITY_SALE' || values.submissionType === 'DEVELOPMENT') && (
+              {(values.submissionType === 'EQUITY_SALE' ||
+                values.submissionType === 'DEVELOPMENT') && (
                 <>
                   <Input
                     type='number'
@@ -396,10 +443,10 @@ export default function SubmitPropertyPage() {
               <Button
                 type='submit'
                 isLoading={isLoading}
-                disabled={!isValid}
+                disabled={!isValid || !validateStep()}
                 className='py-2 px-6 bg-navy text-white'
               >
-                Submit Property
+                Preview submission
               </Button>
             )}
           </div>

@@ -8,7 +8,7 @@ const metadata: Metadata = {
   description:
     'Explore Settley’s acquired assets and property ownership and vault demos.',
 };
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   return withPublicMetadata(
     metadata,
     '/listings',

@@ -24,6 +24,7 @@ export default function Page() {
             <ListingCard
               key={property._id}
               property={property}
+              isDemo
               wishlist={saved.map((item) => item._id)}
             />
           ))}

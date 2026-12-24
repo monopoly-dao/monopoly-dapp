@@ -53,25 +53,25 @@ export default function PropertyDetailClient({
         <div className='grid mt-8 grid-cols-3 grid-rows-3 gap-4 h-[500px] sm:h-[800px]'>
           <div className='col-span-3 row-span-2 rounded-2xl overflow-hidden'>
             <ListingImage
-              src={displayProperty?.propertyDetails.photos[0].url ?? ''}
+              src={displayProperty?.propertyDetails.photos?.[0]?.url ?? ''}
               alt={displayProperty?.propertyDetails.name ?? ''}
             />
           </div>
           <div className='col-span-1 row-span-1 rounded-2xl overflow-hidden'>
             <ListingImage
-              src={displayProperty?.propertyDetails.photos[1].url ?? ''}
+              src={displayProperty?.propertyDetails.photos?.[1]?.url ?? ''}
               alt={displayProperty?.propertyDetails.name ?? ''}
             />
           </div>
           <div className='col-span-1 row-span-1 rounded-2xl overflow-hidden'>
             <ListingImage
-              src={displayProperty?.propertyDetails.photos[2].url ?? ''}
+              src={displayProperty?.propertyDetails.photos?.[2]?.url ?? ''}
               alt={displayProperty?.propertyDetails.name ?? ''}
             />
           </div>
           <div className='col-span-1 row-span-1 rounded-2xl overflow-hidden'>
             <ListingImage
-              src={displayProperty?.propertyDetails.photos[3].url ?? ''}
+              src={displayProperty?.propertyDetails.photos?.[3]?.url ?? ''}
               alt={displayProperty?.propertyDetails.name ?? ''}
             />
           </div>
@@ -140,10 +140,10 @@ export default function PropertyDetailClient({
             </div>
             <div className='h-[1px] w-full bg-medium-grey' />
             <div className='flex flex-col gap-4'>
-              <p className='font-medium text-xl flex items-center gap-2'>
+              <div className='font-medium text-xl flex items-center gap-2'>
                 Property Title Deed
                 <Tooltip caption='Click on View Title Deed to generate and download the deed document for this property.' />
-              </p>
+              </div>
               <Link
                 className='underline w-fit text-settley-text hover:text-navy transition-colors font-medium border-b border-settley-text'
                 href={`/deed/${displayProperty?._id}`}
@@ -154,10 +154,10 @@ export default function PropertyDetailClient({
             </div>
             <div className='h-[1px] w-full bg-medium-grey' />
             <div className='flex flex-col gap-4'>
-              <p className='font-medium text-xl flex items-center gap-2'>
+              <div className='font-medium text-xl flex items-center gap-2'>
                 Contract Address
                 <Tooltip caption='You can follow the link to view this property on the basescan blockchain explorer.' />
-              </p>
+              </div>
               <Link
                 href={`https://basescan.org/address/${displayProperty?.contractAddress}`}
                 target='_blank'

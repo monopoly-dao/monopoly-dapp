@@ -10,7 +10,7 @@ const metadata: Metadata = {
   description:
     'See how Settley helps owners raise from assets, buyers buy asset tokens, and lenders fund asset-backed loans.',
 };
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   return withPublicMetadata(metadata, '/vaults', '/images/og.png');
 }
 

@@ -10,13 +10,14 @@ import '@/styles/article-content.css';
 
 import ArticleDetailClient from './ArticleDetailClient';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const result = await getReviewedArticle(params.slug);
+  const result = await getReviewedArticle((await params).slug);
   if (result.kind !== 'published') notFound();
   const { article } = result;
-  const url = `${articleOrigin()}/articles/${article.slug}`;
+  const origin = await articleOrigin();
+  const url = `${origin}/articles/${article.slug}`;
 
   return {
     title: article.title,
@@ -42,10 +43,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const result = await getReviewedArticle(params.slug);
+  const result = await getReviewedArticle((await params).slug);
   if (result.kind !== 'published') notFound();
   const { article } = result;
-  const url = `${articleOrigin()}/articles/${article.slug}`;
+  const origin = await articleOrigin();
+  const url = `${origin}/articles/${article.slug}`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -61,11 +63,11 @@ export default async function Page({ params }: Props) {
     publisher: {
       '@type': 'Organization',
       name: 'Settley',
-      url: articleOrigin(),
+      url: origin,
     },
     datePublished: article.createdAt,
     dateModified: article.updatedAt,
-    image: `${articleOrigin()}${article.image || '/images/landing-banner.png'}`,
+    image: `${origin}${article.image || '/images/landing-banner.png'}`,
   };
 
   return (

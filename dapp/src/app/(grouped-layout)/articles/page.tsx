@@ -5,7 +5,7 @@ import { articleOrigin, getReviewedArticles } from '@/lib/articles/server';
 import ArticleCard from './_components/ArticleCard';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const url = `${articleOrigin()}/articles`;
+  const url = `${await articleOrigin()}/articles`;
   const title = 'Articles';
   const description =
     'Insights, guides and updates on real asset ownership and tokenization.';

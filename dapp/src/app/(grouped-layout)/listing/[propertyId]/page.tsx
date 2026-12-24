@@ -10,7 +10,7 @@ import { siteConfig } from '@/constants/config';
 import PropertyDetailClient from './PropertyDetailClient';
 
 type Props = {
-  params: { propertyId: string };
+  params: Promise<{ propertyId: string }>;
 };
 
 async function getProperty(id: string): Promise<Property | null> {
@@ -31,7 +31,8 @@ export async function generateMetadata({
   params,
 }: Props): // parent: ResolvingMetadata
 Promise<Metadata> {
-  const property = await getProperty(params.propertyId);
+  const { propertyId } = await params;
+  const property = await getProperty(propertyId);
 
   if (!property) {
     return {
@@ -49,7 +50,7 @@ Promise<Metadata> {
     openGraph: {
       title: name,
       description: description,
-      url: `${siteConfig.url}/listing/${params.propertyId}`,
+      url: `${siteConfig.url}/listing/${propertyId}`,
       images: photos.length > 0 ? [photos[0].url] : [],
       type: 'website',
     },
@@ -63,7 +64,8 @@ Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const property = await getProperty(params.propertyId);
+  const { propertyId } = await params;
+  const property = await getProperty(propertyId);
 
   if (!property) {
     return <PropertyDetailClient />;

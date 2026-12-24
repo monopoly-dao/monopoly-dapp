@@ -10,7 +10,11 @@ import {
   INetworkSuccessResponse,
   PaginatedSuccessResponse,
 } from '../../@types/appTypes';
-import { GET_METHOD, PUT_METHOD } from '../../constants/appConstants';
+import {
+  GET_METHOD,
+  POST_METHOD,
+  PUT_METHOD,
+} from '../../constants/appConstants';
 
 const profileApi = globalApi.injectEndpoints({
   overrideExisting: true,
@@ -31,17 +35,17 @@ const profileApi = globalApi.injectEndpoints({
 
     updateUserDetails: build.mutation<
       INetworkSuccessResponse<UserDetailsResponse>,
-      { userFirebaseId: string; data: FormData }
+      { userFirebaseId: string; data: FormData; create?: boolean }
     >({
       query: (payload) => ({
         url: ProfileEndpoints.Update_Profile.replace(
           ':userFirebaseId',
           payload.userFirebaseId
         ),
-        method: PUT_METHOD,
+        method: payload.create ? POST_METHOD : PUT_METHOD,
         data: payload.data,
       }),
-      invalidatesTags: ['Profile'],
+      invalidatesTags: ['Profile', 'WalletStats', 'Holdings'],
     }),
 
     getWalletStats: build.query<

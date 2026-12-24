@@ -9,7 +9,7 @@ const metadata: Metadata = {
   description:
     'Conditional liquidity infrastructure for illiquid real-world assets.',
 };
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   return withPublicMetadata(metadata, '/protocol', '/images/og.png');
 }
 

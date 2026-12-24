@@ -56,12 +56,13 @@ export async function getArticleAvailability(
       }
     );
     if (response.status === 404) return { kind: 'unavailable' };
-    if (!response.ok) throw new Error('Article service unavailable');
+    if (!response.ok && response.status !== 400)
+      throw new Error('Article service unavailable');
     const envelope = await response.json();
     if (envelope.status === 400 && envelope.message === 'Article not found') {
       return { kind: 'unavailable' };
     }
-    if (envelope.status !== 200 || !envelope.data) {
+    if (!response.ok || envelope.status !== 200 || !envelope.data) {
       throw new Error('Unexpected article service response');
     }
     const source = envelope.data;

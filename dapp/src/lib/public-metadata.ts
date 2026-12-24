@@ -5,19 +5,19 @@ import { headers } from 'next/headers';
 
 import { siteConfig } from '@/constants/config';
 
-export function publicOrigin() {
-  const host = headers().get('host')?.toLowerCase();
+export async function publicOrigin() {
+  const host = (await headers()).get('host')?.toLowerCase();
   return host === 'settley.co' || host === 'beta.settley.co'
     ? `https://${host}`
     : siteConfig.url;
 }
 
-export function withPublicMetadata(
+export async function withPublicMetadata(
   metadata: Metadata,
   route: string,
   image = '/images/og.png'
-): Metadata {
-  const url = `${publicOrigin()}${route}`;
+): Promise<Metadata> {
+  const url = `${await publicOrigin()}${route}`;
   const pageTitle =
     typeof metadata.title === 'string' ? metadata.title : siteConfig.title;
   const title = pageTitle.startsWith('Settley')

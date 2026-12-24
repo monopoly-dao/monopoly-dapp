@@ -13,7 +13,7 @@ const metadata: Metadata = {
   description:
     'Settley Asset 001: 5 troy oz of physical silver, acquired December 2026.',
 };
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   return withPublicMetadata(
     metadata,
     '/listing/silver-001',

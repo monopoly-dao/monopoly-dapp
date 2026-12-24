@@ -12,6 +12,7 @@ module.exports = {
   /** Without additional '/' on the end, e.g. https://theodorusclarence.com */
   siteUrl: 'https://settley.co',
   generateRobotsTxt: true,
+  autoLastmod: false,
   exclude: [
     '/dashboard',
     '/dashboard/*',
@@ -29,7 +30,12 @@ module.exports = {
       loc: path, // => this will be exported as http(s)://<config.siteUrl>/<path>
       changefreq: config.changefreq,
       priority: config.priority,
-      lastmod: config.autoLastmod ? new Date().toISOString() : undefined,
+      lastmod:
+        editorialArticles.find((entry) => path === `/articles/${entry.slug}`)
+          ?.updatedAt ||
+        reviewedArticles.find(
+          (entry) => path === `/articles/${entry.historicalSlug}`
+        )?.sourceUpdatedAt,
       alternateRefs: config.alternateRefs ?? [],
     };
   },

@@ -13,7 +13,7 @@ export function journeyMetadata(
   title: string,
   description: string,
   image = '/images/og.png'
-): Metadata {
+): Promise<Metadata> {
   return withPublicMetadata({ title, description }, path, image);
 }
 

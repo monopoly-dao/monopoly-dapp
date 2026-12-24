@@ -36,3 +36,24 @@ export function transactionLabel(type: string): string {
     )[type] || 'Activity'
   );
 }
+
+// Only a verified absent-profile response permits profile creation.
+export function profileRecordMissing(
+  response: unknown,
+  error: unknown
+): boolean {
+  const r = response as { status?: unknown; data?: unknown } | null;
+  const e = error as {
+    status?: unknown;
+    data?: { status?: unknown; message?: unknown };
+  } | null;
+  // A failed refresh can retain an older success in RTK Query. The newest
+  // error wins, so stale absence cannot authorize a create request.
+  if (e)
+    return (
+      e.status === 400 &&
+      e.data?.status === 400 &&
+      e.data?.message === 'Error retrieving user details'
+    );
+  return r?.status === 200 && r.data === null;
+}

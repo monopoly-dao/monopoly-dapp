@@ -8,10 +8,8 @@ type Props = {
 };
 
 export default function DistributionsSection({ assetToken }: Props) {
-  const { data: distributionsResponse, isLoading: isLoadingDistributions } = useGetDistributionsQuery(
-    assetToken || 'dummy',
-    { skip: !assetToken }
-  );
+  const { data: distributionsResponse, isLoading: isLoadingDistributions } =
+    useGetDistributionsQuery(assetToken || 'dummy', { skip: !assetToken });
 
   const { data: windDownResponse } = useGetWindDownQuery(
     assetToken || 'dummy',
@@ -37,10 +35,15 @@ export default function DistributionsSection({ assetToken }: Props) {
       {windDown?.active && (
         <div className='rounded-[8px] border border-[#F59E0B] bg-[#FEF3C7] p-4 mb-6'>
           <p className='text-sm text-[#92400E]'>
-            <span className='font-medium'>⚠️ This property is in wind-down.</span>{' '}
+            <span className='font-medium'>
+              ⚠️ This property is in wind-down.
+            </span>{' '}
             Token holders will receive proportional proceeds.{' '}
             {windDown.navAtWindDown && (
-              <>NAV at wind-down: ${(Number(windDown.navAtWindDown) / 1e18).toFixed(2)}</>
+              <>
+                NAV at wind-down: $
+                {(Number(windDown.navAtWindDown) / 1e18).toFixed(2)}
+              </>
             )}
           </p>
         </div>
@@ -48,20 +51,28 @@ export default function DistributionsSection({ assetToken }: Props) {
 
       <div className='rounded-[8px] border border-[#D6D3D1] bg-white overflow-hidden'>
         <div className='p-6 border-b border-[#D6D3D1]'>
-          <h2 className='font-medium text-xl text-[#1C1917]'>Distributions &amp; Yield</h2>
+          <h2 className='font-medium text-xl text-[#1C1917]'>
+            Example distributions
+          </h2>
         </div>
 
         {distributions.length === 0 ? (
           <div className='p-8 text-center'>
-            <p className='text-sm text-[#57534E]'>No distributions have been published yet.</p>
+            <p className='text-sm text-[#57534E]'>No example distributions.</p>
           </div>
         ) : (
           <table className='w-full'>
             <thead>
               <tr className='border-b border-[#D6D3D1]'>
-                <th className='px-5 py-3 text-left text-sm font-medium text-[#57534E]'>Date</th>
-                <th className='px-5 py-3 text-left text-sm font-medium text-[#57534E]'>Amount</th>
-                <th className='px-5 py-3 text-left text-sm font-medium text-[#57534E]'>Token</th>
+                <th className='px-5 py-3 text-left text-sm font-medium text-[#57534E]'>
+                  Date
+                </th>
+                <th className='px-5 py-3 text-left text-sm font-medium text-[#57534E]'>
+                  Amount
+                </th>
+                <th className='px-5 py-3 text-left text-sm font-medium text-[#57534E]'>
+                  Token
+                </th>
               </tr>
             </thead>
             <tbody>
