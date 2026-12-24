@@ -25,8 +25,7 @@ const facts = [
   { label: 'Asset ID', value: silverAsset.id },
   { label: 'Asset class', value: silverAsset.assetClass },
   { label: 'Quantity', value: silverAsset.quantity },
-  { label: 'Acquisition', value: 'Purchased & paid' },
-  { label: 'Payment date', value: silverAsset.paymentDate },
+  { label: 'Acquired on', value: silverAsset.paymentDate },
 ];
 
 export default function SilverAssetPage() {
@@ -73,7 +72,7 @@ export default function SilverAssetPage() {
             priority
           />
           <figcaption className='mt-3 text-xs text-dark-grey'>
-            Illustrative bullion photography.
+            Illustration
           </figcaption>
         </figure>
       </div>
@@ -89,9 +88,6 @@ export default function SilverAssetPage() {
             >
               Asset record
             </h2>
-            <p className='text-dark-grey mb-4'>
-              Settley’s first acquired physical asset.
-            </p>
             <dl className='divide-y divide-medium-grey/60'>
               {facts.map(({ label, value }) => (
                 <div
@@ -112,35 +108,23 @@ export default function SilverAssetPage() {
               id='ownership-structure'
               className='text-xl font-medium text-navy'
             >
-              Ownership structure
+              Ownership &amp; liquidity
             </h2>
             <p className='mt-3 text-dark-grey'>
-              Asset tokens can represent an interest in a real asset under
-              defined legal terms. See how Settley structures ownership and
-              collateral in the protocol.
+              Own an interest in the asset. The Settley protocol separates
+              ownership from credit, with borrowing and exits subject to vault
+              capital and terms.
             </p>
             <Link
               href='/protocol'
               className='mt-4 inline-block text-navy font-medium underline underline-offset-4'
             >
-              Read the protocol
+              How it works
             </Link>
           </section>
         </div>
         <SilverActionPreview />
       </div>
-      <section
-        aria-labelledby='distributions'
-        className='rounded-[8px] border border-[#D6D3D1] bg-white p-6 sm:p-8'
-      >
-        <h2 id='distributions' className='text-xl font-medium text-navy'>
-          Distributions &amp; yield
-        </h2>
-        <p className='mt-3 text-dark-grey'>
-          Physical silver does not produce rental income. Any distributions
-          would depend on the asset’s ownership structure.
-        </p>
-      </section>
       <section
         className='mt-12 border-t border-medium-grey pt-8'
         aria-labelledby='related-assets'

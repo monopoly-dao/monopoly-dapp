@@ -16,7 +16,7 @@ import {
 type Tab = 'buy' | 'borrow' | 'lend';
 
 const tabs: { id: Tab; label: string }[] = [
-  { id: 'buy', label: 'Buy Tokens' },
+  { id: 'buy', label: 'Buy tokens' },
   { id: 'borrow', label: 'Borrow' },
   { id: 'lend', label: 'Lend' },
 ];
@@ -211,14 +211,14 @@ export default function SilverActionPreview() {
                 <>
                   <div>
                     <p className='text-2xl font-medium text-navy'>
-                      {chf(listingTokenPrice, 4)}/preview token
+                      {chf(listingTokenPrice, 4)}/token
                     </p>
                     <p className='mt-1 text-sm text-dark-grey'>
-                      100 hypothetical tokens representing the full asset.
+                      100 tokens = 100% of the asset in this preview.
                     </p>
                   </div>
                   <NumberField
-                    label='Preview tokens to buy'
+                    label='Tokens to buy'
                     value={values.buy}
                     min={0}
                     max={sample.tokens}
@@ -228,15 +228,11 @@ export default function SilverActionPreview() {
                     title='Purchase preview'
                     rows={[
                       {
-                        label: 'Preview token price',
-                        value: chf(listingTokenPrice, 4),
-                      },
-                      {
-                        label: 'Example ownership share',
+                        label: 'Ownership share',
                         value: `${values.buy}%`,
                       },
                       {
-                        label: 'Illustrative total',
+                        label: 'Total',
                         value: chf(values.buy * listingTokenPrice),
                       },
                     ]}
@@ -247,15 +243,15 @@ export default function SilverActionPreview() {
                 <>
                   <div>
                     <p className='text-sm text-dark-grey'>
-                      Collateral: {usdQuote(tokenPrice)} per preview token.
+                      Collateral value: {usdQuote(tokenPrice)}/token
                     </p>
                     <p className='mt-1 text-sm text-dark-grey'>
-                      Example maximum LTV: {sample.maxLtv}%
+                      Maximum loan-to-value: {sample.maxLtv}%
                     </p>
                   </div>
                   <label className='block'>
                     <span className='mb-2 flex items-center justify-between gap-2 text-sm font-medium text-[#1C1917]'>
-                      Preview tokens to pledge{' '}
+                      Tokens to pledge{' '}
                       <span className='rounded-[6px] border border-medium-grey px-3 py-1 text-sm text-navy'>
                         {values.pledge}
                       </span>
@@ -268,19 +264,19 @@ export default function SilverActionPreview() {
                       onChange={(event) =>
                         update('pledge', Number(event.target.value))
                       }
-                      aria-label='Preview tokens to pledge'
+                      aria-label='Tokens to pledge'
                       className='h-2 w-full accent-navy'
                     />
                   </label>
                   <NumberField
-                    label='Example loan amount ($)'
+                    label='Loan amount ($)'
                     value={loan}
                     min={0}
                     max={Math.floor(assetValue)}
                     onChange={(value) => update('loan', value)}
                   />
                   <NumberField
-                    label='Example annual rate (%)'
+                    label='Annual rate (%)'
                     value={values.rate}
                     min={0}
                     max={24}
@@ -288,7 +284,7 @@ export default function SilverActionPreview() {
                   />
                   <label className='block'>
                     <span className='mb-2 block text-sm font-medium text-[#1C1917]'>
-                      Example term (months)
+                      Term (months)
                     </span>
                     <select
                       value={values.term}
@@ -309,27 +305,28 @@ export default function SilverActionPreview() {
                       role='status'
                       className='rounded-[6px] bg-light-red p-3 text-sm text-[#991B1B]'
                     >
-                      This example exceeds the {sample.maxLtv}% LTV limit.
-                      Adjust the collateral or loan amount.
+                      Reduce the loan to{' '}
+                      {usd(Math.floor((collateral * sample.maxLtv) / 100))} or
+                      pledge more tokens.
                     </p>
                   )}
                   <Summary
                     title='Loan preview'
                     rows={[
                       {
-                        label: 'Estimated collateral value',
+                        label: 'Collateral value',
                         value: usd(collateral),
                       },
                       {
-                        label: 'LTV',
+                        label: 'Loan-to-value',
                         value:
                           collateral === 0 && loan > 0
                             ? '—'
                             : `${ltv.toFixed(1)}%`,
                       },
-                      { label: 'Example interest', value: usd(interest) },
+                      { label: 'Interest', value: usd(interest) },
                       {
-                        label: 'Illustrative total repayable',
+                        label: 'Total repayable',
                         value: usd(loan + interest),
                       },
                     ]}
@@ -340,19 +337,19 @@ export default function SilverActionPreview() {
                 <>
                   <div className='rounded-[8px] border border-[#D6D3D1] bg-white p-4'>
                     <span className='rounded-[4px] bg-cream px-2 py-1 text-xs font-medium text-navy'>
-                      Example borrow request
+                      Sample loan
                     </span>
                     <p className='mt-3 text-lg font-medium text-navy'>
-                      {usd(lendingAmount)} requested
+                      {usd(lendingAmount)} loan
                     </p>
                     <p className='mt-2 text-sm text-dark-grey'>
-                      Estimated collateral {usd(lendingCollateral)} ·{' '}
-                      {lendingExample.rate}% example annual rate ·{' '}
-                      {lendingExample.term} months
+                      Collateral {usd(lendingCollateral)} ·{' '}
+                      {lendingExample.rate}% annual rate · {lendingExample.term}{' '}
+                      months
                     </p>
                   </div>
                   <NumberField
-                    label='Example amount to lend ($)'
+                    label='Amount to lend ($)'
                     value={lend}
                     min={0}
                     max={lendingAmount}
@@ -361,16 +358,16 @@ export default function SilverActionPreview() {
                   <Summary
                     title='Lending preview'
                     rows={[
-                      { label: 'Example principal', value: usd(lend) },
-                      { label: 'Example interest', value: usd(lenderInterest) },
+                      { label: 'Principal', value: usd(lend) },
+                      { label: 'Interest', value: usd(lenderInterest) },
                       {
-                        label: 'Illustrative total repayable',
+                        label: 'Total repayable',
                         value: usd(lend + lenderInterest),
                       },
                     ]}
                   />
                   <p className='text-xs text-dark-grey'>
-                    Illustrates full repayment, not a guaranteed return.
+                    Interest assumes full repayment.
                   </p>
                 </>
               )}
@@ -379,7 +376,7 @@ export default function SilverActionPreview() {
                 onClick={() => setValues(defaults)}
                 className='rounded-[6px] border border-navy text-navy py-3 w-full text-sm font-medium hover:bg-cream'
               >
-                Reset preview
+                Reset
               </button>
             </div>
           </>
