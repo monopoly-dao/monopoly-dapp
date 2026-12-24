@@ -1,5 +1,7 @@
 'use client';
 
+import { captureProductEvent } from '@/lib/product-analytics';
+
 import { useFormik } from 'formik';
 import { object, number } from 'yup';
 
@@ -95,6 +97,7 @@ export default function BorrowTab({ propertyId }: Props) {
           termMonths: values.termMonths,
         },
       }).unwrap();
+      captureProductEvent({ name: 'demo_preview_completed', asset_category: 'property' });
     },
     validationSchema: object({
       tokensToPledge: number()

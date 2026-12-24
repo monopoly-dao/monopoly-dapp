@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { captureProductEvent } from '@/lib/product-analytics';
 
 import BuyTab from './BuyTab';
 import BorrowTab from './BorrowTab';
@@ -38,7 +39,10 @@ export default function PropertyActionPanel({
           <button
             key={t.id}
             type='button'
-            onClick={() => setTab(t.id)}
+            onClick={() => {
+              captureProductEvent({ name: 'demo_action_explored', asset_category: 'property' });
+              setTab(t.id);
+            }}
             className={`flex-1 py-3 text-sm font-medium transition-colors ${
               tab === t.id
                 ? 'bg-navy text-white'

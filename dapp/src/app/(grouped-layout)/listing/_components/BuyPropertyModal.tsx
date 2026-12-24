@@ -1,5 +1,7 @@
 'use client';
 
+import { captureProductEvent } from '@/lib/product-analytics';
+
 import { useFormik } from 'formik';
 import toast from 'react-hot-toast';
 import { object, string } from 'yup';
@@ -49,6 +51,7 @@ export default function BuyPropertyModal({
             propertyId,
             units: tokenCount,
           }).unwrap();
+          captureProductEvent({ name: 'demo_order_acknowledged', asset_category: 'property' });
 
           toast.success(
             `You bought ${formatAmount(tokenCount)} property tokens`

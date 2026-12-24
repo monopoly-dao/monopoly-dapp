@@ -15,6 +15,7 @@ import { Input } from '@/components/input';
 import PasswordChecklist from '@/components/PasswordChecklist';
 
 import { AUTH_BASE_URL } from '@/api';
+import { captureProductEvent } from '@/lib/product-analytics';
 import { AuthEndpoints } from '@/api/auth/authApiConstants';
 import { handleErrors } from '@/utils/error';
 import { testPassword } from '@/utils/utils';
@@ -43,12 +44,14 @@ export default function SignupForm({ setIsFormSubmitted, setEmail }: Props) {
     initialValues: signupInitialValues,
     onSubmit: async (values) => {
       setIsLoading(true);
+      captureProductEvent({ name: 'signup_started', method: 'email' });
       try {
         await axios.post(`${AUTH_BASE_URL}${AuthEndpoints.Signup}`, {
           email: values.email,
           password: values.password,
         });
 
+        captureProductEvent({ name: 'signup_request_accepted', method: 'email' });
         resetForm();
 
         // toast.success(

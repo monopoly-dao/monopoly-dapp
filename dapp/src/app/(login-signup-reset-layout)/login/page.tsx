@@ -12,6 +12,7 @@ import { GoArrowRight } from 'react-icons/go';
 import styles from '../../../styles/Signup.module.css';
 
 import { cn } from '@/lib/utils';
+import { captureProductEvent } from '@/lib/product-analytics';
 
 import Button from '@/components/buttons/Button';
 import GoogleButton from '@/components/GoogleButton';
@@ -33,6 +34,7 @@ export default function Page() {
       onSubmit: async (values) => {
         try {
           setIsLoading(true);
+          captureProductEvent({ name: 'login_started', method: 'email' });
           const res = await signIn('login', { redirect: false, ...values });
 
           if ((!res || res.error) && res?.error !== 'undefined') {

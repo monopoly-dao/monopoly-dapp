@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import SettleyLogo from '@/components/SettleyLogo';
+import { ProductView } from '@/components/analytics/ProductAnalytics';
 
 export type AccountNetwork = 'demo' | 'live';
 const NetworkContext = createContext<AccountNetwork>('demo');
@@ -32,6 +33,7 @@ export default function AccountShell({ children }: PropsWithChildren) {
   const [network, setNetwork] = useState<AccountNetwork>('demo');
   return (
     <NetworkContext.Provider value={network}>
+      <ProductView event={{ name: 'dashboard_viewed', network }} />
       <div className='min-h-screen bg-[#F8F7F4] text-navy'>
         <header className='border-b border-medium-grey bg-white'>
           <div className='mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12'>

@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { Merriweather, Playfair_Display, Roboto } from 'next/font/google';
 import localFont from 'next/font/local';
-import Script from 'next/script';
 import { getServerSession } from 'next-auth';
 import NextTopLoader from 'nextjs-toploader';
 import { Toaster } from 'react-hot-toast';
@@ -9,6 +8,7 @@ import { Toaster } from 'react-hot-toast';
 import '../styles/globals.css';
 
 import TopScrollProvider from '@/components/scroll-provider';
+import ProductAnalytics from '@/components/analytics/ProductAnalytics';
 
 import { siteConfig } from '@/constants/config';
 
@@ -231,18 +231,6 @@ export default async function RootLayout({
                   ${roboto.variable} ${merriweather.variable} ${generalSans.variable} ${playfairDisplay.variable}`}
     >
       <head>
-        <Script
-          async
-          src='https://www.googletagmanager.com/gtag/js?id=G-6KTMP46N1M'
-        />
-        <Script id='gtag-init' strategy='afterInteractive'>
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-6KTMP46N1M');
-          `}
-        </Script>
         <script
           id='structured-data'
           type='application/ld+json'
@@ -255,7 +243,9 @@ export default async function RootLayout({
         <NextAuthProvider session={session}>
           <ReduxProvider>
             <NextTopLoader color='#272343' />
-            <TopScrollProvider>{children}</TopScrollProvider>
+            <ProductAnalytics>
+              <TopScrollProvider>{children}</TopScrollProvider>
+            </ProductAnalytics>
             <Toaster position='top-right' />
           </ReduxProvider>
         </NextAuthProvider>
