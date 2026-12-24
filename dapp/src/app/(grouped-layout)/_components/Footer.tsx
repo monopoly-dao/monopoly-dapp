@@ -3,6 +3,7 @@ import { FaDiscord, FaLinkedin } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 
 import SubscriptionForm from '@/app/_components/SubscriptionForm';
+import { AnalyticsPreferences } from '@/components/analytics/ProductAnalytics';
 
 import FooterColumnLinks from './FooterColumnLinks';
 
@@ -80,9 +81,7 @@ export default function Footer() {
           <Link href='/' className='underline'>
             Terms of Service
           </Link>
-          <Link href='/' className='underline'>
-            Cookie Settings
-          </Link>
+          <AnalyticsPreferences className='underline' />
         </div>
       </div>
     </footer>

@@ -1,8 +1,11 @@
 'use client';
 
 import { signIn } from 'next-auth/react';
+import { usePathname } from 'next/navigation';
+import { captureProductEvent } from '@/lib/product-analytics';
 
 export default function GoogleButton() {
+  const pathname = usePathname();
   // const searchParams = useSearchParams();
 
   // async function googleSignIn() {
@@ -36,7 +39,10 @@ export default function GoogleButton() {
       <button
         type='button'
         className='w-full flex items-center justify-center gap-[24px] py-4 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all duration-300 group'
-        onClick={async () => await signIn('google', { callbackUrl: '/' })}
+        onClick={async () => {
+          captureProductEvent({ name: pathname === '/signup' ? 'signup_started' : 'login_started', method: 'google' });
+          await signIn('google', { callbackUrl: '/' });
+        }}
       >
         <svg
           className='w-5 h-5'

@@ -6,6 +6,7 @@ import { FaUmbrellaBeach } from 'react-icons/fa6';
 import { MdPool } from 'react-icons/md';
 
 import LoadingText from '@/components/LoadingText';
+import { ProductView } from '@/components/analytics/ProductAnalytics';
 import Tooltip from '@/components/Tooltip';
 
 import { useGetPropertyQuery } from '@/api/properties';
@@ -38,6 +39,7 @@ export default function PropertyDetailClient({
 
   return (
     <div>
+      <ProductView ready={!!displayProperty} event={{ name: 'asset_detail_viewed', asset_category: 'property' }} />
       <div className='mt-8 sm:mb-32 px-[5%] sm:px-[7%] font-inter'>
         <Link
           href='/listings'

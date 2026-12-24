@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { captureProductEvent } from '@/lib/product-analytics';
 import { silverAsset } from '@/constants/assetRecords';
 import useSilverSpot from '@/hooks/useSilverSpot';
 import {
@@ -92,8 +93,16 @@ function Summary({
 export default function SilverActionPreview() {
   const [tab, setTab] = useState<Tab>('buy');
   const [values, setValues] = useState(defaults);
-  const update = (field: keyof typeof defaults, value: number) =>
+  const interacted = useRef(false);
+  const trackExploration = () => {
+    if (!interacted.current) {
+      interacted.current = captureProductEvent({ name: 'asset_preview_interacted', asset_category: 'precious_metals' });
+    }
+  };
+  const update = (field: keyof typeof defaults, value: number) => {
+    trackExploration();
     setValues((previous) => ({ ...previous, [field]: value }));
+  };
   const { quote, loading, checkedAt } = useSilverSpot();
   const pricing = quote
     ? silverListingPrice(quote, silverAsset.troyOunces)
@@ -195,7 +204,7 @@ export default function SilverActionPreview() {
                   key={id}
                   type='button'
                   aria-pressed={tab === id}
-                  onClick={() => setTab(id)}
+                  onClick={() => { trackExploration(); setTab(id); }}
                   className={`flex-1 px-1 py-3 text-sm font-medium transition-colors ${
                     tab === id
                       ? 'border-b-2 border-navy bg-cream/30 text-navy'

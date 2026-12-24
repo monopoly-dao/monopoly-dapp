@@ -1,5 +1,7 @@
 'use client';
 
+import { captureProductEvent } from '@/lib/product-analytics';
+
 import { useFormik } from 'formik';
 import { object, number, string } from 'yup';
 
@@ -62,6 +64,7 @@ export default function LendTab({ propertyId }: Props) {
         loanId: values.selectedLoanId,
         payload: { amountFunded: values.amountToLend },
       }).unwrap();
+      captureProductEvent({ name: 'demo_preview_completed', asset_category: 'property' });
     },
     validationSchema: object({
       selectedLoanId: string().required('Select a loan'),

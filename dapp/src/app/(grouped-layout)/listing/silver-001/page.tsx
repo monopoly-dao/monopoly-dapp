@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 import { silverAsset } from '@/constants/assetRecords';
+import { ProductView } from '@/components/analytics/ProductAnalytics';
 
 import AssetEditorial from '../../listings/_components/AssetEditorial';
 import SilverActionPreview from './_components/SilverActionPreview';
@@ -31,6 +32,7 @@ const facts = [
 export default function SilverAssetPage() {
   return (
     <div className='mt-8 mb-24 px-[5%] sm:px-[7%] font-inter'>
+      <ProductView event={{ name: 'asset_detail_viewed', asset_category: 'precious_metals' }} />
       <nav
         aria-label='Breadcrumb'
         className='flex flex-wrap items-center gap-2 text-sm text-dark-grey'
