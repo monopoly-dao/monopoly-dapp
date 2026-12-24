@@ -1,10 +1,21 @@
+'use client';
+
 import Link from 'next/link';
 
 import { silverAsset } from '@/constants/assetRecords';
 
+import useSilverSpot from '@/hooks/useSilverSpot';
+import {
+  formatQuoteTime,
+  isSilverQuoteStale,
+  usd,
+  usdQuote,
+} from '@/lib/silver-spot';
+
 import AssetEditorial from './AssetEditorial';
 
 export default function SilverListingCard() {
+  const { quote, loading, checkedAt } = useSilverSpot();
   return (
     <Link
       href={silverAsset.href}
@@ -26,6 +37,28 @@ export default function SilverListingCard() {
         <div className='mt-3 pb-4 border-b-[2px] border-medium-grey flex items-center justify-between text-sm text-navy'>
           <span>{silverAsset.quantity}</span>
           <span>{silverAsset.acquiredMonth}</span>
+        </div>
+        <div className='mt-3 text-sm text-navy'>
+          <p className='font-medium'>
+            {quote
+              ? usd(quote.price * silverAsset.troyOunces)
+              : loading
+              ? 'Loading value…'
+              : 'Value unavailable'}
+            {quote && (
+              <span className='font-normal text-dark-grey'>
+                {' '}
+                · Est. spot value
+              </span>
+            )}
+          </p>
+          {quote && (
+            <p className='mt-1 text-xs text-dark-grey'>
+              {usdQuote(quote.price)}/troy oz · Gold API ·{' '}
+              {isSilverQuoteStale(quote, checkedAt) ? 'Last quote: ' : ''}
+              {formatQuoteTime(quote)}
+            </p>
+          )}
         </div>
         <div className='mt-4 flex items-center justify-between gap-3'>
           <span className='text-sm font-medium text-navy underline underline-offset-4'>

@@ -6,6 +6,7 @@ export const silverAsset = {
   name: 'Silver bullion',
   assetClass: 'Precious metals',
   quantity: '5 troy oz',
+  troyOunces: 5,
   acquisition: 'Acquired',
   acquiredMonth: 'December 2026',
   paymentDate: '15 December 2026',
