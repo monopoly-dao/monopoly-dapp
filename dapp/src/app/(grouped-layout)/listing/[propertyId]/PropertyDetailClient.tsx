@@ -45,6 +45,11 @@ export default function PropertyDetailClient({
         >
           Back to search results
         </Link>
+        <div className='mt-5'>
+          <span className='inline-block rounded-[4px] bg-cream px-3 py-1 text-xs font-medium text-navy'>
+            Demo
+          </span>
+        </div>
         <div className='grid mt-8 grid-cols-3 grid-rows-3 gap-4 h-[500px] sm:h-[800px]'>
           <div className='col-span-3 row-span-2 rounded-2xl overflow-hidden'>
             <ListingImage

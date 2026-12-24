@@ -1,31 +1,41 @@
 'use client';
 
-import { useState } from 'react';
-
 import { cn } from '@/lib/utils';
 
-const filters = ['View all'];
+const filters = [
+  { value: 'all', label: 'All categories' },
+  { value: 'precious-metals', label: 'Precious metals' },
+  { value: 'property', label: 'Property' },
+] as const;
 
-export default function PropertiesFilter() {
-  const [activeTab, setActiveTab] = useState('View all');
+export type AssetClassFilter = (typeof filters)[number]['value'];
 
-  function changeTab(tab: string) {
-    setActiveTab(tab);
-  }
+type Props = {
+  active: AssetClassFilter;
+  onChange: (category: AssetClassFilter) => void;
+};
 
+export default function PropertiesFilter({ active, onChange }: Props) {
   return (
-    <div className='flex flex-wrap'>
+    <div
+      className='flex flex-wrap gap-2'
+      role='group'
+      aria-label='Filter by asset class'
+    >
       {filters.map((filter) => (
-        <div
-          key={filter}
-          onClick={() => changeTab(filter)}
+        <button
+          key={filter.value}
+          type='button'
+          aria-pressed={active === filter.value}
+          onClick={() => onChange(filter.value)}
           className={cn(
-            'py-2 px-[18px] text-black border border-transparent rounded-[6px] cursor-pointer',
-            [activeTab === filter && 'border-black font-bold']
+            'py-2 px-4 text-sm text-navy border border-medium-grey rounded-[6px] hover:border-navy transition-colors',
+            active === filter.value &&
+              'border-navy bg-navy text-white font-medium'
           )}
         >
-          {filter}
-        </div>
+          {filter.label}
+        </button>
       ))}
     </div>
   );

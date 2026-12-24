@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 
 import CardPaginationContainer from '@/components/CardPaginationContainer';
@@ -11,7 +11,10 @@ import { useGetPropertiesQuery, useGetWishlistQuery } from '@/api/properties';
 
 import ListingCard from './_components/ListingCard';
 import ListingsHeader from './_components/ListingsHeader';
-import PropertiesFilter from './_components/PropertiesFIlter';
+import PropertiesFilter, {
+  AssetClassFilter,
+} from './_components/PropertiesFIlter';
+import SilverListingCard from './_components/SilverListingCard';
 
 // export const metadata: Metadata = {
 //   title: 'Property Listings',
@@ -32,19 +35,38 @@ export default function Page() {
   const userFirebaseId = session.data?.userFirebaseId ?? '';
 
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const selectedClass = searchParams.get('assetClass');
+  const category: AssetClassFilter =
+    selectedClass === 'property' || selectedClass === 'precious-metals'
+      ? selectedClass
+      : 'all';
+  const showProperty = category !== 'precious-metals';
+
+  function changeCategory(next: AssetClassFilter) {
+    if (next === category) return;
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
+    if (next === 'all') params.delete('assetClass');
+    else params.set('assetClass', next);
+    const query = params.toString();
+    router.push(query ? `/listings?${query}` : '/listings', { scroll: false });
+  }
+
   const page = Number(searchParams.get('page')) || 1;
+  const showSilver =
+    category === 'precious-metals' || (category === 'all' && page === 1);
   const {
     data: propertiesResponse,
     isLoading,
     isFetching,
-  } = useGetPropertiesQuery({
-    limit: 12,
-    page,
-  });
+    isError,
+    refetch,
+  } = useGetPropertiesQuery({ limit: 12, page }, { skip: !showProperty });
   const properties = propertiesResponse?.data;
 
   const { data: wishlistResponse } = useGetWishlistQuery(userFirebaseId ?? '', {
-    skip: !isLoggedIn,
+    skip: !isLoggedIn || !showProperty,
   });
   const wishlist = wishlistResponse?.data?.wishlist;
   const wishlistPropertyIds = wishlist?.map((item) => item._id);
@@ -60,14 +82,12 @@ export default function Page() {
               What you are looking at
             </p>
             <h2 className='font-medium text-2xl sm:text-3xl text-[#1C1917]'>
-              Each listing starts with a property. The opportunity depends on
-              the structure.
+              Each listing starts with an asset. The opportunity depends on the
+              structure.
             </h2>
             <p className='mt-5 text-[#44403C]'>
-              These property listings are proofs of concept, illustrating
-              tokenized ownership and vault workflows backed by pledged property
-              tokens. The property page is where you review the asset,
-              documents, tokens available, and terms.
+              Silver bullion is our first acquired asset. Explore the property
+              demos to test tokenized ownership and vault workflows.
             </p>
           </div>
           <div className='bg-cream rounded-[8px] p-5 flex flex-col justify-between gap-5'>
@@ -89,29 +109,53 @@ export default function Page() {
           </div>
         </section>
 
-        <div className='flex flex-col lg:flex-row gap-3 justify-between items-start mb-16'>
-          <h2 className='font-medium text-3xl sm:text-4xl'>
-            Property Listings
-          </h2>
-          <PropertiesFilter />
+        <div className='flex flex-col lg:flex-row gap-5 justify-between items-start mb-10'>
+          <h2 className='font-medium text-3xl sm:text-4xl'>Asset Listings</h2>
+          <PropertiesFilter active={category} onChange={changeCategory} />
         </div>
 
         <CardPaginationContainer
-          totalPages={propertiesResponse?.meta.totalPages}
+          totalPages={
+            showProperty ? propertiesResponse?.meta.totalPages : undefined
+          }
         >
           <div className='my-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8'>
-            <ListingCardLoader
-              cardNumber={12}
-              isLoading={isLoading || isFetching}
-            />
-            {properties?.map((property) => (
-              <ListingCard
-                key={property._id}
-                property={property}
-                wishlist={wishlistPropertyIds}
-              />
-            ))}
+            {showSilver && <SilverListingCard />}
+            {showProperty && (
+              <>
+                <ListingCardLoader
+                  cardNumber={12}
+                  isLoading={isLoading || isFetching}
+                />
+                {properties?.map((property) => (
+                  <ListingCard
+                    key={property._id}
+                    property={property}
+                    wishlist={wishlistPropertyIds}
+                    isDemo
+                  />
+                ))}
+              </>
+            )}
           </div>
+          {showProperty && isError && (
+            <button
+              type='button'
+              onClick={() => refetch()}
+              className='text-navy text-sm underline underline-offset-4'
+            >
+              Retry loading property demos
+            </button>
+          )}
+          {showProperty &&
+            !isError &&
+            !isLoading &&
+            !isFetching &&
+            !properties?.length && (
+              <p className='text-sm text-dark-grey'>
+                No property demos to display.
+              </p>
+            )}
         </CardPaginationContainer>
       </div>
     </div>
