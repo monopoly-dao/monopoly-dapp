@@ -85,11 +85,12 @@ export const metadata: Metadata = {
   ],
 };
 
+// Keep the main UI fonts preloaded; secondary faces load only when used.
 const darkerGrotesque = localFont({
   src: '../../public/fonts/CraftworkGrotesk-Regular.woff',
   variable: '--font-dark-grotesk',
   display: 'swap',
-  preload: true,
+  preload: false,
 });
 
 const inter = localFont({
@@ -104,6 +105,7 @@ const roboto = Roboto({
   weight: ['100', '300', '400', '500', '700', '900'],
   display: 'swap',
   variable: '--font-roboto',
+  preload: false,
 });
 
 const merriweather = Merriweather({
@@ -111,12 +113,14 @@ const merriweather = Merriweather({
   weight: ['300', '400', '700', '900'],
   display: 'swap',
   variable: '--font-merriweather',
+  preload: false,
 });
 
 const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-playfair',
+  preload: false,
 });
 
 const ppNeueMontreal = localFont({
@@ -157,7 +161,7 @@ const craftworkGrotesk = localFont({
   ],
   variable: '--font-craft',
   display: 'swap',
-  preload: true,
+  preload: false,
 });
 
 const generalSans = localFont({
@@ -195,7 +199,7 @@ const generalSans = localFont({
   ],
   variable: '--font-general-sans',
   display: 'swap',
-  preload: true,
+  preload: false,
 });
 
 export default async function RootLayout({
