@@ -2,11 +2,11 @@
 
 ## One-Line Positioning
 
-Settley is infrastructure for tokenized real assets, starting with real estate.
+Settley is infrastructure for tokenized real assets.
 
 ## What Settley Is Building
 
-Settley helps eligible assets become easier to own, finance, collateralize, and settle onchain. The first wedge is property: investors can own part of a property or lend against one, while owners can raise money without selling the whole asset.
+Settley helps eligible assets become easier to own, finance, collateralize, and settle onchain. Property was the earlier proof of concept: investors can own part of a property or lend against one, while owners can raise money without selling the whole asset.
 
 The broader vision is conditional liquidity infrastructure for tokenized real assets. Real estate is the first use case because it makes the ownership, collateral, documentation, and lending problems concrete.
 

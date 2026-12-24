@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>https://settley.co/listings</loc><lastmod>2026-07-21T23:37:02.604Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://settley.co/dashboard</loc><lastmod>2026-07-21T23:37:02.605Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://settley.co/faqs</loc><lastmod>2026-07-21T23:37:02.605Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://settley.co/protocol</loc><lastmod>2026-07-21T23:37:02.605Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/listings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/listing/silver-001</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/faqs</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/protocol</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/vaults</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/property</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/precious-metals</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/raise-capital</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/lending</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/fink-permanent-infrastructure-what-it-means</loc><lastmod>2026-04-29T19:49:03.299Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/fractional-property-investment-uk-explained-complete-guide-2026</loc><lastmod>2026-06-22T08:06:48.681Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/introducing-settley-asset-001</loc><lastmod>2026-12-24T14:15:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/why-tokenisation-does-not-create-liquidity</loc><lastmod>2026-12-24T14:15:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/how-to-invest-in-property-without-buying-a-house</loc><lastmod>2026-12-24T14:15:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/raise-money-from-property-without-selling</loc><lastmod>2026-12-24T14:15:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/how-to-invest-in-silver</loc><lastmod>2026-12-24T14:15:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://settley.co/articles/asset-backed-lending-explained</loc><lastmod>2026-12-24T14:15:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 </urlset>

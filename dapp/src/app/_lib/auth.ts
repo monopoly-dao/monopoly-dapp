@@ -3,7 +3,6 @@ import { getServerSession, NextAuthOptions, Session, User } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import TwitterProvider from 'next-auth/providers/twitter';
-import 'firebase/firestore';
 
 import { INetworkSuccessResponse } from '../../@types/appTypes';
 import { AUTH_BASE_URL, BASE_URL } from '../../api';
@@ -62,7 +61,6 @@ export const authOptions: NextAuthOptions = {
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID as string,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-      checks: ['none'],
       // authorization: {
       //   params: {
       //     prompt: 'consent',
@@ -152,16 +150,12 @@ export const authOptions: NextAuthOptions = {
     // },
   },
   secret: `${process.env.NEXTAUTH_SECRET}`,
-  debug: true,
+  debug: process.env.NODE_ENV === 'development',
   callbacks: {
-    jwt: async ({ token, user, trigger, session, account, profile }) => {
-      if (trigger === 'update') {
-        const updatedToken = token;
-
-        updatedToken.data = session;
-
-        return updatedToken;
-      }
+    jwt: async ({ token, user, trigger, account, profile }) => {
+      // Session update payloads are client-controlled. Identity and backend
+      // credentials are established only by the authenticated sign-in flow.
+      if (trigger === 'update') return token;
 
       if (account?.provider === 'twitter' && profile) {
         if (
@@ -200,7 +194,11 @@ export const authOptions: NextAuthOptions = {
       user && (token.data = user);
 
       // google sign in handler
-      if (!('userFirebaseId' in token.data)) {
+      if (
+        account?.provider === 'google' &&
+        token.email &&
+        (!token.data || !('userFirebaseId' in token.data))
+      ) {
         try {
           const r = await axios.post(`${AUTH_BASE_URL}/google-signin`, {
             email: token.email,
@@ -222,6 +220,7 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     session: async ({ session, token }) => {
+      if (!token.data?.token || !token.data.userFirebaseId) return session;
       session.token = token.data.token;
       session.email = token.data.email;
       session.userFirebaseId = token.data.userFirebaseId;

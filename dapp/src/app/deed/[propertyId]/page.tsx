@@ -8,8 +8,6 @@ import { useReactToPrint } from 'react-to-print';
 
 import { useGetDeedDetailsQuery } from '@/api/deed';
 
-import icon from '~/favicon/android-chrome-256x256.png';
-
 export default function Page() {
   const pageRef = useRef<HTMLDivElement | null>(null);
   const { propertyId } = useParams();
@@ -52,7 +50,12 @@ export default function Page() {
   return (
     <div ref={pageRef} className='px-[7%] lg:px-[10%] py-10'>
       <div className='flex justify-center mb-10'>
-        <Image src={icon} alt='Settley' width={100} height={100} />
+        <Image
+          src='/favicon/android-chrome-256x256.png'
+          alt='Settley'
+          width={100}
+          height={100}
+        />
       </div>
 
       <h1 className='text-3xl mb-5'>Settley Shared Deed v1</h1>

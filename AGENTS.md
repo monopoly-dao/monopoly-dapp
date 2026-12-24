@@ -5,7 +5,7 @@ This repo is for Settley, maintained under the Monopoly DAO GitHub organization.
 ## Product Positioning Rules
 
 - Settley is real-asset infrastructure, not merely a real-estate marketplace.
-- The current user-facing wedge is real estate/property, but the long-term category is conditional liquidity infrastructure for tokenized real assets.
+- The public positioning is asset-agnostic conditional liquidity infrastructure for tokenized real assets; property remains an earlier proof of concept.
 - Settley exists to make eligible assets easier to own, finance, collateralize, and settle onchain.
 - Public copy should stay simple: own part of an asset, lend against one, raise against collateral.
 - Use `property` for the asset users care about and `tokens` for what investors buy or hold.
@@ -22,7 +22,7 @@ This repo is for Settley, maintained under the Monopoly DAO GitHub organization.
 
 ## Copy Guardrails
 
-- Homepage hero may stay anchored on real estate because that is the current wedge.
+- Homepage hero should retain its existing structure and plain-language copy, using asset-agnostic wording.
 - FAQs and deeper copy should preserve the broader infrastructure story.
 - Good public wording:
   - `Own part of a property or asset.`

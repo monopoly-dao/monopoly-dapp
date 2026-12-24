@@ -1,37 +1,33 @@
-import { cn } from '@/lib/utils';
-
 import { TransactionResponse } from '@/api/profile/profileApiTypes';
-import {
-  formatAmount,
-  formatISODatetoDashSeparatedDateString,
-} from '@/utils/utils';
+import { numberOrUnavailable, transactionLabel } from '@/lib/account-display';
 
-type Props = {
+export default function TransactionTableItem({
+  transaction,
+}: {
   transaction: TransactionResponse;
-};
-
-export default function TransactionTableItem({ transaction }: Props) {
-  const tableClass = 'px-5 border-b border-medium-grey py-3';
-  const actionLabel =
-    transaction.type === 'bought' ? 'Tokens bought' : 'Tokens sold';
-
+}) {
+  const details = transaction.property?.propertyDetails;
+  const date = Date.parse(transaction.created_at);
+  const type = transaction.type as string;
+  const unitEvent = ['bought', 'boughtListed', 'sold', 'listed'].includes(type);
   return (
-    <tr>
-      <td className={cn([tableClass])}>#{transaction._id}</td>
-      <td className={cn([tableClass])}>
-        ${transaction.property.propertyDetails.symbol}
+    <tr className='border-b border-medium-grey text-sm'>
+      <td className='px-3 sm:px-5 py-4 font-medium'>
+        {details?.name || details?.symbol || '—'}
       </td>
-      <td className={cn([tableClass])}>
-        {formatISODatetoDashSeparatedDateString(transaction.created_at)}
+      <td className='px-3 sm:px-5 py-4'>{transactionLabel(type)}</td>
+      <td className='px-3 sm:px-5 py-4 whitespace-nowrap'>
+        {Number.isFinite(date)
+          ? new Intl.DateTimeFormat('en-GB', {
+              dateStyle: 'medium',
+              timeZone: 'UTC',
+            }).format(date)
+          : '—'}
       </td>
-      <td className={cn([tableClass])}>
-        ${formatAmount(transaction.amount.$numberDecimal)}
-      </td>
-      <td className={cn([tableClass])}>
-        {formatAmount(transaction.amount.$numberDecimal)}
-      </td>
-      <td className={cn([tableClass])}>
-        <div>{actionLabel}</div>
+      <td className='px-3 sm:px-5 py-4 text-right tabular-nums'>
+        {unitEvent
+          ? numberOrUnavailable(transaction.amount?.$numberDecimal)
+          : '—'}
       </td>
     </tr>
   );

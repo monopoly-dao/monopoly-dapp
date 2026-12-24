@@ -9,9 +9,14 @@ import { formatAmount } from '@/utils/utils';
 type Props = {
   property: Property;
   wishlist: string[] | undefined;
+  isDemo?: boolean;
 };
 
-export default function ListingCard({ property, wishlist }: Props) {
+export default function ListingCard({
+  property,
+  wishlist,
+  isDemo = false,
+}: Props) {
   const {
     propertyDetails: {
       name,
@@ -28,6 +33,11 @@ export default function ListingCard({ property, wishlist }: Props) {
 
   return (
     <div className='w-full min-h-[426px] relative bg-white shadow-2xl'>
+      {isDemo && (
+        <span className='absolute top-5 left-4 z-[2] rounded-[4px] bg-cream px-3 py-1 text-xs font-medium text-navy'>
+          Demo
+        </span>
+      )}
       <div onClick={(e) => e.stopPropagation()}>
         <WishlistButton
           propertyId={property._id}
@@ -75,10 +85,11 @@ export default function ListingCard({ property, wishlist }: Props) {
           <div className='mt-4 flex items-end justify-between'>
             <div className='flex items-end'>
               <p className='font-bold text-2xl'>$1</p>
-              <p>/token</p>
+              <p>{isDemo ? '/demo token' : '/token'}</p>
             </div>
             <p className='text-navy/40'>
-              {formatAmount(unitsLeft)} tokens left
+              {formatAmount(unitsLeft)}{' '}
+              {isDemo ? 'demo tokens left' : 'tokens left'}
             </p>
           </div>
         </div>

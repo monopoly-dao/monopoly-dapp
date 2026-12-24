@@ -1,126 +1,114 @@
-import axios from 'axios';
-import { Metadata, ResolvingMetadata } from 'next';
-import Script from 'next/script';
+import { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
-import { truncateText } from '@/lib/utils';
+import { articleOrigin, getReviewedArticle } from '@/lib/articles/server';
 
-import { BASE_URL } from '@/api';
-import { ArticlesEndpoints } from '@/api/articles/articles-constants.server';
-import { ArticleResponse } from '@/api/articles/articles-types.server';
-import { siteConfig } from '@/constants/config';
+import '@/styles/article-content.css';
 
 import ArticleDetailClient from './ArticleDetailClient';
 
-type Props = {
-  params: { slug: string };
-};
+type Props = { params: Promise<{ slug: string }> };
 
-async function getArticle(slug: string): Promise<ArticleResponse | null> {
-  try {
-    const res = await axios.get(
-      `${BASE_URL}${ArticlesEndpoints.GetArticle.replace(':slug', slug)}`
-    );
-    return res.data?.data || null;
-  } catch (error) {
-    return null;
-  }
-}
-
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const article = await getArticle(params.slug);
-
-  if (!article) {
-    return {
-      title: 'Article Not Found | Settley',
-    };
-  }
-
-  // Use metaDescription if available, otherwise extract plain text from content
-  const description =
-    article.metaDescription || truncateText(article.content || '', 160);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const result = await getReviewedArticle((await params).slug);
+  if (result.kind !== 'published') notFound();
+  const { article } = result;
+  const origin = await articleOrigin();
+  const url = `${origin}/articles/${article.slug}`;
 
   return {
-    title: `${article.title} | Settley`,
-    description: description,
+    title: article.title,
+    description: article.description,
+    alternates: { canonical: url },
     openGraph: {
       title: article.title,
-      description: description,
-      url: `${siteConfig.url}/articles/${params.slug}`,
-      images: article.coverImage ? [article.coverImage] : [],
+      description: article.description,
+      url,
+      siteName: 'Settley',
       type: 'article',
       publishedTime: article.createdAt,
+      modifiedTime: article.updatedAt,
+      images: [article.image || '/images/landing-banner.png'],
     },
     twitter: {
       card: 'summary_large_image',
       title: article.title,
-      description: description,
-      images: article.coverImage ? [article.coverImage] : [],
+      description: article.description,
+      images: [article.image || '/images/landing-banner.png'],
     },
   };
 }
 
 export default async function Page({ params }: Props) {
-  const article = await getArticle(params.slug);
-
-  if (!article) {
-    return <ArticleDetailClient />;
-  }
-
-  // Use metaDescription if available, otherwise extract plain text from content
-  const descriptionForSchema =
-    article.metaDescription || truncateText(article.content || '', 160);
-
-  // Build structured data with author as Person if available
-  const articleSchema: any = {
+  const result = await getReviewedArticle((await params).slug);
+  if (result.kind !== 'published') notFound();
+  const { article } = result;
+  const origin = await articleOrigin();
+  const url = `${origin}/articles/${article.slug}`;
+  const schema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
-    description: descriptionForSchema,
-    image: article.coverImage ? [article.coverImage] : [],
-    datePublished: article.createdAt,
-    dateModified: article.updatedAt,
+    description: article.description,
+    url,
+    mainEntityOfPage: url,
+    author: {
+      '@type':
+        article.author === 'Settley Research' ? 'Organization' : 'Person',
+      name: article.author,
+    },
     publisher: {
       '@type': 'Organization',
       name: 'Settley',
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteConfig.url}/favicon/apple-touch-icon.png`,
-      },
+      url: origin,
     },
+    datePublished: article.createdAt,
+    dateModified: article.updatedAt,
+    image: `${origin}${article.image || '/images/landing-banner.png'}`,
   };
 
-  // Add author as Person if available, otherwise default to Organization
-  if (article.author) {
-    articleSchema.author = {
-      '@type': 'Person',
-      name: article.author,
-    };
-  } else {
-    articleSchema.author = [
-      {
-        '@type': 'Organization',
-        name: 'Settley',
-        url: siteConfig.url,
-      },
-    ];
-  }
-
-  // Add tags if available
-  if (article.tags && article.tags.length > 0) {
-    articleSchema.keywords = article.tags.join(', ');
-  }
-
   return (
-    <>
-      <Script
-        id='article-schema'
+    <section className='px-[5%] sm:px-[7%] mt-10 mb-24'>
+      <script
         type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+        }}
       />
-      <ArticleDetailClient initialData={article} />
-    </>
+      <div className='max-w-3xl mx-auto'>
+        <Link
+          href='/articles'
+          className='text-sm text-navy underline underline-offset-4'
+        >
+          Back to articles
+        </Link>
+        <article className='mt-8'>
+          <h1 className='text-3xl sm:text-4xl font-medium text-navy leading-tight'>
+            {article.title}
+          </h1>
+          <p className='mt-4 mb-8 text-dark-grey text-sm'>
+            <time dateTime={article.createdAt}>
+              {new Date(article.createdAt).toLocaleDateString('en-GB', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                timeZone: 'UTC',
+              })}
+            </time>
+            {' · '}
+            {article.author}
+          </p>
+          <div className='article-content font-inter'>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml>
+              {article.content}
+            </ReactMarkdown>
+          </div>
+        </article>
+        {article.cmsSlug && <ArticleDetailClient cmsSlug={article.cmsSlug} />}
+      </div>
+    </section>
   );
 }

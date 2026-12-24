@@ -28,16 +28,13 @@ export default function MobileMenu({ close }: Props) {
   return (
     <div className='h-full w-full bg-white p-[22px]'>
       <div className='flex justify-end'>
-        <button
+        <IconButton
           onClick={close}
-          className='rounded-[100%] bg-gray-100 p-2 text-3xl'
-        >
-          <IconButton
-            variant='ghost'
-            icon={IoMdClose}
-            className='text-3xl text-black block sm:hidden'
-          />
-        </button>
+          aria-label='Close menu'
+          variant='ghost'
+          icon={IoMdClose}
+          className='rounded-[100%] bg-gray-100 p-2 text-3xl text-black'
+        />
       </div>
 
       <div

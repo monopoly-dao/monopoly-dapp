@@ -2,14 +2,18 @@ import { FileText, GitBranch } from 'lucide-react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
   title: 'The Settley Whitepaper',
   description:
     'Conditional liquidity infrastructure for illiquid real-world assets.',
 };
+export async function generateMetadata(): Promise<Metadata> {
+  return withPublicMetadata(metadata, '/protocol', '/images/og.png');
+}
 
-const whitepaperHref =
-  '/papers/settley-conditional-liquidity-infrastructure.pdf';
+const whitepaperHref = 'https://doi.org/10.5281/zenodo.25418437';
 const architectureHref =
   'https://github.com/monopoly-dao/monopoly-dapp/blob/main/docs/settley-stellar-technical-architecture.md';
 
@@ -29,7 +33,7 @@ const mechanisms = [
 ];
 
 const statusItems = [
-  'Phase 1 live: tokenized property purchases and onchain deed recording on Base.',
+  'Phase 1 proof of concept: tokenized property purchases and onchain deed recording on Base.',
   'Phase 2 in progress: settlement and recovery layer, starting with a Kenya diaspora real estate proof-of-concept.',
 ];
 
@@ -77,6 +81,15 @@ export default function ProtocolPage() {
         </div>
       </section>
 
+      <div className='px-[5%] lg:px-[7%] pb-10 text-sm text-dark-grey'>
+        Related reading:{' '}
+        <Link
+          href='/articles/why-tokenisation-does-not-create-liquidity'
+          className='text-navy underline underline-offset-4'
+        >
+          Why tokenisation does not create liquidity
+        </Link>
+      </div>
       <section className='px-[5%] lg:px-[7%] py-16 sm:py-24 bg-cream'>
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20'>
           <div>
@@ -126,6 +139,15 @@ export default function ProtocolPage() {
         </div>
       </section>
 
+      <div className='px-[5%] lg:px-[7%] pb-10 text-sm text-dark-grey'>
+        Related reading:{' '}
+        <Link
+          href='/articles/why-tokenisation-does-not-create-liquidity'
+          className='text-navy underline underline-offset-4'
+        >
+          Why tokenisation does not create liquidity
+        </Link>
+      </div>
       <section className='px-[5%] lg:px-[7%] py-16 sm:py-24 bg-cream'>
         <div className='max-w-4xl'>
           <p className='text-sm uppercase tracking-[0.18em] text-[#57534E] mb-4'>

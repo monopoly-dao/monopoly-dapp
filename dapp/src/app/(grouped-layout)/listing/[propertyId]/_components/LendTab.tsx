@@ -11,7 +11,11 @@ import {
   useGetVaultQuery,
   useGetLoanIntentsQuery,
 } from '@/api/vaults';
-import { LoanStatus, BorrowIntent, LendIntent } from '@/api/vaults/vaultsApiTypes';
+import {
+  LoanStatus,
+  BorrowIntent,
+  LendIntent,
+} from '@/api/vaults/vaultsApiTypes';
 import { formatAmount } from '@/utils/utils';
 
 type Props = {
@@ -46,7 +50,7 @@ export default function LendTab({ propertyId }: Props) {
   );
   const loanIntents = loanIntentsResponse?.data;
 
-  const [lend, { isLoading }] = useLendMutation();
+  const [lend, { isLoading, isSuccess }] = useLendMutation();
 
   const formik = useFormik({
     initialValues: {
@@ -61,23 +65,30 @@ export default function LendTab({ propertyId }: Props) {
     },
     validationSchema: object({
       selectedLoanId: string().required('Select a loan'),
-      amountToLend: number()
-        .required('Required')
-        .positive('Must be positive'),
+      amountToLend: number().required('Required').positive('Must be positive'),
     }),
   });
 
   const { values } = formik;
 
   // Combine DB loans and onchain intents
-  const dbLoans = vault?.loans.filter((l) => l.status === 'REQUESTED' || l.status === 'FUNDING') || [];
+  const dbLoans =
+    vault?.loans.filter(
+      (l) => l.status === 'REQUESTED' || l.status === 'FUNDING'
+    ) || [];
 
-  const hasOpenLoans = dbLoans.length > 0 || (loanIntents && (loanIntents.borrowIntents.length > 0 || loanIntents.lendIntents.length > 0));
+  const hasOpenLoans =
+    dbLoans.length > 0 ||
+    (loanIntents &&
+      (loanIntents.borrowIntents.length > 0 ||
+        loanIntents.lendIntents.length > 0));
 
   if (!vault) {
     return (
       <div className='text-center py-8'>
-        <p className='text-sm text-[#57534E]'>No lending vault on this property yet.</p>
+        <p className='text-sm text-[#57534E]'>
+          No lending vault on this property yet.
+        </p>
       </div>
     );
   }
@@ -87,9 +98,13 @@ export default function LendTab({ propertyId }: Props) {
       {/* DB-backed open loans */}
       {dbLoans.length > 0 && (
         <>
-          <p className='text-sm font-medium text-[#1C1917]'>Open Borrow Requests (from vault)</p>
+          <p className='text-sm font-medium text-[#1C1917]'>
+            Sample borrow requests
+          </p>
           {dbLoans.map((loan) => {
-            const fundingPercent = Math.round((loan.fundedAmount / loan.requestedAmount) * 100);
+            const fundingPercent = Math.round(
+              (loan.fundedAmount / loan.requestedAmount) * 100
+            );
             const isSelected = values.selectedLoanId === loan.id;
 
             return (
@@ -99,12 +114,18 @@ export default function LendTab({ propertyId }: Props) {
                 onClick={() => formik.setFieldValue('selectedLoanId', loan.id)}
               >
                 <div className='flex items-center justify-between mb-2'>
-                  <span className={`text-xs font-medium rounded-[6px] px-2 py-1 ${getStatusClasses(loan.status)}`}>
+                  <span
+                    className={`text-xs font-medium rounded-[6px] px-2 py-1 ${getStatusClasses(
+                      loan.status
+                    )}`}
+                  >
                     {loan.status} {loan.id.slice(-3)}
                   </span>
                   <span className='text-xs text-[#57534E]'>{loan.id}</span>
                 </div>
-                <p className='font-medium text-lg'>${formatAmount(loan.requestedAmount)} requested</p>
+                <p className='font-medium text-lg'>
+                  ${formatAmount(loan.requestedAmount)} requested
+                </p>
                 <div className='mt-2'>
                   <div className='h-2 bg-[#E7E5E4] rounded-full overflow-hidden'>
                     <div
@@ -113,23 +134,38 @@ export default function LendTab({ propertyId }: Props) {
                     />
                   </div>
                   <p className='text-xs text-[#57534E] mt-1'>
-                    Funded: ${formatAmount(loan.fundedAmount)} {fundingPercent}% of ${formatAmount(loan.requestedAmount)}
+                    Funded: ${formatAmount(loan.fundedAmount)} {fundingPercent}%
+                    of ${formatAmount(loan.requestedAmount)}
                   </p>
                 </div>
                 <div className='mt-3 text-sm text-[#44403C]'>
-                  <p>Rate: {loan.interestRate}% p.a. Term: {loan.termMonths} months</p>
-                  <p>Collateral: {formatAmount(Number(loan.pledgedTokenAmount))} tokens</p>
+                  <p>
+                    Rate: {loan.interestRate}% p.a. Term: {loan.termMonths}{' '}
+                    months
+                  </p>
+                  <p>
+                    Collateral: {formatAmount(Number(loan.pledgedTokenAmount))}{' '}
+                    tokens
+                  </p>
                 </div>
 
                 {isSelected && (
-                  <form onSubmit={formik.handleSubmit} className='mt-4 pt-4 border-t border-[#D6D3D1]'>
+                  <form
+                    onSubmit={formik.handleSubmit}
+                    className='mt-4 pt-4 border-t border-[#D6D3D1]'
+                  >
                     <Input
                       type='number'
                       label='Amount to lend (USDC)'
                       id='amountToLend'
                       placeholder='0'
                       value={values.amountToLend || ''}
-                      onChange={(e) => formik.setFieldValue('amountToLend', Number(e.target.value))}
+                      onChange={(e) =>
+                        formik.setFieldValue(
+                          'amountToLend',
+                          Number(e.target.value)
+                        )
+                      }
                       disabled={isLoading}
                     />
                     <Button
@@ -138,8 +174,13 @@ export default function LendTab({ propertyId }: Props) {
                       disabled={!formik.isValid || !formik.dirty}
                       className='mt-3 py-2 w-full bg-navy text-white'
                     >
-                      Fund this loan
+                      Preview funding
                     </Button>
+                    {isSuccess && (
+                      <p role='status' className='mt-2 text-sm text-navy'>
+                        Funding preview ready.
+                      </p>
+                    )}
                   </form>
                 )}
               </div>
@@ -149,46 +190,62 @@ export default function LendTab({ propertyId }: Props) {
       )}
 
       {/* Onchain intents from subgraph */}
-      {loanIntents && (loanIntents.borrowIntents.length > 0 || loanIntents.lendIntents.length > 0) && (
-        <>
-          <p className='text-sm font-medium text-[#1C1917]'>Onchain Open Intents</p>
-          <p className='text-xs text-[#57534E]'>From LoanBook contract via subgraph</p>
+      {loanIntents &&
+        (loanIntents.borrowIntents.length > 0 ||
+          loanIntents.lendIntents.length > 0) && (
+          <>
+            <p className='text-sm font-medium text-[#1C1917]'>Sample intents</p>
 
-          {/* Borrow intents */}
-          {loanIntents.borrowIntents.map((intent: BorrowIntent) => (
-            <div
-              key={`borrow-${intent.id}`}
-              className='rounded-[8px] border border-[#D6D3D1] bg-white p-4'
-            >
-              <p className='font-medium text-sm mb-2'>BORROW INTENT id: {intent.id}</p>
-              <div className='text-sm text-[#44403C] space-y-1'>
-                <p>Collateral: {formatAmount(Number(intent.collateralAmount))} tokens</p>
-                <p>Min LTV: {(Number(intent.minLTVBps) / 100).toFixed(1)}% Max rate: {(Number(intent.maxRateBps) / 100).toFixed(1)}%</p>
-                <p>Duration: {formatAmount(Number(intent.duration))} days</p>
+            {/* Borrow intents */}
+            {loanIntents.borrowIntents.map((intent: BorrowIntent) => (
+              <div
+                key={`borrow-${intent.id}`}
+                className='rounded-[8px] border border-[#D6D3D1] bg-white p-4'
+              >
+                <p className='font-medium text-sm mb-2'>
+                  BORROW INTENT id: {intent.id}
+                </p>
+                <div className='text-sm text-[#44403C] space-y-1'>
+                  <p>
+                    Collateral: {formatAmount(Number(intent.collateralAmount))}{' '}
+                    tokens
+                  </p>
+                  <p>
+                    Min LTV: {(Number(intent.minLTVBps) / 100).toFixed(1)}% Max
+                    rate: {(Number(intent.maxRateBps) / 100).toFixed(1)}%
+                  </p>
+                  <p>Duration: {formatAmount(Number(intent.duration))} days</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {/* Lend intents */}
-          {loanIntents.lendIntents.map((intent: LendIntent) => (
-            <div
-              key={`lend-${intent.id}`}
-              className='rounded-[8px] border border-[#D6D3D1] bg-white p-4'
-            >
-              <p className='font-medium text-sm mb-2'>LEND INTENT id: {intent.id}</p>
-              <div className='text-sm text-[#44403C] space-y-1'>
-                <p>Max principal: ${formatAmount(Number(intent.maxPrincipal) / 1e6)} USDC</p>
-                <p>Offered LTV: {(Number(intent.ltvBps) / 100).toFixed(1)}%</p>
-                <p>Rate: {(Number(intent.rateBps) / 100).toFixed(1)}%</p>
+            {/* Lend intents */}
+            {loanIntents.lendIntents.map((intent: LendIntent) => (
+              <div
+                key={`lend-${intent.id}`}
+                className='rounded-[8px] border border-[#D6D3D1] bg-white p-4'
+              >
+                <p className='font-medium text-sm mb-2'>
+                  LEND INTENT id: {intent.id}
+                </p>
+                <div className='text-sm text-[#44403C] space-y-1'>
+                  <p>
+                    Max principal: $
+                    {formatAmount(Number(intent.maxPrincipal) / 1e6)} USDC
+                  </p>
+                  <p>
+                    Offered LTV: {(Number(intent.ltvBps) / 100).toFixed(1)}%
+                  </p>
+                  <p>Rate: {(Number(intent.rateBps) / 100).toFixed(1)}%</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </>
-      )}
+            ))}
+          </>
+        )}
 
       {!hasOpenLoans && (
         <div className='text-center py-8'>
-          <p className='text-sm text-[#57534E]'>No open loan requests on this property.</p>
+          <p className='text-sm text-[#57534E]'>No sample requests.</p>
         </div>
       )}
     </div>

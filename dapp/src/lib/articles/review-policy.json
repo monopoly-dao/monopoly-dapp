@@ -1,0 +1,254 @@
+[
+  {
+    "cmsSlug": "fink-says-permanent-infrastructure-what-it-means-for-real-estate-tokenisation",
+    "historicalSlug": "fink-permanent-infrastructure-what-it-means",
+    "title": "Fink Says \"Permanent Infrastructure\" — What It Means for Real Estate Tokenisation",
+    "description": "Settley Research examines institutional tokenisation infrastructure, the real estate gap, and the proposed lifecycle and liquidity model.",
+    "author": "Settley Research",
+    "bodyStart": 4,
+    "bodyEnd": null,
+    "bodySha256": "f5a1af1780ff1cd74c5cceeb8834b935fc0f821d563828be6f348f2c67aec08b",
+    "corrections": [
+      {
+        "line": 41,
+        "replacement": "**Full lifecycle management** — Not just the tokenisation moment. The proposed infrastructure is designed to connect acquisition, tenant management, rent collection, maintenance reserves, distributions and exit."
+      },
+      {
+        "line": 43,
+        "replacement": "**Multi-market by design** — The proposed architecture supports market-specific configuration. Each market still requires its own legal, regulatory and operating arrangements."
+      },
+      {
+        "line": 45,
+        "replacement": "**Liquidity protocol** — Funded facilities may acquire eligible tokens at a discount to NAV, subject to capital, valuation, eligibility and enforceable terms. An exit is not guaranteed."
+      },
+      {
+        "line": 47,
+        "replacement": "**Pooled economics** — The proposed model spreads structuring costs across a pool. Economic viability depends on asset value, costs and pool size."
+      },
+      {
+        "line": 55,
+        "replacement": "The permanent infrastructure of global capital markets needs to handle property. We are developing the framework."
+      }
+    ],
+    "publishedAt": "2026-04-29T19:49:03.299Z",
+    "sourceUpdatedAt": "2026-04-29T19:49:03.299Z"
+  },
+  {
+    "cmsSlug": "fractional-property-investment-uk-how-to-invest-from-50-without-a-mortgage-2026-guide",
+    "historicalSlug": "fractional-property-investment-uk-explained-complete-guide-2026",
+    "title": "Fractional Property Investment UK Explained: Complete Guide 2026",
+    "description": "How fractional property ownership works in the UK, how SPV shares, crowdfunding and tokenization differ, and the costs and risks to consider.",
+    "bodyStart": 49,
+    "bodyEnd": 237,
+    "disclaimer": "*This article is for educational purposes only. It is not financial, legal, or tax advice. Investing involves risk. You may lose some or all of your capital. Past performance is not indicative of future results. Property values can fall as well as rise. Rental income is not guaranteed.*",
+    "bodySha256": "06838dacea6eebbb9fbf495e2e2ee2ad6ffca2db70d9c8a8ae3be3e9428a1b32",
+    "corrections": [
+      {
+        "line": 53,
+        "replacement": "- Fractional property investment splits ownership into shares. Minimum investment varies by structure and provider."
+      },
+      {
+        "line": 55,
+        "replacement": "- Tokenization can support automated distributions and eligible secondary market transfers; neither is guaranteed."
+      },
+      {
+        "line": 56,
+        "replacement": "- Rental yields vary depending on property type, location, costs and structure."
+      },
+      {
+        "line": 58,
+        "replacement": "- Unlike direct buy-to-let, investors do not need to arrange their own property mortgage or manage tenants; the underlying structure may still use debt."
+      },
+      {
+        "line": 62,
+        "replacement": "## The upfront cash problem"
+      },
+      {
+        "line": 64,
+        "replacement": "Take an illustrative £289,000 additional residential property in England. Assuming a 15% deposit and the higher SDLT rates, the upfront cash could look like this:"
+      },
+      {
+        "line": 69,
+        "replacement": "| SDLT (higher rates; [GOV.UK](https://www.gov.uk/stamp-duty-land-tax/residential-property-rates)) | £18,900 |"
+      },
+      {
+        "line": 71,
+        "replacement": "| **Illustrative cash needed on day one** | **£65,250** |"
+      },
+      {
+        "line": 73,
+        "replacement": "That is before furniture, service charges, or your first mortgage payment."
+      },
+      {
+        "line": 75,
+        "replacement": "Fractional property investment changes the math. Instead of buying the whole property, you buy an interest in a structure. A hypothetical £500,000 flat divided into 1,000 equal £500 interests means 10 interests (£5,000) represent 1% of the structure, subject to its terms and costs."
+      },
+      {
+        "line": 77,
+        "replacement": "It is not a timeshare. You do not use the property. The rights to income and capital are defined by the investment structure."
+      },
+      {
+        "line": 87,
+        "replacement": "A platform may buy a property, place it in a Special Purpose Vehicle (limited company), and issue shares. Each share represents defined rights in the company; distributions depend on its terms, cash flow and costs."
+      },
+      {
+        "line": 89,
+        "replacement": "The original guide discussed SPV share platforms such as Cahootz. Current availability and entry terms should be checked directly."
+      },
+      {
+        "line": 91,
+        "replacement": "**The constraint:** Investors may need to hold until the property sells or another buyer is available. Exit arrangements vary by platform."
+      },
+      {
+        "line": 97,
+        "replacement": "The original guide discussed debt and equity crowdfunding platforms such as Landbay and PeerProperty. Check current availability, fees, terms and permissions directly."
+      },
+      {
+        "line": 99,
+        "replacement": "**The constraint:** Positions may lock until the agreed repayment date or project exit. An immediate exit is not guaranteed."
+      },
+      {
+        "line": 103,
+        "replacement": "Tokenized ownership can use an SPV or another legal structure. Digital tokens may represent defined rights in that structure. Those rights depend on the documentation, not the token alone."
+      },
+      {
+        "line": 105,
+        "replacement": "This is where fractional property investment becomes something different. Smart contracts can automate distributions and eligible transfers when the required cash, rights, permissions and operational arrangements exist."
+      },
+      {
+        "line": 107,
+        "replacement": "Settley is developing infrastructure for real-asset ownership. Its current property listings are demonstrations."
+      },
+      {
+        "line": 117,
+        "replacement": "**SPV shares** may have limited secondary markets. Holdings can require a multi-year exit period, depending on their terms."
+      },
+      {
+        "line": 119,
+        "replacement": "**Tokenized property** may support eligible secondary-market transfers. A funded market maker may quote at a discount to NAV, but a buyer and an exit timeframe are not assured."
+      },
+      {
+        "line": 121,
+        "replacement": "The trade-off: secondary market depth remains a constraint. During stress, spreads may widen and liquidity may disappear."
+      },
+      {
+        "line": 123,
+        "replacement": "For a deeper look at the infrastructure question, see [what Fink's permanent infrastructure means for real estate tokenisation](/articles/fink-permanent-infrastructure-what-it-means)."
+      },
+      {
+        "line": 131,
+        "replacement": "| Minimum entry | Varies by provider | Varies by provider | Varies by provider |"
+      },
+      {
+        "line": 133,
+        "replacement": "| Income delivery | Subject to terms | Subject to terms | May be automated |"
+      },
+      {
+        "line": 134,
+        "replacement": "| Liquidity | Depends on exit terms | Depends on exit terms | Depends on eligible markets and funded liquidity |"
+      },
+      {
+        "line": 136,
+        "replacement": "| FCA status | Verify firm and permissions | Verify firm and permissions | Depends on rights, activities and applicable regime |"
+      },
+      {
+        "line": 138,
+        "replacement": "Tokenization may support lower operational costs and automation. SPV shares have familiar legal structures. Crowdfunding may provide debt exposure, which still carries property and borrower risks."
+      },
+      {
+        "line": 144,
+        "replacement": "Here is an illustrative fractional investment calculation, not an available investment or a forecast:"
+      },
+      {
+        "line": 151,
+        "replacement": "**Rental income after the assumed management fee:** £216/year (4.32% before other costs and taxes)"
+      },
+      {
+        "line": 153,
+        "replacement": "Assuming 3.5% unrealised capital appreciation (£175/year), the illustrative combined income and appreciation is £391, about 7.8% before other costs and taxes. Capital appreciation can also be negative."
+      },
+      {
+        "line": 155,
+        "replacement": "A five-year outcome depends on actual distributions, costs and the realised sale price. Returns are not assured."
+      },
+      {
+        "line": 157,
+        "replacement": "Direct property purchase usually requires substantially more upfront cash than a fractional interest. The costs and terms depend on the chosen structure."
+      },
+      {
+        "line": 167,
+        "replacement": "Tokenization can automate parts of the process. Smart contracts can help record eligible ownership interests and distribute funds when accounting, settlement and legal requirements are satisfied."
+      },
+      {
+        "line": 169,
+        "replacement": "Automating reconciled distribution and transfer workflows can reduce manual steps; costs and operating requirements still depend on the structure."
+      },
+      {
+        "line": 171,
+        "replacement": "For regulatory context, see the [FCA's investing in crypto guidance](https://www.fca.org.uk/investsmart/investing-crypto) and our analysis of [Fink's permanent infrastructure](/articles/fink-permanent-infrastructure-what-it-means)."
+      },
+      {
+        "line": 181,
+        "replacement": "**Platform risk.** An SPV may provide legal separation, but protection and recovery depend on the legal structure, asset rights and arrangements if a provider fails."
+      },
+      {
+        "line": 185,
+        "replacement": "**Concentration.** Exposure to one city, property or platform can concentrate risk."
+      },
+      {
+        "line": 191,
+        "replacement": "**Step 1: Understand the model.** Compare the rights, costs, risks and exit arrangements of SPV shares, crowdfunding and tokenized structures."
+      },
+      {
+        "line": 193,
+        "replacement": "**Step 2: Verify the platform.** Check the [FCA Firm Checker](https://www.fca.org.uk/consumers/fca-firm-checker). Read the term sheet, check permissions and understand exactly what you own, fee structure and exit mechanisms."
+      },
+      {
+        "line": 195,
+        "replacement": "**Step 3: Assess suitability.** Consider the loss you could bear and whether an investment fits your circumstances before committing capital."
+      },
+      {
+        "line": 197,
+        "replacement": "**Step 4: Consider concentration risk.** Exposure to a single asset, structure or provider can concentrate risk."
+      },
+      {
+        "line": 199,
+        "replacement": "**Step 5: Plan for tax.** Tax treatment depends on the investment structure and personal circumstances. Check current [CGT rules](https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances) and obtain qualified tax advice."
+      },
+      {
+        "line": 205,
+        "replacement": "Fractional structures can give investors exposure to property without buying and managing a whole property directly."
+      },
+      {
+        "line": 207,
+        "replacement": "Suitability depends on individual circumstances, the investment structure, fees and exposure to illiquid assets."
+      },
+      {
+        "line": 211,
+        "replacement": "Tokenization can support automated ownership and settlement workflows. Whether it improves entry cost or liquidity depends on the actual structure and market."
+      },
+      {
+        "line": 219,
+        "replacement": "Capital is at risk. An SPV may provide legal separation, but recovery depends on the legal rights and arrangements if a provider fails. Check the actual permissions and protections. See the [FCA crowdfunding guidance](https://www.fca.org.uk/investsmart/understanding-crowdfunding)."
+      },
+      {
+        "line": 223,
+        "replacement": "Eligibility for an ISA or SIPP and tax treatment depends on the specific investment and wrapper rules. Check the [HMRC guidance on qualifying ISA investments](https://www.gov.uk/guidance/stocks-and-shares-investments-for-isa-managers) and the provider."
+      },
+      {
+        "line": 227,
+        "replacement": "Some platforms may restrict exits until the asset sells. Others may support eligible secondary-market transfers. Liquidity varies by terms, provider and market conditions."
+      },
+      {
+        "line": 231,
+        "replacement": "Minimum investment varies by provider and structure. Settley’s current property listings are demonstrations."
+      },
+      {
+        "line": 235,
+        "replacement": "Listed REITs may offer diversified exposure and market trading, subject to market conditions. Fractional ownership may offer exposure to specific property. Tax treatment, fees, liquidity and risk depend on the investment."
+      }
+    ],
+    "publishedAt": "2026-06-22T08:06:48.681Z",
+    "sourceUpdatedAt": "2026-06-22T08:06:48.681Z"
+  }
+]

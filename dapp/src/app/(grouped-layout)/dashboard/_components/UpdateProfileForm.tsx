@@ -20,6 +20,7 @@ import { updateProfileSchema } from '../_utils/updateProfileValidations';
 
 type Props = {
   setProfileToView: () => void;
+  create?: boolean;
   detailsFromDb?: {
     firstName: string;
     lastName: string;
@@ -33,6 +34,7 @@ type Props = {
 export default function UpdateProfileForm({
   setProfileToView,
   detailsFromDb,
+  create = false,
 }: Props) {
   const session = useSession();
   const email = session.data?.email ?? '';
@@ -58,13 +60,15 @@ export default function UpdateProfileForm({
       formData.set('twitter', values.twitter);
       formData.set('username', values.username);
 
+      if (!session.data?.userFirebaseId) return;
       try {
         await updateUser({
           data: formData,
+          create,
           userFirebaseId: session.data?.userFirebaseId ?? '',
         }).unwrap();
 
-        toast.success('Data successfuly updatd');
+        toast.success(create ? 'Profile created' : 'Profile updated');
         setProfileToView();
       } catch (e) {
         handleErrors(e);
@@ -90,7 +94,7 @@ export default function UpdateProfileForm({
         '& .MuiTextField-root': { width: 'inherit' },
       }}
       onSubmit={handleSubmit}
-      className='mt-10 w-3/4 lg:w-1/2 flex flex-col gap-3'
+      className='w-full max-w-lg flex flex-col gap-4'
     >
       <Input
         id={UpdateProfileIds.FirstName}
@@ -124,25 +128,27 @@ export default function UpdateProfileForm({
       <Input
         required={false}
         id={UpdateProfileIds.Twitter}
-        label='Twitter'
+        label='X username'
         {...getFormikInputProps(UpdateProfileIds.Twitter)}
       />
 
       <div className='flex items-center gap-4'>
-        <Button
-          className='w-fit py-2 px-8'
-          variant='outline'
-          onClick={setProfileToView}
-        >
-          Back
-        </Button>
+        {!create && (
+          <Button
+            className='w-fit py-2 px-8'
+            variant='outline'
+            onClick={setProfileToView}
+          >
+            Cancel
+          </Button>
+        )}
         <Button
           type='submit'
           isLoading={isLoading}
           disabled={!isValid || !dirty}
           className='w-fit py-2 px-8'
         >
-          Save Changes
+          {create ? 'Create profile' : 'Save changes'}
         </Button>
       </div>
     </Box>

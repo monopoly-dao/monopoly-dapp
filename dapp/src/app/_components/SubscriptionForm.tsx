@@ -16,9 +16,7 @@ export default function SubscriptionForm() {
 
   const {
     handleSubmit,
-    getFieldMeta,
     getFieldProps,
-    values,
     isValid,
     // dirty,
     resetForm,
@@ -64,13 +62,6 @@ export default function SubscriptionForm() {
     validateOnChange: true,
   });
 
-  const getFormikInputProps = (id: keyof typeof values) => {
-    return {
-      ...getFieldProps(id),
-      ...getFieldMeta(id),
-    };
-  };
-
   return (
     <form onSubmit={handleSubmit} className='w-full flex flex-col gap-5'>
       <SettleyLogo colour='no-beta' />
@@ -84,7 +75,7 @@ export default function SubscriptionForm() {
           id='email'
           placeholder='Join our newsletter'
           className='w-full h-[48px] pl-6 pr-32 rounded-full border border-navy focus:outline-none /focus:border-2 transition-colors text-sm font-inter'
-          {...getFormikInputProps('email')}
+          {...getFieldProps('email')}
           autoComplete='off'
         />
 

@@ -2,23 +2,23 @@ import Link from 'next/link';
 
 const personaCards = [
   {
-    eyebrow: 'I own a property',
+    eyebrow: 'I own an asset',
     title: 'Raise without selling the whole asset',
-    body: 'List your property, set your raise terms, and access capital from buyers and lenders while keeping ownership intact.',
-    cta: 'Raise from my property',
-    href: 'mailto:hello@settley.co?subject=Raise%20from%20my%20property',
+    body: 'List your asset, set your raise terms, and access capital from buyers and lenders while keeping ownership intact.',
+    cta: 'Raise from my asset',
+    href: 'mailto:hello@settley.co?subject=Raise%20from%20my%20asset',
   },
   {
     eyebrow: 'I want to invest',
-    title: 'Own a legally structured property share',
-    body: 'Browse available properties and secure an ownership stake from a fraction of the full asset value.',
-    cta: 'Browse Properties',
+    title: 'Own a legally structured asset share',
+    body: 'Browse available listings and secure an ownership stake from a fraction of the full asset value.',
+    cta: 'Browse Listings',
     href: '/listings',
   },
   {
     eyebrow: 'I deploy assets',
-    title: 'Bring property inventory to ready capital',
-    body: 'Bring your property inventory to qualified buyers and lenders with the right structure and ownership records already in place.',
+    title: 'Bring asset inventory to ready capital',
+    body: 'Bring your asset inventory to qualified buyers and lenders with the right structure and ownership records already in place.',
     cta: 'Talk to us',
     href: 'mailto:hello@settley.co?subject=Deploy%20assets%20on%20Settley',
   },
@@ -32,7 +32,7 @@ export default function PersonaSelector() {
           What brings you here?
         </h2>
         <p className='mt-4 text-dark-grey'>
-          Choose the path that matches what you want to do with property.
+          Choose the path that matches what you want to do with your assets.
         </p>
       </div>
 
@@ -51,7 +51,10 @@ export default function PersonaSelector() {
               </h3>
               <p className='mt-4 text-dark-grey'>{card.body}</p>
             </div>
-            <Link href={card.href} className='mt-8 text-sm font-medium underline'>
+            <Link
+              href={card.href}
+              className='mt-8 text-sm font-medium underline'
+            >
               {card.cta}
             </Link>
           </article>

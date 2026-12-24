@@ -31,7 +31,7 @@ This is the preliminary design reference for Settley. It exists so future UI wor
 
 ## Product Copy Rules
 
-- Settley is real-asset infrastructure, starting with property.
+- Settley is real-asset infrastructure; public positioning is asset-agnostic.
 - Public pages should stay human: buy property tokens, lend against property, raise against collateral.
 - Use `property` for the asset users understand.
 - Use `tokens` for what users buy and hold.

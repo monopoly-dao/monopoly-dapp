@@ -3,35 +3,40 @@ import Link from 'next/link';
 
 import VaultPlayground from './_components/VaultPlayground';
 
-export const metadata: Metadata = {
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
   title: 'How Settley Vaults Work',
   description:
-    'See how Settley helps owners raise from property, buyers buy property tokens, and lenders fund property-backed loans.',
+    'See how Settley helps owners raise from assets, buyers buy asset tokens, and lenders fund asset-backed loans.',
 };
+export async function generateMetadata(): Promise<Metadata> {
+  return withPublicMetadata(metadata, '/vaults', '/images/og.png');
+}
 
 const overviewCards = [
   {
-    title: 'Owners raise from property',
-    copy: 'An owner can bring eligible property to Settley, create property tokens, and request capital without selling the whole asset.',
+    title: 'Owners raise from assets',
+    copy: 'An owner can bring eligible assets to Settley, create asset tokens, and request capital without selling the whole asset.',
   },
   {
     title: 'Buyers buy tokens',
-    copy: 'A buyer reviews the property and buys tokens tied to that opportunity, instead of trying to buy the entire property alone.',
+    copy: 'A buyer reviews the asset and buys tokens tied to that opportunity, instead of trying to buy the entire asset alone.',
   },
   {
     title: 'Lenders fund loans',
-    copy: 'A lender can fund a property-backed loan after reviewing the collateral, rate, repayment date, and documents.',
+    copy: 'A lender can fund an asset-backed loan after reviewing the collateral, rate, repayment date, and documents.',
   },
 ];
 
 const vaultSteps = [
   {
-    title: 'Property comes in',
-    copy: 'The owner or deployer submits the property, documents, ownership records, and basic terms.',
+    title: 'Asset comes in',
+    copy: 'The owner or deployer submits the asset, documents, ownership records, and basic terms.',
   },
   {
     title: 'Tokens are created',
-    copy: 'The property is represented by tokens so ownership and collateral can be tracked clearly.',
+    copy: 'The asset is represented by tokens so ownership and collateral can be tracked clearly.',
   },
   {
     title: 'A vault sits beside it',
@@ -39,7 +44,7 @@ const vaultSteps = [
   },
   {
     title: 'Capital chooses a path',
-    copy: 'Buyers can buy property tokens. Lenders can fund a loan backed by pledged property tokens.',
+    copy: 'Buyers can buy asset tokens. Lenders can fund a loan backed by pledged asset tokens.',
   },
   {
     title: 'Repayment or recovery is tracked',
@@ -48,7 +53,7 @@ const vaultSteps = [
 ];
 
 const lenderChecks = [
-  'What property backs the loan',
+  'What asset backs the loan',
   'How many tokens are pledged as collateral',
   'The requested loan amount',
   'The rate and repayment date',
@@ -64,10 +69,10 @@ export default function VaultsPage() {
             How Settley works
           </p>
           <h1 className='font-medium text-[46px] sm:text-[72px] lg:text-[92px] leading-[1.02] text-[#1C1917]'>
-            One property. Tokens, buyers, lenders, and a vault.
+            One asset. Tokens, buyers, lenders, and a vault.
           </h1>
           <p className='mt-8 text-lg sm:text-2xl max-w-4xl text-[#44403C]'>
-            Settley starts with a real property. The property can be turned into
+            Settley starts with a real asset. The asset can be turned into
             tokens, buyers can buy those tokens, and lenders can fund loans
             backed by the tokens as collateral.
           </p>
@@ -116,12 +121,12 @@ export default function VaultsPage() {
               The vault
             </p>
             <h2 className='text-3xl sm:text-5xl font-medium text-[#1C1917]'>
-              A vault is the loan layer for a specific property.
+              A vault is the loan layer for a specific asset.
             </h2>
             <p className='mt-6 text-lg text-[#44403C]'>
-              It does not replace the property. It sits beside the property
-              token structure and defines the loan terms: how much is being
-              raised, what collateral is pledged, what rate is offered, and when
+              It does not replace the asset. It sits beside the asset token
+              structure and defines the loan terms: how much is being raised,
+              what collateral is pledged, what rate is offered, and when
               repayment is due.
             </p>
           </div>
@@ -155,20 +160,25 @@ export default function VaultsPage() {
               For owners
             </p>
             <h2 className='text-3xl sm:text-5xl font-medium text-[#1C1917]'>
-              Raise without selling the whole property.
+              Raise without selling the whole asset.
             </h2>
           </div>
           <div className='text-lg text-[#44403C] leading-relaxed'>
             <p>
-              An owner can tokenize an eligible property and choose how to
-              access capital. They may sell tokens to buyers, request a loan
-              backed by pledged tokens, or use both paths depending on the
-              opportunity.
+              An owner can tokenize an eligible asset and choose how to access
+              capital. They may sell tokens to buyers, request a loan backed by
+              pledged tokens, or use both paths depending on the opportunity.
             </p>
             <p className='mt-5'>
               The important point is control: the owner can set configurable
               terms instead of being forced into a full sale on day one.
             </p>
+            <Link
+              href='/raise-capital'
+              className='mt-5 inline-block text-navy font-medium underline underline-offset-4'
+            >
+              Explore raising capital
+            </Link>
           </div>
         </div>
       </section>
@@ -186,6 +196,12 @@ export default function VaultsPage() {
               Lenders are not just clicking into a random listing. They need to
               understand what backs the loan and what happens after funding.
             </p>
+            <Link
+              href='/lending'
+              className='mt-5 inline-block text-navy font-medium underline underline-offset-4'
+            >
+              Explore asset-backed lending
+            </Link>
           </div>
           <div className='grid grid-cols-1 gap-3'>
             {lenderChecks.map((check) => (

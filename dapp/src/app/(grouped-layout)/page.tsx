@@ -7,50 +7,57 @@ import HowItWorks from './_components/HowItWorks';
 import PersonaSelector from './_components/PersonaSelector';
 import TrendingProperties from './_components/TrendingProperties';
 
-export const metadata: Metadata = {
-  title: 'Buy a share in property. Raise without selling.',
+import { withPublicMetadata } from '@/lib/public-metadata';
+
+const metadata: Metadata = {
+  title: 'Buy a share in real assets. Raise without selling.',
   description:
-    'Own a stake in real property, lend against it, or raise capital from it without buying or selling the whole asset.',
+    'Own a stake in real assets, lend against them, or raise capital without buying or selling the whole asset.',
   openGraph: {
-    title: 'Settley | Own property differently.',
+    title: 'Settley | Own real assets differently.',
     description:
-      'Own a share. Fund property-backed opportunities. Raise capital. Settley makes property accessible from both sides.',
+      'Own a share. Fund asset-backed opportunities. Raise capital. Settley makes real assets accessible from both sides.',
   },
   keywords: [
     'Settley',
+    'fractional asset ownership',
     'fractional property ownership',
+    'real-world assets',
     'property investment',
-    'raise against property',
+    'raise against assets',
     'SettleyCo',
     'Settley co',
   ],
 };
+export async function generateMetadata(): Promise<Metadata> {
+  return withPublicMetadata(metadata, '/', '/images/og.png');
+}
 
 const pathways = [
   {
-    title: 'I own property',
-    copy: 'Turn eligible property into tokens and raise money without selling the whole asset.',
-    next: 'See how an owner can list a property, set terms, and receive capital.',
-    cta: 'Raise from my property',
+    title: 'I own an asset',
+    copy: 'Turn eligible assets into tokens and raise money without selling the whole asset.',
+    next: 'See how an owner can list an asset, set terms, and receive capital.',
+    cta: 'Raise from my asset',
     href: '/vaults#owners',
   },
   {
     title: 'I want to invest',
-    copy: 'Browse properties and buy tokens tied to real ownership.',
-    next: 'Go straight to available tokenized property opportunities.',
-    cta: 'Browse Properties',
+    copy: 'Browse listings and buy tokens tied to real ownership.',
+    next: 'Go straight to available tokenized asset opportunities.',
+    cta: 'Browse Listings',
     href: '/listings',
   },
   {
     title: 'I deploy assets',
-    copy: 'Bring property inventory to buyers and lenders with the right records in place.',
+    copy: 'Bring asset inventory to buyers and lenders with the right records in place.',
     next: 'See how documentation, ownership records, and market access fit together.',
     cta: 'List an Asset',
     href: '/vaults',
   },
   {
     title: 'I want to lend',
-    copy: 'Fund property-backed loans with clear collateral, rates, and repayment dates.',
+    copy: 'Fund asset-backed loans with clear collateral, rates, and repayment dates.',
     next: 'See what a lender reviews before funding a loan.',
     cta: 'See lending path',
     href: '/vaults#lenders',
@@ -62,13 +69,13 @@ export default function Page() {
     <div>
       <section className='mt-16 mb-14 flex flex-col gap-8 px-[5%] sm:px-[7%] lg:mt-24 lg:mb-20'>
         <h1 className='font-medium text-[38px] w-full leading-[44px] sm:leading-[62px] lg:leading-[88px] sm:text-[56px] lg:text-[78px] max-w-[900px]'>
-          <div>Buy property.</div>
-          <div>Lend against it.</div>
+          <div>Buy assets.</div>
+          <div>Lend against them.</div>
           <div>Raise without selling.</div>
         </h1>
         <p className='max-w-[680px] text-base sm:text-lg text-dark-grey'>
           Settley gives owners a way to raise capital, buyers a way to own a
-          share, and lenders a way to fund property-backed opportunities without
+          share, and lenders a way to fund asset-backed opportunities without
           anyone buying or selling the whole asset.
         </p>
         <div className='flex flex-col gap-3 sm:flex-row'>
@@ -76,13 +83,13 @@ export default function Page() {
             href='/listings'
             className='rounded-md border border-navy bg-navy px-6 py-3 text-center text-white'
           >
-            Browse Properties
+            Browse Listings
           </Link>
           <Link
-            href='mailto:hello@settley.co?subject=Raise%20from%20my%20property'
+            href='mailto:hello@settley.co?subject=Raise%20from%20my%20asset'
             className='rounded-md border border-navy px-6 py-3 text-center text-navy'
           >
-            Raise from my property
+            Raise from my asset
           </Link>
         </div>
       </section>
@@ -102,7 +109,7 @@ export default function Page() {
         />
         <div className='absolute bottom-0 bg-black/50 z-[2] py-8 text-white w-full flex justify-end pr-[10%]'>
           <Link href='/listings' className='flex items-center gap-5'>
-            See available properties{' '}
+            See available listings{' '}
             <Image
               src='/icons/white arrow.png'
               alt='arrow'
@@ -114,8 +121,8 @@ export default function Page() {
       </div>
 
       <p className='px-[5%] py-8 text-center text-xs font-semibold uppercase tracking-[0.18em] text-dark-grey sm:px-[7%]'>
-        Every property on Settley is legally structured before it goes live on
-        the platform.
+        Every asset must be legally structured before it goes live on the
+        platform.
       </p>
 
       <PersonaSelector />

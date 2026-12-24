@@ -7,24 +7,24 @@ import Button from '@/components/buttons/Button';
 
 const steps = [
   {
-    title: 'List the property',
-    copy: 'An owner or deployer submits the property, documents, and ownership records for review.',
+    title: 'List the asset',
+    copy: 'An owner or deployer submits the asset, documents, and ownership records for review.',
   },
   {
     title: 'Create the tokens',
-    copy: 'The property is structured into tokens that buyers can purchase and holders can track.',
+    copy: 'The asset is structured into tokens that buyers can purchase and holders can track.',
   },
   {
     title: 'Choose the capital path',
-    copy: 'The owner can sell tokens, request a property-backed loan, or support both paths.',
+    copy: 'The owner can sell tokens, request an asset-backed loan, or support both paths.',
   },
   {
     title: 'Buyers and lenders participate',
-    copy: 'Buyers buy property tokens. Lenders fund loans against pledged property tokens.',
+    copy: 'Buyers buy asset tokens. Lenders fund loans against pledged asset tokens.',
   },
   {
     title: 'Track what happens next',
-    copy: 'Holdings, repayments, documents, and key updates stay tied to the property.',
+    copy: 'Holdings, repayments, documents, and key updates stay tied to the asset.',
   },
 ];
 
@@ -43,22 +43,22 @@ export default function HowItWorks() {
           <div>
             <p className='font-semibold'>1. List or browse</p>
             <p className='text-dark-grey'>
-              Owners list a property and set raise terms. Buyers browse
+              Owners list an asset and set raise terms. Buyers browse
               opportunities with clear ownership terms attached.
             </p>
           </div>
           <div>
             <p className='font-semibold'>2. Structure and verify</p>
             <p className='text-dark-grey'>
-              Settley handles the legal structure and ownership records for
-              every property before it goes live.
+              The legal structure and ownership records for each asset must be
+              in place before it goes live.
             </p>
           </div>
           <div>
             <p className='font-semibold'>3. Own, lend, or raise</p>
             <p className='text-dark-grey'>
               Buyers receive a documented ownership stake. Lenders fund
-              property-backed positions. Owners access capital without selling.
+              asset-backed positions. Owners access capital without selling.
             </p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function HowItWorks() {
           onClick={() => router.push('/listings')}
           className='py-4 px-6 bg-navy text-white w-fit font-medium'
         >
-          Browse Properties
+          Browse Listings
           <Image
             src='/icons/white arrow.png'
             alt='arrow'
