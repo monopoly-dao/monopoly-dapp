@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { silverAsset } from '@/constants/assetRecords';
 
 import AssetEditorial from '../../listings/_components/AssetEditorial';
+import SilverActionPreview from './_components/SilverActionPreview';
 
 import { withPublicMetadata } from '@/lib/public-metadata';
 
@@ -65,39 +66,103 @@ export default function SilverAssetPage() {
           Acquired
         </span>
       </div>
-      <div className='grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 lg:gap-10 items-start'>
+      <div>
         <figure>
           <AssetEditorial
-            className='rounded-[8px] h-[360px] sm:h-[450px]'
+            className='rounded-2xl h-[300px] sm:h-[420px]'
             priority
           />
           <figcaption className='mt-3 text-xs text-dark-grey'>
             Illustrative bullion photography.
           </figcaption>
         </figure>
-        <section
-          className='border border-[#D6D3D1] rounded-[8px] bg-white p-6 sm:p-8'
-          aria-labelledby='asset-record'
-        >
-          <h2 id='asset-record' className='text-2xl font-medium text-navy mb-4'>
-            Asset record
-          </h2>
-          <p className='text-dark-grey mb-4'>
-            Settley’s first acquired physical asset.
-          </p>
-          <dl className='divide-y divide-medium-grey/60'>
-            {facts.map(({ label, value }) => (
-              <div
-                key={label}
-                className='flex items-start justify-between gap-4 py-4 text-sm'
-              >
-                <dt className='text-dark-grey'>{label}</dt>
-                <dd className='font-medium text-navy text-right'>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
       </div>
+      <div className='mt-12 mb-16 grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 lg:gap-10 items-start'>
+        <div className='flex flex-col gap-7'>
+          <section
+            className='border border-[#D6D3D1] rounded-[8px] bg-white p-6 sm:p-8'
+            aria-labelledby='asset-record'
+          >
+            <h2
+              id='asset-record'
+              className='text-2xl font-medium text-navy mb-4'
+            >
+              Asset record
+            </h2>
+            <p className='text-dark-grey mb-4'>
+              Settley’s first acquired physical asset.
+            </p>
+            <dl className='divide-y divide-medium-grey/60'>
+              {facts.map(({ label, value }) => (
+                <div
+                  key={label}
+                  className='flex items-start justify-between gap-4 py-4 text-sm'
+                >
+                  <dt className='text-dark-grey'>{label}</dt>
+                  <dd className='font-medium text-navy text-right'>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section
+            aria-labelledby='ownership-structure'
+            className='border-t border-medium-grey pt-6'
+          >
+            <h2
+              id='ownership-structure'
+              className='text-xl font-medium text-navy'
+            >
+              Ownership structure
+            </h2>
+            <p className='mt-3 text-dark-grey'>
+              Asset tokens can represent an interest in a real asset under
+              defined legal terms. See how Settley structures ownership and
+              collateral in the protocol.
+            </p>
+            <Link
+              href='/protocol'
+              className='mt-4 inline-block text-navy font-medium underline underline-offset-4'
+            >
+              Read the protocol
+            </Link>
+          </section>
+        </div>
+        <SilverActionPreview />
+      </div>
+      <section
+        aria-labelledby='distributions'
+        className='rounded-[8px] border border-[#D6D3D1] bg-white p-6 sm:p-8'
+      >
+        <h2 id='distributions' className='text-xl font-medium text-navy'>
+          Distributions &amp; yield
+        </h2>
+        <p className='mt-3 text-dark-grey'>
+          Physical silver does not produce rental income. Any distributions
+          would depend on the asset’s ownership structure.
+        </p>
+      </section>
+      <section
+        className='mt-12 border-t border-medium-grey pt-8'
+        aria-labelledby='related-assets'
+      >
+        <h2 id='related-assets' className='font-medium text-3xl text-navy'>
+          Explore other assets
+        </h2>
+        <div className='mt-5 flex flex-wrap gap-4'>
+          <Link
+            href='/listings'
+            className='rounded-md border border-navy bg-navy px-5 py-3 text-white font-medium'
+          >
+            Browse all listings
+          </Link>
+          <Link
+            href='/listings?assetClass=property'
+            className='rounded-md border border-navy px-5 py-3 text-navy font-medium'
+          >
+            Explore property demos
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
