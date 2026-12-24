@@ -1,6 +1,7 @@
 'use client';
 
 import { signIn } from 'next-auth/react';
+import posthog from 'posthog-js';
 
 export default function GoogleButton() {
   // const searchParams = useSearchParams();
@@ -36,7 +37,10 @@ export default function GoogleButton() {
       <button
         type='button'
         className='w-full flex items-center justify-center gap-[24px] py-4 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all duration-300 group'
-        onClick={async () => await signIn('google', { callbackUrl: '/' })}
+        onClick={async () => {
+          posthog.capture('google_sign_in_started');
+          await signIn('google', { callbackUrl: '/' });
+        }}
       >
         <svg
           className='w-5 h-5'

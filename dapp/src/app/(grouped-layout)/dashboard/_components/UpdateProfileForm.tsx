@@ -3,6 +3,7 @@
 import { Box } from '@mui/material';
 import { useFormik } from 'formik';
 import { useSession } from 'next-auth/react';
+import posthog from 'posthog-js';
 import toast from 'react-hot-toast';
 
 import Button from '@/components/buttons/Button';
@@ -68,6 +69,7 @@ export default function UpdateProfileForm({
           userFirebaseId: session.data?.userFirebaseId ?? '',
         }).unwrap();
 
+        posthog.capture('profile_saved', { is_new: create });
         toast.success(create ? 'Profile created' : 'Profile updated');
         setProfileToView();
       } catch (e) {

@@ -5,6 +5,7 @@ import { useFormik } from 'formik';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
+import posthog from 'posthog-js';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { GoArrowRight } from 'react-icons/go';
@@ -46,6 +47,9 @@ export default function Page() {
             setIsLoading(false);
 
             return;
+          }
+          if (!res?.error) {
+            posthog.capture('user_logged_in', { method: 'credentials' });
           }
           // resetForm();
           const callbackUrl = searchParams.get('callbackUrl');

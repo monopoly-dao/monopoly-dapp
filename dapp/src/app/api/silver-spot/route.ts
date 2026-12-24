@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache';
 import { NextResponse } from 'next/server';
 
+import { emitPostHogLog } from '@/lib/posthog-logs';
 import { parseSilverQuote, SILVER_SPOT_URL } from '@/lib/silver-spot';
 
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,11 @@ export async function GET() {
     return NextResponse.json(quote, {
       headers: { 'Cache-Control': 'public, max-age=60, s-maxage=300' },
     });
-  } catch {
+  } catch (error) {
+    emitPostHogLog('warn', 'silver spot quote unavailable', {
+      route: '/api/silver-spot',
+      error_type: error instanceof Error ? error.name : 'unknown',
+    });
     return NextResponse.json(
       { error: 'Silver spot quote unavailable' },
       {

@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import axios from 'axios';
 import { useFormik } from 'formik';
 import { motion } from 'framer-motion';
+import posthog from 'posthog-js';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { GoArrowRight } from 'react-icons/go';
 
@@ -48,6 +49,7 @@ export default function SignupForm({ setIsFormSubmitted, setEmail }: Props) {
           email: values.email,
           password: values.password,
         });
+        posthog.capture('user_signed_up', { method: 'credentials' });
 
         resetForm();
 

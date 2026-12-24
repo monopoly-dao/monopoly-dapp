@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useFormik } from 'formik';
 import { object, string, number } from 'yup';
 import Link from 'next/link';
+import posthog from 'posthog-js';
 
 import Button from '@/components/buttons/Button';
 import { Input } from '@/components/input';
@@ -129,6 +130,10 @@ export default function SubmitPropertyPage() {
       }
 
       await createSubmission(payload).unwrap();
+      posthog.capture('property_submission_previewed', {
+        submission_type: payload.type,
+        property_type: payload.propertyType,
+      });
     },
   });
 

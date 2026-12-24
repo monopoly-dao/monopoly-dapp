@@ -1,6 +1,7 @@
 'use client';
 
 import { useFormik } from 'formik';
+import posthog from 'posthog-js';
 import { object, number, string } from 'yup';
 
 import Button from '@/components/buttons/Button';
@@ -62,6 +63,11 @@ export default function LendTab({ propertyId }: Props) {
         loanId: values.selectedLoanId,
         payload: { amountFunded: values.amountToLend },
       }).unwrap();
+      posthog.capture('funding_preview_requested', {
+        property_id: propertyId,
+        loan_id: values.selectedLoanId,
+        amount: values.amountToLend,
+      });
     },
     validationSchema: object({
       selectedLoanId: string().required('Select a loan'),

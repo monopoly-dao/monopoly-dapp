@@ -1,6 +1,7 @@
 'use client';
 
 import { useFormik } from 'formik';
+import posthog from 'posthog-js';
 import { object, number } from 'yup';
 
 import Button from '@/components/buttons/Button';
@@ -95,6 +96,13 @@ export default function BorrowTab({ propertyId }: Props) {
           termMonths: values.termMonths,
         },
       }).unwrap();
+      posthog.capture('loan_preview_requested', {
+        property_id: propertyId,
+        pledged_tokens: values.tokensToPledge,
+        requested_amount: values.loanAmount,
+        interest_rate: values.interestRate,
+        term_months: values.termMonths,
+      });
     },
     validationSchema: object({
       tokensToPledge: number()

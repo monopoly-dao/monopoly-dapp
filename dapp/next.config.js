@@ -1,3 +1,9 @@
+// PostHog reverse proxy target, from the region in NEXT_PUBLIC_POSTHOG_HOST
+const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim().replace(
+  /\/$/,
+  ''
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
@@ -50,6 +56,29 @@ const nextConfig = {
     }
     return config;
   },
+  async rewrites() {
+    if (!posthogHost) return [];
+    const assetHost = posthogHost.replace(
+      '.i.posthog.com',
+      '-assets.i.posthog.com'
+    );
+    return [
+      {
+        source: '/ingest/static/:path*',
+        destination: `${assetHost}/static/:path*`,
+      },
+      {
+        source: '/ingest/array/:path*',
+        destination: `${assetHost}/array/:path*`,
+      },
+      {
+        source: '/ingest/:path*',
+        destination: `${posthogHost}/:path*`,
+      },
+    ];
+  },
+  // Required for PostHog's trailing slash API requests
+  skipTrailingSlashRedirect: true,
 };
 
 module.exports = nextConfig;

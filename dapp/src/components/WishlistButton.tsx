@@ -1,6 +1,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
+import posthog from 'posthog-js';
 import toast from 'react-hot-toast';
 import { FaBookmark, FaRegBookmark } from 'react-icons/fa';
 
@@ -41,6 +42,7 @@ export default function WishlistButton({
         propertyId,
         userFirebaseId: session.data.userFirebaseId,
       }).unwrap();
+      posthog.capture('property_bookmarked', { property_id: propertyId });
 
       toast.success(`${propertyName} successfully added to bookmarks`);
     } catch (e) {
@@ -59,6 +61,9 @@ export default function WishlistButton({
         propertyId,
         userFirebaseId: session.data.userFirebaseId,
       }).unwrap();
+      posthog.capture('property_bookmark_removed', {
+        property_id: propertyId,
+      });
 
       toast.success(`${propertyName} successfully removed from bookmarks`);
     } catch (e) {

@@ -4,6 +4,7 @@ import { useFormik } from 'formik';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+import posthog from 'posthog-js';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { MdDelete, MdSend, MdVerifiedUser } from 'react-icons/md';
@@ -80,6 +81,10 @@ export default function ArticleComments({
             : '',
         }).unwrap();
 
+        posthog.capture('article_comment_added', {
+          article_slug: slug,
+          comment_length: values.content.length,
+        });
         toast.success('Comment added successfully!');
         resetForm();
       } catch (error) {

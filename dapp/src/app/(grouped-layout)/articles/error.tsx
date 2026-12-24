@@ -1,6 +1,19 @@
 'use client';
 
-export default function ArticlesError({ reset }: { reset: () => void }) {
+import posthog from 'posthog-js';
+import { useEffect } from 'react';
+
+export default function ArticlesError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    posthog.captureException(error);
+  }, [error]);
+
   return (
     <section className='px-[5%] sm:px-[7%] my-20'>
       <h1 className='text-3xl font-medium mb-5'>
